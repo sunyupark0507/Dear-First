@@ -692,13 +692,18 @@ img {
   font-family: var(--font-num);
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--ink-navy);
+  color: var(--ink-65);
 }
 
 .price-label {
   font-size: 11.5px;
   color: var(--ink-65);
   font-weight: 500;
+}
+
+.price-row--vip .price-val,
+.price-row--vip .price-rate {
+  color: #d94336;
 }
 
 .price-vip-pill {

@@ -83,7 +83,7 @@
               <span class="price-rate">${p.saleRate}%</span>
               <span class="price-label">일반할인가</span>
             </div>
-            <div class="price-row">
+            <div class="price-row price-row--vip">
               <span class="price-val">${won(p.vipPrice)}</span>
               <span class="price-rate">${p.vipRate}%</span>
               <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
@@ -447,7 +447,7 @@
                 <span class="price-rate">${product.saleRate}%</span>
                 <span class="price-label">일반할인가</span>
               </div>
-              <div class="price-row">
+              <div class="price-row price-row--vip">
                 <span class="price-val">${won(product.vipPrice)}원</span>
                 <span class="price-rate">${product.vipRate}%</span>
                 <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
@@ -1043,8 +1043,9 @@
               <span class="price-rate">${p.saleRate}%</span>
               <span class="price-label">일반할인가</span>
             </div>
-            <div class="price-row">
+            <div class="price-row price-row--vip">
               <span class="price-val">${won(p.vipPrice)}원</span>
+              <span class="price-rate">${p.vipRate}%</span>
               <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
             </div>
           </div>
