@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEAR FIRST — 한 입마다, 새로운 발견.</title>
+  <meta name="description" content="반려견과 보호자의 일상 속 새로운 처음을 함께하는 펫 F&B 브랜드 디어퍼스트. 20g 소분 단일 원료와 QR 취향 도감 시스템." />
+
+  <!-- Fonts matching Figma v4 playful rounded display + crisp Korean sans + Gaegu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header (DF4 / No Ad Banner) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="DEAR FIRST 홈으로">
+        <img src="assets/logo.png" alt="DEAR FIRST 로고" class="brand-logo" />
+        <span class="brand-wordmark">DEAR FIRST</span>
+      </a>
+
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <button type="button" class="pill pill--blue nav-pill" data-scroll-target="rebite-section">정기구독 RE:BITE</button>
+        <button type="button" class="pill pill--yellow nav-pill" data-scroll-target="archive-section">BITE ARCHIVE 앱</button>
+        <a href="#products" class="nav-link" data-nav="products">ALL PRODUCTS</a>
+        <a href="#about" class="nav-link" data-nav="about">ABOUT US</a>
+        <button type="button" class="nav-link nav-link--kr" data-modal="faq">고객센터 / FAQ</button>
+        <button type="button" class="nav-link" data-modal="partnership">Partnership</button>
+
+        <div class="header-utils">
+          <button type="button" class="icon-btn" id="openSearchBtn" aria-label="상품 검색">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          </button>
+          <button type="button" class="icon-btn" data-modal="member" aria-label="마이페이지">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+          </button>
+          <button type="button" class="icon-btn" id="openCartBtn" aria-label="장바구니">
+            <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+            <span class="cart-badge is-empty" id="cartBadge">0</span>
+          </button>
+          <button type="button" class="icon-btn" id="openMenuBtn" aria-label="전체 메뉴">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Dynamic App Root -->
+  <main id="appRoot"></main>
+
+  <!-- Footer (DF4 / Pethroom Layout · Warm Cream) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-company">
+        <a href="#home" class="footer-logo-row">
+          <img src="assets/logo.png" alt="DEAR FIRST" />
+          <span>DEAR FIRST.</span>
+        </a>
+        <p class="footer-slogan">한 입마다, 새로운 발견. · Discover Together.</p>
+        <div class="footer-meta">
+          <p>(주)디어퍼스트 &nbsp;|&nbsp; 대표이사: 박선유 &nbsp;|&nbsp; 사업자등록번호: 123-86-00000</p>
+          <p>통신판매업신고: 2026-서울성동-01234 &nbsp;|&nbsp; 서울특별시 성동구 연무장길 45</p>
+          <p>마케팅 제휴 및 입점 문의: contact@dearfirst.kr</p>
+          <p>© 2026 DEAR FIRST Co., Ltd. All rights reserved.</p>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col__title">POLICY</p>
+          <div class="footer-col__list">
+            <a href="#about">브랜드 소개</a>
+            <a href="#products">전체 상품</a>
+            <a href="#product/first-bite">퍼스트 바이트 상세</a>
+            <a href="javascript:void(0)" data-modal="faq">정기구독 이용안내</a>
+            <a href="javascript:void(0)" data-modal="partnership">제휴 및 입점 문의</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col__title">CS CENTER</p>
+          <p class="footer-cs-tel">1644-0486</p>
+          <div class="footer-col__list">
+            <span>MON–FRI | 10:00 – 17:00</span>
+            <span>LUNCH | 12:30 – 13:30</span>
+            <span>SAT, SUN, HOLIDAY OFF</span>
+            <span>카카오톡 채널 @디어퍼스트</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col__title">SNS SERVICE</p>
+          <button type="button" class="pill pill--white footer-sns-pill" data-toast="인스타그램 @dearfirst 공식 채널로 이동합니다.">Instagram @dearfirst</button>
+          <button type="button" class="pill pill--white footer-sns-pill" data-toast="유튜브 Dear First TV 채널로 이동합니다.">YouTube Dear First TV</button>
+          <button type="button" class="pill pill--yellow footer-sns-pill" data-scroll-target="archive-section">BITE ARCHIVE App</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="장바구니">
+    <div class="cart-drawer__head">
+      <h3>장바구니</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="cart-drawer__body" id="cartBody"></div>
+    <div class="cart-drawer__foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- Generic Modal (Search / FAQ / Partnership / Member / Mobile Nav / Quick Info) -->
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
