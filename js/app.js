@@ -347,7 +347,7 @@
         </div>
 
         <div class="shop-toolbar">
-          <span>총 <strong>${list.length}</strong>개 상품 (4단 그리드)</span>
+          <span>총 <strong>${list.length}</strong>개 상품</span>
           <div class="shop-sort">
             <button type="button" class="sort-btn ${state.sortBy === 'popular' ? 'is-active' : ''}" data-sort="popular">인기순</button>
             <button type="button" class="sort-btn ${state.sortBy === 'reviews' ? 'is-active' : ''}" data-sort="reviews">리뷰 많은순</button>
