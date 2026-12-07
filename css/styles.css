@@ -49,11 +49,11 @@
   --radius-card: 22px;
   --radius-sm: 16px;
 
-  --font-display: 'OkMallangB', 'Nunito', sans-serif;
-  --font-display-kr: 'OkDandan', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
-  --font-sans: 'Pretendard Variable', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-num: 'Nunito', 'Pretendard Variable', sans-serif;
-  --font-hand: 'Gaegu', cursive;
+  --font-display: 'OkMallangB', 'KoPub Dotum', sans-serif;
+  --font-display-kr: 'OkDandan', 'KoPub Dotum', sans-serif;
+  --font-sans: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --shadow-soft: 0 10px 30px rgba(24, 38, 68, 0.06);
   --shadow-card-hover: 0 14px 32px rgba(24, 38, 68, 0.09);
