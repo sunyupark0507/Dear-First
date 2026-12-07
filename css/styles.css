@@ -894,25 +894,21 @@ img {
   max-width: 420px;
 }
 
-/* Cropped Wali illustration matching Figma 124:552 */
+/* High-res Wali illustration peeking from bottom-right */
 .curation-wali {
   position: absolute;
-  right: -34px;
-  bottom: -158px;
-  width: 390px;
-  height: 400px;
-  opacity: 0.65;
-  overflow: hidden;
+  right: -20px;
+  bottom: -85px;
+  width: 350px;
+  height: 350px;
+  opacity: 0.68;
   pointer-events: none;
 }
 
 .curation-wali img {
-  position: absolute;
-  width: 638.18%;
-  height: 437.83%;
-  left: -85.67%;
-  top: -246.6%;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .curation-stack {

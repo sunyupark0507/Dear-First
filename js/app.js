@@ -202,7 +202,7 @@
               </p>
             </div>
             <div class="curation-wali" aria-hidden="true">
-              <img src="assets/wali-sprite.png" alt="" />
+              <img src="assets/wali-logo.png?v=9" alt="" />
             </div>
           </div>
 
