@@ -105,7 +105,7 @@
       <!-- 01 / THE REASON WE EXIST -->
       <section class="hero-main">
         <div class="hero-main__bg">
-          <img src="assets/hero-main.webp?v=12" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-main.png" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
@@ -202,7 +202,7 @@
               </p>
             </div>
             <div class="curation-wali" aria-hidden="true">
-              <img src="assets/wali-logo.webp?v=12" alt="" loading="lazy" decoding="async" />
+              <img src="assets/wali-logo.png" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -605,7 +605,7 @@
       <!-- About Hero -->
       <section class="about-hero">
         <div class="about-hero__bg">
-          <img src="assets/hero-about.webp?v=12" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
         </div>
         <div class="container about-hero__content">
           <h1 class="about-hero__title">ABOUT US.</h1>
@@ -674,7 +674,7 @@
             <div class="wali-visual">
               <span class="pill pill--white" style="padding:5px 14px;font-size:11px;">왈이</span>
               <div class="wali-visual__sprite">
-                <img src="assets/wali-about.webp?v=12" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
+                <img src="assets/wali-about.png" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
               </div>
               <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
             </div>
