@@ -786,34 +786,7 @@
       window.addEventListener('resize', updateProgress, { passive: true });
       updateProgress();
 
-      // Silky mouse wheel vertical -> horizontal scroll with inertia
-      viewport.addEventListener(
-        'wheel',
-        (e) => {
-          const maxScroll = getMaxScroll();
-          if (maxScroll <= 0) return;
-
-          // Native horizontal trackpad swipe
-          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-          const delta = e.deltaY;
-          const atStart = targetScroll <= 1 && viewport.scrollLeft <= 1;
-          const atEnd = targetScroll >= maxScroll - 1 && viewport.scrollLeft >= maxScroll - 1;
-
-          if ((delta > 0 && !atEnd) || (delta < 0 && !atStart)) {
-            e.preventDefault();
-            if (!isAnimating) {
-              currentScroll = viewport.scrollLeft;
-              targetScroll = viewport.scrollLeft;
-            }
-            targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + delta * 1.35));
-            startSmoothLoop();
-          }
-        },
-        { passive: false }
-      );
-
-      // Drag-to-scroll with smooth momentum release
+      // Left-click drag-to-scroll with smooth momentum release (wheel stays vertical)
       let isDown = false;
       let startX = 0;
       let lastX = 0;
@@ -822,9 +795,11 @@
       let moved = false;
 
       viewport.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button')) return;
+        if (e.button !== 0 || e.target.closest('button')) return;
+        e.preventDefault();
         isDown = true;
         moved = false;
+        viewport.classList.add('is-dragging');
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = null;
@@ -853,6 +828,7 @@
       window.addEventListener('mouseup', () => {
         if (!isDown) return;
         isDown = false;
+        viewport.classList.remove('is-dragging');
         if (moved) {
           viewport.dataset.justDragged = '1';
           setTimeout(() => delete viewport.dataset.justDragged, 140);

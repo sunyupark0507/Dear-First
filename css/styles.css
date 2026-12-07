@@ -80,6 +80,8 @@ body {
   background: var(--bg-white);
   line-height: 1.5;
   overflow-x: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* Smooth directional page transitions */
@@ -253,10 +255,9 @@ img {
 }
 
 .brand-logo {
-  width: 48px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 .brand-wordmark {
@@ -281,7 +282,7 @@ img {
 
 .nav-link {
   font-family: var(--font-num);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12.5px;
   color: rgba(31, 42, 68, 0.78);
   padding: 6px 2px;
@@ -292,8 +293,9 @@ img {
 
 .nav-link--kr {
   font-family: var(--font-sans);
-  font-weight: 500;
-  color: var(--ink-65);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: rgba(31, 42, 68, 0.78);
 }
 
 .nav-link:hover,
@@ -517,11 +519,19 @@ img {
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   padding-bottom: 12px;
 }
 
-.carousel-viewport:active {
+.carousel-viewport:active,
+.carousel-viewport.is-dragging {
   cursor: grabbing;
+}
+
+.carousel-viewport img {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 .carousel-viewport::-webkit-scrollbar {
