@@ -12,6 +12,7 @@
 
   const state = {
     route: 'home',
+    activeProductId: 'first-bite',
     activeCategory: 'all',
     sortBy: 'popular',
     shopPage: 1,
@@ -224,7 +225,7 @@
             </div>
 
             <div class="quick-buy-row">
-              <img src="assets/product-duck-jerky.png" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
+              <img src="assets/product-pollack-treat.png" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
               <div class="quick-buy-row__info" data-product-click="duck-daily-80g">
                 <span class="pill pill--white quick-buy-row__step">STEP 02 · DAILY BITE 80g</span>
                 <h3 class="quick-buy-row__title">오리안심 소프트 저키 80g 본품 팩</h3>
@@ -375,20 +376,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     WEB 02-1: FIRST BITE PRODUCT DETAIL PAGE (Dedicated PDP)
+     WEB 02-1: PRODUCT DETAIL PAGE (Dedicated Full PDP for Every Product)
      ------------------------------------------------------------------------ */
-  function renderFirstBiteDetail() {
-    const product = DATA.products.find((p) => p.id === 'first-bite');
-    const gallery = [
-      { src: 'assets/product-first-bite.png', alt: '퍼스트 바이트 6종 올인원 박스' },
-      { src: 'assets/product-chicken-20g.png', alt: '닭가슴살 20g 소분' },
-      { src: 'assets/product-sweetpotato-chip.png', alt: '꿀고구마 건조 칩' },
-      { src: 'assets/product-duck-jerky.png', alt: '오리안심 소프트 저키' },
-      { src: 'assets/product-salmon-cube.png', alt: '노르웨이 연어 큐브' },
-    ];
-    const activeImg = gallery[state.pdpImgIdx] || gallery[0];
+  function renderProductDetail(productId = state.activeProductId) {
+    const product = DATA.products.find((p) => p.id === productId) || DATA.products[0];
+    const isFirstBite = product.id === 'first-bite';
+    const gallery =
+      product.gallery && product.gallery.length
+        ? product.gallery
+        : [{ src: product.image, alt: product.name }];
+    const safeIdx = state.pdpImgIdx < gallery.length ? state.pdpImgIdx : 0;
+    const activeImg = gallery[safeIdx] || gallery[0];
     const unitPrice = state.pdpMode === 'vip' ? product.vipPrice : product.salePrice;
     const totalPrice = unitPrice * state.pdpQty;
+    const relatedProducts = DATA.products.filter((p) => p.id !== product.id).slice(0, 4);
+    const secondTabLabel = isFirstBite ? '6종 구성품 안내' : '제품 핵심 포인트';
 
     return `
       <section class="container pdp-wrap">
@@ -397,21 +399,21 @@
           <span>/</span>
           <a href="#products">ALL PRODUCTS</a>
           <span>/</span>
-          <strong>FIRST BITE</strong>
+          <strong>${product.name}</strong>
         </nav>
 
         <div class="pdp-hero">
           <div class="pdp-gallery">
             <div class="pdp-main-img">
-              <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" />
-              <span class="product-card__badge product-card__badge--featured">BEST 01 · 대표 제품</span>
+              <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" decoding="async" />
+              <span class="product-card__badge ${product.featured ? 'product-card__badge--featured' : ''}">${product.badge}${product.featured ? ' · 대표 제품' : ''}</span>
             </div>
             <div class="pdp-thumbs">
               ${gallery
                 .map(
                   (g, idx) => `
-                <button type="button" class="pdp-thumb-btn ${idx === state.pdpImgIdx ? 'is-active' : ''}" data-pdp-img="${idx}">
-                  <img src="${g.src}" alt="${g.alt}" />
+                <button type="button" class="pdp-thumb-btn ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}">
+                  <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
                 </button>
               `
                 )
@@ -421,22 +423,21 @@
 
           <div class="pdp-buybox">
             <div class="pdp-badges">
-              <span class="pill pill--yellow pdp-badge">FIRST BITE 대표 제품</span>
+              <span class="pill pill--yellow pdp-badge">${product.badge}</span>
               <span class="pill pill--blue pdp-badge">QR 도감 스탬프 포함</span>
-              <span class="pill pill--cream pdp-badge">단일 원료 20g × 6종</span>
+              <span class="pill pill--cream pdp-badge">${product.weight || '단일 원료'} · ${product.texture || '100% 원물'}</span>
             </div>
 
             <div>
               <h1 class="pdp-title">${product.name}</h1>
               <p class="pdp-subtitle" style="margin-top:6px;">
-                체험용 소분 간식으로 우리 아이의 진짜 취향을 발견하세요.<br />
-                6가지 단일 원료 20g 소분 파우치 + 24p 첫 취향 가이드북 + 패키지별 고유 QR코드가 모두 담겨 있습니다.
+                ${product.desc}
               </p>
             </div>
 
             <div class="pdp-rating-row">
               <span class="pdp-stars">★★★★★</span>
-              <span>4.9</span>
+              <span>${product.rating}</span>
               <span style="color:var(--ink-58);font-weight:500;">(실구매 리뷰 ${product.reviews}건)</span>
             </div>
 
@@ -469,8 +470,8 @@
 
             <div class="pdp-option-box">
               <div>
-                <div style="font-size:13px;font-weight:800;">퍼스트 바이트 6종 올인원 (${product.weight})</div>
-                <div style="font-size:11.5px;color:var(--ink-58);margin-top:2px;">제품코드 ${product.code} · 가이드북 24p 증정</div>
+                <div style="font-size:13px;font-weight:800;">${product.name} (${product.weight || '단품'})</div>
+                <div style="font-size:11.5px;color:var(--ink-58);margin-top:2px;">제품코드 ${product.code || 'DF-STD'} · ${product.texture || '단일 원료'}</div>
               </div>
               <div class="qty-control">
                 <button type="button" class="qty-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
@@ -499,48 +500,88 @@
 
         <!-- Sticky Detail Tabs -->
         <div class="pdp-tabs">
-          <a href="#pdp-story" class="pill pill--yellow" style="padding:8px 16px;font-size:12.5px;">FIRST BITE 소개</a>
-          <a href="#pdp-contents" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;">6종 구성품 안내</a>
-          <a href="#pdp-cycle" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;">BITE ARCHIVE 순환</a>
-          <a href="#pdp-reviews" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;">실구매 리뷰 (${product.reviews})</a>
+          <button type="button" class="pill pill--yellow" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-story">제품 소개 &amp; 스펙</button>
+          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-contents">${secondTabLabel}</button>
+          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-cycle">BITE ARCHIVE 순환</button>
+          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-reviews">실구매 리뷰 (${product.reviews})</button>
         </div>
 
-        <!-- 01 / Why First Bite -->
+        <!-- 01 / Product Story & Spec -->
         <div class="pdp-section" id="pdp-story">
           <div class="pdp-banner">
-            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">DEAR FIRST · FIRST BITE</span>
-            <h2>한 입마다, 새로운 발견.</h2>
-            <p>
-              "우리 아이가 어떤 간식을 좋아할까?", "대용량을 샀다가 안 먹으면 어쩌지?"<br />
-              퍼스트 바이트는 초보 보호자의 고민을 덜어주는 체험용 20g 소분 간식입니다.
-              여섯 가지 원료와 식감을 부담 없이 먼저 경험하고, 패키지 뒷면의 QR코드로 반응을 기록해보세요.
-            </p>
+            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">DEAR FIRST · ${product.code || 'SINGLE INGREDIENT'}</span>
+            <h2>${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
+            <p>${product.storyBody || product.desc}</p>
+          </div>
+
+          <div class="pdp-spec-grid">
+            <div class="pdp-spec-item">
+              <span class="pdp-spec-label">원재료 구성</span>
+              <strong>${product.ingredients || '100% 휴먼그레이드 단일 원료 (무첨가)'}</strong>
+            </div>
+            <div class="pdp-spec-item">
+              <span class="pdp-spec-label">원산지 · 공법</span>
+              <strong>${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</strong>
+            </div>
+            <div class="pdp-spec-item">
+              <span class="pdp-spec-label">중량 · 식감</span>
+              <strong>${product.weight || '20g'} · ${product.texture || '단일 원료'}</strong>
+            </div>
+            <div class="pdp-spec-item">
+              <span class="pdp-spec-label">추천 대상</span>
+              <strong>${product.recommend || '전 연령 반려견 · 알러지 탐색견'}</strong>
+            </div>
           </div>
         </div>
 
-        <!-- 02 / 6-Item Contents -->
+        <!-- 02 / Contents or Highlights -->
         <div class="pdp-section" id="pdp-contents">
-          <div class="about-section-head">
-            <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">WHAT'S INSIDE · 20g × 6 POUCHES</span>
-            <h2 class="about-h2">퍼스트 바이트 6종 올인원 구성</h2>
-            <p class="about-sub">육류 · 어류 · 채소 원료와 바삭 · 말랑 · 쫄깃 식감을 한 번에 테스트할 수 있도록 설계했습니다.</p>
-          </div>
-          <div class="sampler-grid">
-            ${DATA.firstBiteContents
-              .map(
-                (item) => `
-              <div class="sampler-item">
-                <img src="${item.img}" alt="${item.name}" loading="lazy" />
-                <div>
-                  <div class="sampler-item__code">${item.code}</div>
-                  <div class="sampler-item__name">${item.name}</div>
-                  <div class="sampler-item__tag">${item.tag}</div>
+          ${
+            isFirstBite
+              ? `
+            <div class="about-section-head">
+              <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">WHAT'S INSIDE · 20g × 6 POUCHES</span>
+              <h2 class="about-h2">퍼스트 바이트 6종 올인원 구성</h2>
+              <p class="about-sub">육류 · 어류 · 채소 원료와 바삭 · 말랑 · 쫄깃 식감을 한 번에 테스트할 수 있도록 설계했습니다.</p>
+            </div>
+            <div class="sampler-grid">
+              ${DATA.firstBiteContents
+                .map(
+                  (item) => `
+                <div class="sampler-item">
+                  <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
+                  <div>
+                    <div class="sampler-item__code">${item.code}</div>
+                    <div class="sampler-item__name">${item.name}</div>
+                    <div class="sampler-item__tag">${item.tag}</div>
+                  </div>
                 </div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
+              `
+                )
+                .join('')}
+            </div>
+          `
+              : `
+            <div class="about-section-head">
+              <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">WHY THIS TREAT · 3 KEY POINTS</span>
+              <h2 class="about-h2">${product.name} 핵심 포인트</h2>
+              <p class="about-sub">단일 원료 본연의 맛과 영양을 가장 신선한 상태로 담아냈습니다.</p>
+            </div>
+            <div class="principles-grid">
+              ${(product.highlights || [])
+                .map(
+                  (h, i) => `
+                <div class="principle-card ${i === 0 ? 'principle-card--yellow' : i === 1 ? 'principle-card--blue' : 'principle-card--cream'}">
+                  <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">${h.tag}</span>
+                  <h3>${h.title}</h3>
+                  <p>${h.desc}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          `
+          }
         </div>
 
         <!-- 03 / 4-Step BITE ARCHIVE Cycle -->
@@ -574,23 +615,34 @@
         </div>
 
         <!-- 04 / Reviews -->
-        <div class="pdp-section" id="pdp-reviews" style="margin-bottom:0;">
+        <div class="pdp-section" id="pdp-reviews">
           <div class="about-section-head">
-            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">VERIFIED REVIEWS · ★ 4.9</span>
-            <h2 class="about-h2">퍼스트 바이트 실구매 포토리뷰</h2>
+            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">VERIFIED REVIEWS · ★ ${product.rating}</span>
+            <h2 class="about-h2">디어퍼스트 실구매 포토리뷰</h2>
           </div>
           <div class="story-grid">
             ${DATA.stories
               .map(
                 (s) => `
               <article class="story-card">
-                <img src="${s.img}" alt="${s.author}" class="story-card__img" loading="lazy" />
+                <img src="${s.img}" alt="${s.author}" class="story-card__img" loading="lazy" decoding="async" />
                 <p class="story-card__quote">${s.quote}</p>
                 <p class="story-card__author">${s.author}</p>
               </article>
             `
               )
               .join('')}
+          </div>
+        </div>
+
+        <!-- 05 / Related Products -->
+        <div class="pdp-section" style="margin-bottom:0;">
+          <div class="about-section-head">
+            <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">DISCOVER MORE</span>
+            <h2 class="about-h2">함께 둘러보면 좋은 간식</h2>
+          </div>
+          <div class="products-grid-4">
+            ${relatedProducts.map((p) => renderProductCard(p, { isCarousel: false })).join('')}
           </div>
         </div>
       </section>
@@ -1109,35 +1161,48 @@
   const ROUTE_ORDER = {
     home: 0,
     products: 1,
-    'product-first-bite': 2,
+    product: 2,
     about: 3,
   };
 
   let transitionTimer = null;
 
-  function getRouteFromHash() {
+  function parseHashRoute() {
     const hash = window.location.hash.replace(/^#/, '') || 'home';
-    if (hash === 'products') return 'products';
-    if (hash === 'about') return 'about';
-    if (hash === 'product/first-bite') return 'product-first-bite';
-    return 'home';
+    if (hash === 'products') return { route: 'products', productId: null };
+    if (hash === 'about') return { route: 'about', productId: null };
+    if (hash.startsWith('product/')) {
+      const pid = decodeURIComponent(hash.slice('product/'.length));
+      const found = DATA.products.find((p) => p.id === pid);
+      if (found) return { route: 'product', productId: found.id };
+    }
+    return { route: 'home', productId: null };
   }
 
-  function mountRoute(nextRoute) {
+  function mountRoute(nextRoute, productId = null) {
+    const switchedProduct = nextRoute === 'product' && productId && state.activeProductId !== productId;
     state.route = nextRoute;
+    if (nextRoute === 'product' && productId) {
+      state.activeProductId = productId;
+      if (switchedProduct) {
+        state.pdpImgIdx = 0;
+        state.pdpQty = 1;
+        state.pdpMode = 'vip';
+      }
+    }
 
     document.querySelectorAll('[data-nav]').forEach((link) => {
       const target = link.dataset.nav;
       const isMatch =
-        (target === 'products' && (state.route === 'products' || state.route === 'product-first-bite')) ||
+        (target === 'products' && (state.route === 'products' || state.route === 'product')) ||
         (target === 'about' && state.route === 'about');
       link.classList.toggle('is-active', isMatch);
     });
 
     if (state.route === 'products') {
       $app.innerHTML = renderAllProducts();
-    } else if (state.route === 'product-first-bite') {
-      $app.innerHTML = renderFirstBiteDetail();
+    } else if (state.route === 'product') {
+      $app.innerHTML = renderProductDetail(state.activeProductId);
     } else if (state.route === 'about') {
       $app.innerHTML = renderAbout();
     } else {
@@ -1148,10 +1213,12 @@
 
   function renderApp({ animate = false } = {}) {
     const prevRoute = state.route;
-    const nextRoute = getRouteFromHash();
+    const prevProductId = state.activeProductId;
+    const { route: nextRoute, productId: nextProductId } = parseHashRoute();
+    const isSameView = prevRoute === nextRoute && (nextRoute !== 'product' || prevProductId === nextProductId);
 
-    if (!animate || !$app.innerHTML.trim() || prevRoute === nextRoute) {
-      mountRoute(nextRoute);
+    if (!animate || !$app.innerHTML.trim() || isSameView) {
+      mountRoute(nextRoute, nextProductId);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
@@ -1165,7 +1232,7 @@
 
     transitionTimer = setTimeout(() => {
       // 2. Swap DOM & scroll to top while invisible
-      mountRoute(nextRoute);
+      mountRoute(nextRoute, nextProductId);
       window.scrollTo({ top: 0, behavior: 'instant' });
 
       // 3. Position off-axis, force reflow, then glide into place
@@ -1252,18 +1319,14 @@
       return;
     }
 
-    // Product card click -> First Bite goes to dedicated PDP, others open quick-view modal
+    // Product card click -> every product navigates to its own full PDP
     const card = t.closest('[data-product-click]');
     if (card) {
       const vp = card.closest('[data-carousel]');
       if (vp && vp.dataset.justDragged) return;
       const pid = card.dataset.productClick;
       closeModal();
-      if (pid === 'first-bite') {
-        window.location.hash = '#product/first-bite';
-      } else {
-        openQuickProductModal(pid);
-      }
+      window.location.hash = `#product/${pid}`;
       return;
     }
 
@@ -1298,7 +1361,7 @@
     const thumbBtn = t.closest('[data-pdp-img]');
     if (thumbBtn) {
       state.pdpImgIdx = Number(thumbBtn.dataset.pdpImg);
-      $app.innerHTML = renderFirstBiteDetail();
+      $app.innerHTML = renderProductDetail(state.activeProductId);
       return;
     }
 
@@ -1306,7 +1369,7 @@
     const modeBtn = t.closest('[data-pdp-mode]');
     if (modeBtn) {
       state.pdpMode = modeBtn.dataset.pdpMode;
-      $app.innerHTML = renderFirstBiteDetail();
+      $app.innerHTML = renderProductDetail(state.activeProductId);
       return;
     }
 
@@ -1315,17 +1378,29 @@
     if (pdpQtyBtn) {
       const delta = Number(pdpQtyBtn.dataset.pdpQty);
       state.pdpQty = Math.max(1, state.pdpQty + delta);
-      $app.innerHTML = renderFirstBiteDetail();
+      $app.innerHTML = renderProductDetail(state.activeProductId);
+      return;
+    }
+
+    // PDP sticky detail tabs scroll
+    const pdpScrollBtn = t.closest('[data-pdp-scroll]');
+    if (pdpScrollBtn) {
+      const targetEl = document.getElementById(pdpScrollBtn.dataset.pdpScroll);
+      if (targetEl) {
+        const headerH = $header ? $header.offsetHeight : 68;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
       return;
     }
 
     // PDP Add / Buy
     if (t.closest('#pdpAddCartBtn')) {
-      addToCart('first-bite', { qty: state.pdpQty, mode: state.pdpMode, openDrawer: false });
+      addToCart(state.activeProductId, { qty: state.pdpQty, mode: state.pdpMode, openDrawer: false });
       return;
     }
     if (t.closest('#pdpBuyNowBtn')) {
-      addToCart('first-bite', { qty: state.pdpQty, mode: state.pdpMode, openDrawer: true });
+      addToCart(state.activeProductId, { qty: state.pdpQty, mode: state.pdpMode, openDrawer: true });
       return;
     }
 
