@@ -674,7 +674,7 @@
             <div class="wali-visual">
               <span class="pill pill--white wali-visual__name">왈이</span>
               <div class="wali-visual__sprite">
-                <img src="assets/wali-about.png" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
+                <img src="assets/wali-about.png?v=15" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
               </div>
               <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
             </div>
