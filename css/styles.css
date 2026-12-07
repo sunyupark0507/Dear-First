@@ -23,6 +23,15 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Vitro_core';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10-21@1.0/Vitro_core.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0026;
+}
+
 :root {
   --bg-white: #ffffff;
   --bg-cream: #faf7f0;
@@ -49,7 +58,7 @@
   --radius-card: 22px;
   --radius-sm: 16px;
 
-  --font-display: 'OkMallangB', 'KoPub Dotum', sans-serif;
+  --font-display: 'Vitro_core', 'OkMallangB', 'KoPub Dotum', sans-serif;
   --font-display-kr: 'OkDandan', 'KoPub Dotum', sans-serif;
   --font-sans: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-num: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
