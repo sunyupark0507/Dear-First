@@ -23,7 +23,7 @@
       {
         id: 'first-bite',
         name: '퍼스트 바이트 샘플러 (6종 올인원)',
-        image: 'assets/product-first-bite.webp',
+        image: 'assets/product-first-bite.png',
         price: 18600,
         modeLabel: 'RE:BITE 정기구독 (25% 추가할인)',
         qty: 1,
@@ -105,7 +105,7 @@
       <!-- 01 / THE REASON WE EXIST -->
       <section class="hero-main">
         <div class="hero-main__bg">
-          <img src="assets/hero-main.webp" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-main.webp?v=12" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
@@ -202,13 +202,13 @@
               </p>
             </div>
             <div class="curation-wali" aria-hidden="true">
-              <img src="assets/wali-logo.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/wali-logo.webp?v=12" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
 
           <div class="curation-stack">
             <div class="quick-buy-row">
-              <img src="assets/product-chicken-20g.webp" alt="닭가슴살 동결건조 큐브 20g 샘플러" class="quick-buy-row__img" data-product-click="chicken-20g-sampler" loading="lazy" decoding="async" />
+              <img src="assets/product-chicken-20g.png" alt="닭가슴살 동결건조 큐브 20g 샘플러" class="quick-buy-row__img" data-product-click="chicken-20g-sampler" loading="lazy" decoding="async" />
               <div class="quick-buy-row__info" data-product-click="chicken-20g-sampler">
                 <span class="pill pill--white quick-buy-row__step">STEP 01 · FIRST BITE 20g</span>
                 <h3 class="quick-buy-row__title">닭가슴살 동결건조 큐브 20g 샘플러</h3>
@@ -224,7 +224,7 @@
             </div>
 
             <div class="quick-buy-row">
-              <img src="assets/product-duck-jerky.webp" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
+              <img src="assets/product-duck-jerky.png" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
               <div class="quick-buy-row__info" data-product-click="duck-daily-80g">
                 <span class="pill pill--white quick-buy-row__step">STEP 02 · DAILY BITE 80g</span>
                 <h3 class="quick-buy-row__title">오리안심 소프트 저키 80g 본품 팩</h3>
@@ -380,11 +380,11 @@
   function renderFirstBiteDetail() {
     const product = DATA.products.find((p) => p.id === 'first-bite');
     const gallery = [
-      { src: 'assets/product-first-bite.webp', alt: '퍼스트 바이트 6종 올인원 박스' },
-      { src: 'assets/product-chicken-20g.webp', alt: '닭가슴살 20g 소분' },
-      { src: 'assets/product-sweetpotato-chip.webp', alt: '꿀고구마 건조 칩' },
-      { src: 'assets/product-duck-jerky.webp', alt: '오리안심 소프트 저키' },
-      { src: 'assets/product-salmon-cube.webp', alt: '노르웨이 연어 큐브' },
+      { src: 'assets/product-first-bite.png', alt: '퍼스트 바이트 6종 올인원 박스' },
+      { src: 'assets/product-chicken-20g.png', alt: '닭가슴살 20g 소분' },
+      { src: 'assets/product-sweetpotato-chip.png', alt: '꿀고구마 건조 칩' },
+      { src: 'assets/product-duck-jerky.png', alt: '오리안심 소프트 저키' },
+      { src: 'assets/product-salmon-cube.png', alt: '노르웨이 연어 큐브' },
     ];
     const activeImg = gallery[state.pdpImgIdx] || gallery[0];
     const unitPrice = state.pdpMode === 'vip' ? product.vipPrice : product.salePrice;
@@ -605,7 +605,7 @@
       <!-- About Hero -->
       <section class="about-hero">
         <div class="about-hero__bg">
-          <img src="assets/hero-about.webp" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-about.webp?v=12" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
         </div>
         <div class="container about-hero__content">
           <h1 class="about-hero__title">ABOUT US.</h1>
@@ -674,7 +674,7 @@
             <div class="wali-visual">
               <span class="pill pill--white" style="padding:5px 14px;font-size:11px;">왈이</span>
               <div class="wali-visual__sprite">
-                <img src="assets/wali-about.webp" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
+                <img src="assets/wali-about.webp?v=12" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
               </div>
               <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
             </div>
