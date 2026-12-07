@@ -672,7 +672,7 @@
 
           <div class="wali-card">
             <div class="wali-visual">
-              <span class="pill pill--white" style="padding:5px 14px;font-size:11px;">왈이</span>
+              <span class="pill pill--white wali-visual__name">왈이</span>
               <div class="wali-visual__sprite">
                 <img src="assets/wali-about.png" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
               </div>

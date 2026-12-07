@@ -1794,11 +1794,17 @@ img {
   object-fit: contain;
 }
 
+.wali-visual__name {
+  padding: 7px 22px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .wali-visual__caption {
   font-family: var(--font-hand);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink-navy);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-80);
 }
 
 .wali-origin h3 {
