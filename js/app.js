@@ -1186,6 +1186,15 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
 
+    // Logo click: smooth scroll to top when already on Home
+    const logoLink = t.closest('.brand-link, .footer-logo-row');
+    if (logoLink && state.route === 'home') {
+      e.preventDefault();
+      closeModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     // Close modal button
     if (t.closest('[data-close-modal]')) {
       closeModal();
