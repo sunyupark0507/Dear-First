@@ -70,8 +70,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
 }
 
 body {
@@ -244,7 +249,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 32px;
 }
 
 .brand-link {
@@ -270,6 +275,15 @@ img {
 }
 
 .header-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-nav__left,
+.header-nav__right {
   display: flex;
   align-items: center;
   gap: 20px;

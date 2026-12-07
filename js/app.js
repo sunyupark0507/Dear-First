@@ -1198,18 +1198,23 @@
       return;
     }
 
-    // Scroll to section on Home
+    // Scroll to section on Home (offset for sticky header)
     const scrollBtn = t.closest('[data-scroll-target]');
     if (scrollBtn) {
       const targetId = scrollBtn.dataset.scrollTarget;
       closeModal();
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const headerH = $header ? $header.offsetHeight : 68;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      };
       if (state.route !== 'home') {
         window.location.hash = '#home';
-        setTimeout(() => {
-          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 80);
+        setTimeout(scrollToTarget, 80);
       } else {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        scrollToTarget();
       }
       return;
     }
