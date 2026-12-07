@@ -674,7 +674,7 @@
             <div class="wali-visual">
               <span class="pill pill--white" style="padding:5px 14px;font-size:11px;">왈이</span>
               <div class="wali-visual__sprite">
-                <img src="assets/wali-sprite.png" alt="디어퍼스트 캐릭터 왈이" />
+                <img src="assets/wali-about.png?v=8" alt="디어퍼스트 캐릭터 왈이" />
               </div>
               <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
             </div>
