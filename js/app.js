@@ -669,7 +669,7 @@
       <section class="about-section">
         <div class="container">
           <div class="about-section-head">
-            <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">BRAND STORY · 한 입마다, 새로운 발견.</span>
+            <span class="pill pill--cream about-pill-nunito" style="padding:6px 14px;">BRAND STORY · 한 입마다, 새로운 발견.</span>
             <h2 class="about-h2">브랜드 스토리</h2>
             <p class="about-sub">Discover Together — 함께 알아가고, 새롭게 발견하는 즐거움</p>
           </div>
@@ -677,11 +677,11 @@
           <div class="brand-story-grid">
             <div class="story-box story-box--cream">
               <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
-                <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">01 · 매번 새로운 처음</span>
+                <span class="pill pill--white about-pill-nunito" style="padding:5px 12px;">01 · 매번 새로운 처음</span>
                 <div class="story-box__text">
                   <p>
                     반려견과의 일상은 늘 새로운 ‘처음’으로 이어집니다. 처음 집에 온 날의 낯선 공간과 냄새부터,
-                    처음 맛보는 재료, 처음 만나는 취향까지— 강아지에게 세상은 매번 새로운 경험으로 채워집니다.
+                    처음 맛보는 재료, 처음 만나는 취향까지 - 강아지에게 세상은 매번 새로운 경험으로 채워집니다.
                   </p>
                   <p>
                     이는 보호자에게도 마찬가지입니다. 처음 반려견을 맞이한 보호자도, 이미 오랜 시간을 함께한 보호자도
@@ -694,14 +694,14 @@
 
             <div class="story-box story-box--blue">
               <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
-                <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">02 · 한 입으로 건네는 마음</span>
+                <span class="pill pill--white about-pill-nunito" style="padding:5px 12px;">02 · 한 입으로 건네는 마음</span>
                 <div class="story-box__text">
                   <p>
                     보호자는 작은 한 입으로 마음을 건네고, 강아지는 꼬리와 표정으로 자신의 취향을 들려줍니다.
                     그 작은 경험과 반응이 차곡차곡 쌓이며 우리는 서로를 조금 더 깊이 알게 됩니다.
                   </p>
                   <p>
-                    <strong>DEAR FIRST</strong>는 반려견과 보호자가 서로의 취향을 처음 발견하는 모든 순간을 위한 브랜드입니다.
+                    DEAR FIRST는 반려견과 보호자가 서로의 취향을 처음 발견하는 모든 순간을 위한 브랜드입니다.
                   </p>
                 </div>
               </div>
@@ -717,8 +717,8 @@
       <section class="about-section about-section--cream">
         <div class="container">
           <div class="about-section-head">
-            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">CHARACTER &amp; ORIGIN STORY</span>
-            <h2 class="about-h2" style="font-family:var(--font-sans);font-weight:800;">첫 한 입 탐험가 “왈이”</h2>
+            <span class="pill pill--yellow about-pill-nunito" style="padding:6px 14px;">CHARACTER &amp; ORIGIN STORY</span>
+            <h2 class="about-h2--wali">첫 한 입 탐험가 “왈이”</h2>
             <p class="wali-quote">"서툴렀던 우리의 첫 만남, 한 입씩 알아가며 취향이 되다."</p>
           </div>
 
@@ -752,9 +752,9 @@
       </section>
 
       <!-- 03 / OUR PRINCIPLES -->
-      <section class="about-section">
+      <section class="about-section about-section--principles">
         <div class="container">
-          <h2 class="section-display-title">OUR PRINCIPLES</h2>
+          <h2 class="about-principles-title">OUR PRINCIPLES</h2>
           <div class="principles-grid">
             <div class="principle-card principle-card--yellow">
               <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">01 · FIRST BITE EMPATHY</span>
