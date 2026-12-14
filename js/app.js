@@ -852,7 +852,6 @@
   let biteShowcaseCleanup = null;
 
   function renderBiteArchive() {
-    const first = BITE_ARCHIVE_SCREENS[0];
     return `
       <!-- 01 / BITE ARCHIVE Hero -->
       <section class="ba-hero">
@@ -874,7 +873,7 @@
         </div>
       </section>
 
-      <!-- 02 / Pethroom-Style 5-Screen Interactive App Showcase -->
+      <!-- 02 / Pethroom-Style 5-Screen Auto-Sliding App Showcase -->
       <section class="ba-showcase" id="baShowcaseSection">
         <div class="container ba-showcase__head">
           <div class="ba-showcase__wordmark">
@@ -883,18 +882,11 @@
           </div>
           <h2 class="ba-showcase__title">한 입의 기록이 만드는<br />우리 아이만의 취향 리포트</h2>
           <p class="ba-showcase__sub">
-            화면을 좌우로 드래그하거나 양옆의 미리보기 화면을 클릭해 BITE ARCHIVE 앱의 8가지 핵심 화면을 쭉 살펴보세요.
+            QR 스캔부터 캘린더 기록, 왈이 도감, 맞춤 간식 큐레이션까지 BITE ARCHIVE 앱의 주요 화면을 한눈에 살펴보세요.
           </p>
         </div>
 
         <div class="ba-stage-wrap">
-          <button type="button" class="ba-nav-btn ba-nav-btn--prev" id="baPrevBtn" aria-label="이전 화면">
-            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
-          </button>
-          <button type="button" class="ba-nav-btn ba-nav-btn--next" id="baNextBtn" aria-label="다음 화면">
-            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
-          </button>
-
           <div class="ba-stage" id="baStage">
             <!-- Static Centered White iPhone Frame -->
             <div class="ba-phone-bezel" aria-hidden="true">
@@ -915,29 +907,11 @@
               ${BITE_ARCHIVE_SCREENS.map(
                 (s, idx) => `
                 <figure class="ba-slide" data-slide-idx="${idx}" data-offset="hidden-right" role="button" tabindex="0" aria-label="${s.title}">
-                  <img src="${s.img}" alt="${s.title}" draggable="false" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async" />
+                  <img src="${s.img}" alt="${s.title}" draggable="false" loading="${idx < 5 ? 'eager' : 'lazy'}" decoding="async" />
                 </figure>
               `
               ).join('')}
             </div>
-          </div>
-
-          <!-- Active Slide Caption -->
-          <div class="ba-caption" id="baCaption" aria-live="polite">
-            <span class="ba-caption__step" id="baCaptionStep">${first.step}</span>
-            <h3 class="ba-caption__title" id="baCaptionTitle">${first.title}</h3>
-            <p class="ba-caption__desc" id="baCaptionDesc">${first.desc}</p>
-          </div>
-
-          <!-- Quick Screen Selector Pills -->
-          <div class="ba-pills" id="baPills" role="tablist" aria-label="앱 화면 선택">
-            ${BITE_ARCHIVE_SCREENS.map(
-              (s, idx) => `
-              <button type="button" class="ba-pill-tab ${idx === 0 ? 'is-active' : ''}" data-go-slide="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
-                0${idx + 1} ${s.tabLabel}
-              </button>
-            `
-            ).join('')}
           </div>
         </div>
       </section>
@@ -1008,18 +982,11 @@
 
     const stage = document.getElementById('baStage');
     const slides = Array.from(document.querySelectorAll('#baSlides .ba-slide'));
-    const pills = Array.from(document.querySelectorAll('#baPills .ba-pill-tab'));
-    const prevBtn = document.getElementById('baPrevBtn');
-    const nextBtn = document.getElementById('baNextBtn');
-    const stepEl = document.getElementById('baCaptionStep');
-    const titleEl = document.getElementById('baCaptionTitle');
-    const descEl = document.getElementById('baCaptionDesc');
     if (!stage || !slides.length) return;
 
     const total = slides.length;
     let activeIdx = 0;
     let autoTimer = null;
-    let isHovered = false;
     let isDragging = false;
     let startX = 0;
     let draggedPx = 0;
@@ -1042,17 +1009,6 @@
           el.setAttribute('aria-hidden', 'true');
         }
       });
-
-      const current = BITE_ARCHIVE_SCREENS[activeIdx];
-      if (stepEl) stepEl.textContent = current.step;
-      if (titleEl) titleEl.textContent = current.title;
-      if (descEl) descEl.textContent = current.desc;
-
-      pills.forEach((btn, idx) => {
-        const active = idx === activeIdx;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
     };
 
     const goTo = (nextIdx) => {
@@ -1069,23 +1025,11 @@
 
     const startAuto = () => {
       stopAuto();
-      if (isHovered || isDragging) return;
+      if (isDragging) return;
       autoTimer = setInterval(() => {
         goTo(activeIdx + 1);
-      }, 3600);
+      }, 2400);
     };
-
-    const onPrev = () => {
-      goTo(activeIdx - 1);
-      startAuto();
-    };
-    const onNext = () => {
-      goTo(activeIdx + 1);
-      startAuto();
-    };
-
-    prevBtn?.addEventListener('click', onPrev);
-    nextBtn?.addEventListener('click', onNext);
 
     slides.forEach((el, idx) => {
       el.addEventListener('click', () => {
@@ -1101,13 +1045,6 @@
           goTo(idx);
           startAuto();
         }
-      });
-    });
-
-    pills.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        goTo(idx);
-        startAuto();
       });
     });
 
@@ -1140,15 +1077,6 @@
       startAuto();
     };
 
-    const onMouseEnter = () => {
-      isHovered = true;
-      stopAuto();
-    };
-    const onMouseLeave = () => {
-      isHovered = false;
-      startAuto();
-    };
-
     const onKeyDown = (e) => {
       if (state.route !== 'bite-archive') return;
       if (e.key === 'ArrowRight') {
@@ -1163,8 +1091,6 @@
     stage.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
-    stage.addEventListener('mouseenter', onMouseEnter);
-    stage.addEventListener('mouseleave', onMouseLeave);
     window.addEventListener('keydown', onKeyDown);
 
     renderPositions();
