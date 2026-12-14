@@ -884,18 +884,12 @@
 
         <div class="ba-stage-wrap">
           <div class="ba-stage" id="baStage">
-            <!-- Static Centered White iPhone Frame -->
+            <!-- 3D Sculpted Clay-White iPhone Back Body & Side Hardware Buttons -->
             <div class="ba-phone-bezel" aria-hidden="true">
-              <div class="ba-phone-bezel__statusbar">
-                <span>9:41</span>
-                <span class="ba-phone-bezel__notch"></span>
-                <span class="ba-phone-bezel__icons">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8"/></svg>
-                  <svg viewBox="0 0 22 12"><rect x="0.5" y="1" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3" width="14" height="6" rx="1"/><rect x="19.5" y="4" width="2" height="4" rx="0.8"/></svg>
-                </span>
-              </div>
-              <div class="ba-phone-bezel__viewport"></div>
-              <span class="ba-phone-bezel__homebar"></span>
+              <span class="ba-phone-btn ba-phone-btn--mute"></span>
+              <span class="ba-phone-btn ba-phone-btn--vol-up"></span>
+              <span class="ba-phone-btn ba-phone-btn--vol-down"></span>
+              <span class="ba-phone-btn ba-phone-btn--power"></span>
             </div>
 
             <!-- 8 Real App Screen Slides -->
@@ -907,6 +901,20 @@
                 </figure>
               `
               ).join('')}
+            </div>
+
+            <!-- 3D Front Sculpted Bezel Overlay (frames active slide cleanly on top) -->
+            <div class="ba-phone-overlay" aria-hidden="true">
+              <div class="ba-phone-overlay__statusbar">
+                <span>9:41</span>
+                <span class="ba-phone-overlay__speaker"></span>
+                <span class="ba-phone-overlay__icons">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8"/></svg>
+                  <svg viewBox="0 0 22 12"><rect x="0.5" y="1" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3" width="14" height="6" rx="1"/><rect x="19.5" y="4" width="2" height="4" rx="0.8"/></svg>
+                </span>
+              </div>
+              <div class="ba-phone-overlay__screen-rim"></div>
+              <span class="ba-phone-overlay__homebar"></span>
             </div>
           </div>
         </div>
