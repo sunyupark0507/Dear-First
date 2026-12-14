@@ -1786,7 +1786,7 @@
   document.getElementById('openMenuBtn').addEventListener('click', () => {
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-        <span style="font-family:var(--font-display);font-size:20px;">DEAR FIRST</span>
+        <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="145" height="22" style="height:22px;width:auto;display:block;object-fit:contain;" />
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">

@@ -81,6 +81,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
+  scrollbar-gutter: stable;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
@@ -265,14 +266,16 @@ img {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  height: 100%;
   flex-shrink: 0;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  display: block;
+  height: 24px;
+  width: auto;
   object-fit: contain;
+  transform: translateY(-1px);
 }
 
 .brand-wordmark {
@@ -1982,16 +1985,15 @@ img {
 }
 
 .footer-logo-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
 }
 
 .footer-logo-row img {
-  width: 44px;
-  height: 27px;
+  display: block;
+  width: auto;
+  height: 26px;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 .footer-logo-row span {
