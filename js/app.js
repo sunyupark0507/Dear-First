@@ -1795,7 +1795,6 @@
         <a href="#products" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ALL PRODUCTS · 전체 상품 (4단)</a>
         <a href="#product/first-bite" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>FIRST BITE · 퍼스트 바이트 상세</a>
         <a href="#about" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ABOUT US · 브랜드 &amp; 왈이 스토리</a>
-        <button type="button" class="pill pill--blue" style="padding:13px;justify-content:flex-start;" data-scroll-target="rebite-section">정기구독 RE:BITE</button>
       </div>
     `);
   });
