@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png?v=7" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=7" />
   <link rel="preload" as="image" href="assets/hero-main.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/wali-logo.png" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/logo-horizontal.png" fetchpriority="high" />
 
   <!-- Fonts: OK Mallang B + OK DanDan (in styles.css), KoPub Dotum, Nunito & Gaegu (Figma v4) -->
@@ -17,14 +18,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopub@1.0/kopubdotum.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@800&display=swap" />
 
-  <link rel="stylesheet" href="css/styles.css?v=26" />
+  <link rel="stylesheet" href="css/styles.css?v=27" />
 </head>
 <body>
   <!-- Sticky Header (DF4 / No Ad Banner) -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#home" class="brand-link" aria-label="DEAR FIRST 홈으로">
-        <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="159" height="24" class="brand-logo" decoding="async" fetchpriority="high" />
+        <img src="assets/wali-logo.png" alt="" width="40" height="40" class="brand-logo" decoding="async" fetchpriority="high" />
+        <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="132" height="20" class="brand-wordmark-img" decoding="async" fetchpriority="high" />
       </a>
 
       <nav class="header-nav" aria-label="주요 메뉴">
@@ -66,7 +68,8 @@
     <div class="container footer-inner">
       <div class="footer-company">
         <a href="#home" class="footer-logo-row" aria-label="DEAR FIRST 홈으로">
-          <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="172" height="26" loading="lazy" decoding="async" />
+          <img src="assets/logo.png" alt="" width="44" height="27" class="footer-brand-icon" loading="lazy" decoding="async" />
+          <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="145" height="22" class="footer-wordmark-img" loading="lazy" decoding="async" />
         </a>
         <p class="footer-slogan">한 입마다, 새로운 발견. · Discover Together.</p>
         <div class="footer-meta">
@@ -130,7 +133,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
 </body>
 </html>

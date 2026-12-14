@@ -1786,7 +1786,10 @@
   document.getElementById('openMenuBtn').addEventListener('click', () => {
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-        <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="145" height="22" style="height:22px;width:auto;display:block;object-fit:contain;" />
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+          <img src="assets/wali-logo.png" alt="" width="30" height="30" style="width:30px;height:30px;display:block;object-fit:contain;" />
+          <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="126" height="19" style="height:19px;width:auto;display:block;object-fit:contain;" />
+        </div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
