@@ -864,10 +864,10 @@
           </p>
           <div class="ba-hero__actions">
             <a href="${LIVE_APP_URL}" target="_blank" rel="noopener noreferrer" class="pill pill--yellow ba-hero__cta">
-              BITE ARCHIVE 앱 직접 체험하기 ↗
+              BITE ARCHIVE 앱 직접 체험하기
             </a>
             <button type="button" class="pill pill--cream ba-hero__cta" data-ba-scroll="baShowcaseSection">
-              앱 화면 둘러보기 ↓
+              앱 화면 둘러보기
             </button>
           </div>
         </div>
@@ -876,10 +876,6 @@
       <!-- 02 / Pethroom-Style 5-Screen Auto-Sliding App Showcase -->
       <section class="ba-showcase" id="baShowcaseSection">
         <div class="container ba-showcase__head">
-          <div class="ba-showcase__wordmark">
-            <img src="assets/wali-logo.png" alt="DEAR FIRST" />
-            <span>BITE ARCHIVE</span>
-          </div>
           <h2 class="ba-showcase__title">한 입의 기록이 만드는<br />우리 아이만의 취향 리포트</h2>
           <p class="ba-showcase__sub">
             QR 스캔부터 캘린더 기록, 왈이 도감, 맞춤 간식 큐레이션까지 BITE ARCHIVE 앱의 주요 화면을 한눈에 살펴보세요.
