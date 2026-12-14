@@ -253,8 +253,8 @@
               <p class="archive-sub">패키지 뒷면 QR 스캔 한 번으로 완성하는 우리 아이 캘린더 기록 &amp; 왈이 도감</p>
             </div>
             <div class="store-btns">
-              <button type="button" class="pill pill--yellow store-btn" data-toast="App Store에서 BITE ARCHIVE 앱을 확인하세요.">App Store 다운로드 →</button>
-              <button type="button" class="pill pill--blue store-btn" data-toast="Google Play에서 BITE ARCHIVE 앱을 확인하세요.">Google Play 다운로드 →</button>
+              <a href="#bite-archive" class="pill pill--yellow store-btn">앱 화면 둘러보기 →</a>
+              <a href="https://sunyupark0507.github.io/dear-first-app/?v=57" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
             </div>
           </div>
 
@@ -778,6 +778,407 @@
   }
 
   /* ------------------------------------------------------------------------
+     WEB 04: BITE ARCHIVE APP PAGE (Pethroom Robot Lab Inspired Showcase)
+     ------------------------------------------------------------------------ */
+  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=57';
+
+  const BITE_ARCHIVE_SCREENS = [
+    {
+      id: 'home',
+      tabLabel: '홈',
+      step: '01 / 08 · HOME DASHBOARD',
+      title: '왈이의 취향 공간 (홈)',
+      desc: '오늘의 기록, 발견한 재료 6종, 최근 급여 이력과 맞춤 추천 간식을 한눈에 확인해요.',
+      img: 'assets/app-screens/app-01-home.png',
+    },
+    {
+      id: 'calendar',
+      tabLabel: '한 입 캘린더',
+      step: '02 / 08 · TASTE CALENDAR',
+      title: '한 입 캘린더',
+      desc: '월별 급여 이력과 날짜별 반응을 캘린더로 차곡차곡 정리하고 한눈에 되돌아봐요.',
+      img: 'assets/app-screens/app-02-calendar.png',
+    },
+    {
+      id: 'record',
+      tabLabel: '오늘의 기록',
+      step: '03 / 08 · QUICK LOGGING',
+      title: '10초 한 입 기록하기',
+      desc: '간식 선택부터 완식 여부, 첫 입 태도, 이상 반응, 사진·메모까지 10초 만에 남겨요.',
+      img: 'assets/app-screens/app-03-record.png',
+    },
+    {
+      id: 'qr',
+      tabLabel: '3초 QR 스캔',
+      step: '04 / 08 · PACKAGE QR SCAN',
+      title: '파우치 뒷면 3초 QR 스캔',
+      desc: '간식 패키지의 QR을 비추면 단일 원료 정보와 레시피가 자동으로 등록돼요.',
+      img: 'assets/app-screens/app-04-qr.png',
+    },
+    {
+      id: 'dex',
+      tabLabel: '왈이 도감',
+      step: '05 / 08 · WALI CHARACTER DEX',
+      title: '변신하는 왈이 도감',
+      desc: '새로운 원료를 경험할 때마다 구마왈이·꼬꼬왈이·연어왈이 캐릭터 카드가 해금돼요.',
+      img: 'assets/app-screens/app-05-dex.png',
+    },
+    {
+      id: 'dex-detail',
+      tabLabel: '취향 리포트',
+      step: '06 / 08 · PREFERENCE REPORT',
+      title: '원료별 취향 스탯 리포트',
+      desc: '완식률, 첫 입 반응, 재급여 의사 데이터를 분석해 우리 아이의 최애 원료를 찾아줘요.',
+      img: 'assets/app-screens/app-06-dex-detail.png',
+    },
+    {
+      id: 'snacks',
+      tabLabel: '간식 큐레이션',
+      step: '07 / 08 · SINGLE INGREDIENT SHOP',
+      title: '단일 원료 간식 큐레이션',
+      desc: '원료 필터로 20g 소분 샘플러부터 80g 데일리 본품까지 우리 아이에게 꼭 맞는 간식을 골라요.',
+      img: 'assets/app-screens/app-07-snacks.png',
+    },
+    {
+      id: 'snack-detail',
+      tabLabel: '간식 상세',
+      step: '08 / 08 · SNACK DETAIL & GUIDE',
+      title: '간식 상세 & 연결된 왈이 도감',
+      desc: '간식별 선호도 점수, 연결된 왈이 캐릭터, 이전 반응 기록을 보고 바로 재구매할 수 있어요.',
+      img: 'assets/app-screens/app-08-snack-detail.png',
+    },
+  ];
+
+  let biteShowcaseCleanup = null;
+
+  function renderBiteArchive() {
+    const first = BITE_ARCHIVE_SCREENS[0];
+    return `
+      <!-- 01 / BITE ARCHIVE Hero -->
+      <section class="ba-hero">
+        <div class="container ba-hero__inner">
+          <span class="ba-hero__eyebrow">DEAR FIRST · BITE ARCHIVE APP</span>
+          <h1 class="ba-hero__title">우리 아이의 첫 한 입,<br /><span>데이터로 기록하는 취향 도감</span></h1>
+          <p class="ba-hero__desc">
+            20g 소분 파우치 뒷면의 QR을 스캔하는 순간 시작되는 BITE ARCHIVE.
+            캘린더 기록부터 변신하는 왈이 도감, 원료별 선호도 리포트까지 실제 앱 화면을 한눈에 둘러보세요.
+          </p>
+          <div class="ba-hero__actions">
+            <a href="${LIVE_APP_URL}" target="_blank" rel="noopener noreferrer" class="pill pill--yellow ba-hero__cta">
+              BITE ARCHIVE 앱 직접 체험하기 ↗
+            </a>
+            <button type="button" class="pill pill--cream ba-hero__cta" data-ba-scroll="baShowcaseSection">
+              앱 화면 둘러보기 ↓
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Pethroom-Style 5-Screen Interactive App Showcase -->
+      <section class="ba-showcase" id="baShowcaseSection">
+        <div class="container ba-showcase__head">
+          <div class="ba-showcase__wordmark">
+            <img src="assets/wali-logo.png" alt="DEAR FIRST" />
+            <span>BITE ARCHIVE</span>
+          </div>
+          <h2 class="ba-showcase__title">한 입의 기록이 만드는<br />우리 아이만의 취향 리포트</h2>
+          <p class="ba-showcase__sub">
+            화면을 좌우로 드래그하거나 양옆의 미리보기 화면을 클릭해 BITE ARCHIVE 앱의 8가지 핵심 화면을 쭉 살펴보세요.
+          </p>
+        </div>
+
+        <div class="ba-stage-wrap">
+          <button type="button" class="ba-nav-btn ba-nav-btn--prev" id="baPrevBtn" aria-label="이전 화면">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <button type="button" class="ba-nav-btn ba-nav-btn--next" id="baNextBtn" aria-label="다음 화면">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
+
+          <div class="ba-stage" id="baStage">
+            <!-- Static Centered White iPhone Frame -->
+            <div class="ba-phone-bezel" aria-hidden="true">
+              <div class="ba-phone-bezel__statusbar">
+                <span>9:41</span>
+                <span class="ba-phone-bezel__notch"></span>
+                <span class="ba-phone-bezel__icons">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8"/></svg>
+                  <svg viewBox="0 0 22 12"><rect x="0.5" y="1" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3" width="14" height="6" rx="1"/><rect x="19.5" y="4" width="2" height="4" rx="0.8"/></svg>
+                </span>
+              </div>
+              <div class="ba-phone-bezel__viewport"></div>
+              <span class="ba-phone-bezel__homebar"></span>
+            </div>
+
+            <!-- 8 Real App Screen Slides -->
+            <div class="ba-slides" id="baSlides">
+              ${BITE_ARCHIVE_SCREENS.map(
+                (s, idx) => `
+                <figure class="ba-slide" data-slide-idx="${idx}" data-offset="hidden-right" role="button" tabindex="0" aria-label="${s.title}">
+                  <img src="${s.img}" alt="${s.title}" draggable="false" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async" />
+                </figure>
+              `
+              ).join('')}
+            </div>
+          </div>
+
+          <!-- Active Slide Caption -->
+          <div class="ba-caption" id="baCaption" aria-live="polite">
+            <span class="ba-caption__step" id="baCaptionStep">${first.step}</span>
+            <h3 class="ba-caption__title" id="baCaptionTitle">${first.title}</h3>
+            <p class="ba-caption__desc" id="baCaptionDesc">${first.desc}</p>
+          </div>
+
+          <!-- Quick Screen Selector Pills -->
+          <div class="ba-pills" id="baPills" role="tablist" aria-label="앱 화면 선택">
+            ${BITE_ARCHIVE_SCREENS.map(
+              (s, idx) => `
+              <button type="button" class="ba-pill-tab ${idx === 0 ? 'is-active' : ''}" data-go-slide="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                0${idx + 1} ${s.tabLabel}
+              </button>
+            `
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / 4 Core Feature Pillars -->
+      <section class="ba-pillars-section">
+        <div class="container">
+          <div class="ba-pillars-head">
+            <p class="ba-pillars-head__eyebrow">BITE ARCHIVE SYSTEM</p>
+            <h2 class="ba-pillars-head__title">실패 없는 첫 한 입을 위한 4가지 연결 경험</h2>
+          </div>
+
+          <div class="ba-pillars-grid">
+            <article class="ba-pillar-card ba-pillar-card--yellow">
+              <span class="ba-pillar-card__num">01</span>
+              <span class="ba-pillar-card__en">3-SECOND QR SCAN</span>
+              <h3 class="ba-pillar-card__title">파우치 뒷면 3초 스캔</h3>
+              <p class="ba-pillar-card__desc">패키지 QR을 스캔하면 단일 원료 정보와 급여 가이드가 즉시 연동되어 번거로운 입력을 줄여요.</p>
+            </article>
+            <article class="ba-pillar-card">
+              <span class="ba-pillar-card__num">02</span>
+              <span class="ba-pillar-card__en">TASTE CALENDAR</span>
+              <h3 class="ba-pillar-card__title">한 입 캘린더 기록</h3>
+              <p class="ba-pillar-card__desc">날짜별 기호도, 접근 태도, 알러지 이상 반응을 10초 만에 기록해 아이의 식습관을 관리해요.</p>
+            </article>
+            <article class="ba-pillar-card ba-pillar-card--blue">
+              <span class="ba-pillar-card__num">03</span>
+              <span class="ba-pillar-card__en">WALI CHARACTER DEX</span>
+              <h3 class="ba-pillar-card__title">변신하는 왈이 도감</h3>
+              <p class="ba-pillar-card__desc">새로운 원료를 경험할 때마다 구마왈이·꼬꼬왈이·연어왈이 캐릭터가 해금되어 기록이 즐거워져요.</p>
+            </article>
+            <article class="ba-pillar-card">
+              <span class="ba-pillar-card__num">04</span>
+              <span class="ba-pillar-card__en">SMART CURATION</span>
+              <h3 class="ba-pillar-card__title">데이터 기반 맞춤 추천</h3>
+              <p class="ba-pillar-card__desc">누적된 완식률과 선호도 리포트를 바탕으로 실패 없는 80g 데일리 본품과 정기구독을 연결해요.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / Bottom Live App CTA Band -->
+      <section class="ba-cta-band">
+        <div class="container ba-cta-inner">
+          <div class="ba-cta-copy">
+            <p class="ba-cta-eyebrow">TRY BITE ARCHIVE NOW</p>
+            <h2 class="ba-cta-title">지금 바로 BITE ARCHIVE 웹앱을 직접 조작해보세요</h2>
+            <p class="ba-cta-desc">별도 설치 없이 브라우저에서 캘린더 기록, QR 스캔 테스트, 왈이 도감 카드까지 그대로 체험할 수 있어요.</p>
+          </div>
+          <div class="ba-cta-actions">
+            <a href="${LIVE_APP_URL}" target="_blank" rel="noopener noreferrer" class="pill pill--yellow ba-hero__cta">
+              실제 앱 열어보기 ↗
+            </a>
+            <a href="#product/first-bite" class="pill pill--blue ba-hero__cta">
+              퍼스트 바이트 샘플러 보기 →
+            </a>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function initBiteShowcase() {
+    if (typeof biteShowcaseCleanup === 'function') {
+      biteShowcaseCleanup();
+      biteShowcaseCleanup = null;
+    }
+
+    const stage = document.getElementById('baStage');
+    const slides = Array.from(document.querySelectorAll('#baSlides .ba-slide'));
+    const pills = Array.from(document.querySelectorAll('#baPills .ba-pill-tab'));
+    const prevBtn = document.getElementById('baPrevBtn');
+    const nextBtn = document.getElementById('baNextBtn');
+    const stepEl = document.getElementById('baCaptionStep');
+    const titleEl = document.getElementById('baCaptionTitle');
+    const descEl = document.getElementById('baCaptionDesc');
+    if (!stage || !slides.length) return;
+
+    const total = slides.length;
+    let activeIdx = 0;
+    let autoTimer = null;
+    let isHovered = false;
+    let isDragging = false;
+    let startX = 0;
+    let draggedPx = 0;
+
+    const getCircularOffset = (idx, center) => {
+      let diff = (idx - center) % total;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      return diff;
+    };
+
+    const renderPositions = () => {
+      slides.forEach((el, idx) => {
+        const diff = getCircularOffset(idx, activeIdx);
+        if (diff >= -2 && diff <= 2) {
+          el.dataset.offset = String(diff);
+          el.setAttribute('aria-hidden', 'false');
+        } else {
+          el.dataset.offset = diff < 0 ? 'hidden-left' : 'hidden-right';
+          el.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      const current = BITE_ARCHIVE_SCREENS[activeIdx];
+      if (stepEl) stepEl.textContent = current.step;
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+
+      pills.forEach((btn, idx) => {
+        const active = idx === activeIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+
+    const goTo = (nextIdx) => {
+      activeIdx = ((nextIdx % total) + total) % total;
+      renderPositions();
+    };
+
+    const stopAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (isHovered || isDragging) return;
+      autoTimer = setInterval(() => {
+        goTo(activeIdx + 1);
+      }, 3600);
+    };
+
+    const onPrev = () => {
+      goTo(activeIdx - 1);
+      startAuto();
+    };
+    const onNext = () => {
+      goTo(activeIdx + 1);
+      startAuto();
+    };
+
+    prevBtn?.addEventListener('click', onPrev);
+    nextBtn?.addEventListener('click', onNext);
+
+    slides.forEach((el, idx) => {
+      el.addEventListener('click', () => {
+        if (Math.abs(draggedPx) > 10) return;
+        if (idx !== activeIdx) {
+          goTo(idx);
+          startAuto();
+        }
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goTo(idx);
+          startAuto();
+        }
+      });
+    });
+
+    pills.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        goTo(idx);
+        startAuto();
+      });
+    });
+
+    const onPointerDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      isDragging = true;
+      startX = e.clientX;
+      draggedPx = 0;
+      stage.classList.add('is-dragging');
+      stopAuto();
+    };
+
+    const onPointerMove = (e) => {
+      if (!isDragging) return;
+      draggedPx = e.clientX - startX;
+    };
+
+    const onPointerUp = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      stage.classList.remove('is-dragging');
+      if (draggedPx < -44) {
+        goTo(activeIdx + 1);
+      } else if (draggedPx > 44) {
+        goTo(activeIdx - 1);
+      }
+      setTimeout(() => {
+        draggedPx = 0;
+      }, 40);
+      startAuto();
+    };
+
+    const onMouseEnter = () => {
+      isHovered = true;
+      stopAuto();
+    };
+    const onMouseLeave = () => {
+      isHovered = false;
+      startAuto();
+    };
+
+    const onKeyDown = (e) => {
+      if (state.route !== 'bite-archive') return;
+      if (e.key === 'ArrowRight') {
+        goTo(activeIdx + 1);
+        startAuto();
+      } else if (e.key === 'ArrowLeft') {
+        goTo(activeIdx - 1);
+        startAuto();
+      }
+    };
+
+    stage.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    stage.addEventListener('mouseenter', onMouseEnter);
+    stage.addEventListener('mouseleave', onMouseLeave);
+    window.addEventListener('keydown', onKeyDown);
+
+    renderPositions();
+    startAuto();
+
+    biteShowcaseCleanup = () => {
+      stopAuto();
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }
+
+  /* ------------------------------------------------------------------------
      Horizontal Scroll Carousel Setup (Silky rAF Inertia Wheel + Drag Momentum)
      ------------------------------------------------------------------------ */
   function initCarousels() {
@@ -1160,15 +1561,17 @@
      ------------------------------------------------------------------------ */
   const ROUTE_ORDER = {
     home: 0,
-    products: 1,
-    product: 2,
-    about: 3,
+    'bite-archive': 1,
+    products: 2,
+    product: 3,
+    about: 4,
   };
 
   let transitionTimer = null;
 
   function parseHashRoute() {
     const hash = window.location.hash.replace(/^#/, '') || 'home';
+    if (hash === 'bite-archive') return { route: 'bite-archive', productId: null };
     if (hash === 'products') return { route: 'products', productId: null };
     if (hash === 'about') return { route: 'about', productId: null };
     if (hash.startsWith('product/')) {
@@ -1180,6 +1583,11 @@
   }
 
   function mountRoute(nextRoute, productId = null) {
+    if (typeof biteShowcaseCleanup === 'function') {
+      biteShowcaseCleanup();
+      biteShowcaseCleanup = null;
+    }
+
     const switchedProduct = nextRoute === 'product' && productId && state.activeProductId !== productId;
     state.route = nextRoute;
     if (nextRoute === 'product' && productId) {
@@ -1194,12 +1602,16 @@
     document.querySelectorAll('[data-nav]').forEach((link) => {
       const target = link.dataset.nav;
       const isMatch =
+        (target === 'bite-archive' && state.route === 'bite-archive') ||
         (target === 'products' && (state.route === 'products' || state.route === 'product')) ||
         (target === 'about' && state.route === 'about');
       link.classList.toggle('is-active', isMatch);
     });
 
-    if (state.route === 'products') {
+    if (state.route === 'bite-archive') {
+      $app.innerHTML = renderBiteArchive();
+      initBiteShowcase();
+    } else if (state.route === 'products') {
       $app.innerHTML = renderAllProducts();
     } else if (state.route === 'product') {
       $app.innerHTML = renderProductDetail(state.activeProductId);
@@ -1382,6 +1794,18 @@
       return;
     }
 
+    // BITE ARCHIVE internal scroll
+    const baScrollBtn = t.closest('[data-ba-scroll]');
+    if (baScrollBtn) {
+      const targetEl = document.getElementById(baScrollBtn.dataset.baScroll);
+      if (targetEl) {
+        const headerH = $header ? $header.offsetHeight : 68;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+      return;
+    }
+
     // PDP sticky detail tabs scroll
     const pdpScrollBtn = t.closest('[data-pdp-scroll]');
     if (pdpScrollBtn) {
@@ -1445,8 +1869,9 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <a href="#home" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>HOME · 메인 페이지</a>
+        <a href="#bite-archive" class="pill pill--yellow" style="padding:13px;justify-content:flex-start;" data-close-modal>BITE ARCHIVE · 앱 화면 둘러보기</a>
         <a href="#products" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ALL PRODUCTS · 전체 상품 (4단)</a>
-        <a href="#product/first-bite" class="pill pill--yellow" style="padding:13px;justify-content:flex-start;" data-close-modal>FIRST BITE · 퍼스트 바이트 상세</a>
+        <a href="#product/first-bite" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>FIRST BITE · 퍼스트 바이트 상세</a>
         <a href="#about" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ABOUT US · 브랜드 &amp; 왈이 스토리</a>
         <button type="button" class="pill pill--blue" style="padding:13px;justify-content:flex-start;" data-scroll-target="rebite-section">정기구독 RE:BITE</button>
       </div>
