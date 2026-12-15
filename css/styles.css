@@ -5435,7 +5435,8 @@ img {
   min-height: 360px;
   display: flex;
   align-items: center;
-  padding: 56px 0;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 .goods-hero__copy {
@@ -5498,10 +5499,10 @@ img {
 
 .goods-hero__visual {
   position: absolute;
-  right: 10px;
-  bottom: -155px;
-  width: 520px;
-  height: 520px;
+  right: var(--gutter);
+  bottom: -185px;
+  width: 470px;
+  height: 470px;
   pointer-events: none;
   z-index: 1;
 }
