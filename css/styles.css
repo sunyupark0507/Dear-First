@@ -1717,87 +1717,187 @@ img {
   color: rgba(27, 42, 67, 0.76);
 }
 
-/* Signature BITE ARCHIVE Full-Bleed Soft Yellow Band (Figma v5) */
+/* Signature BITE ARCHIVE Full-Bleed Toss-Style Phone Showcase */
 .pdp-archive-full {
+  position: relative;
   width: 100%;
-  background: #fff7d1;
+  background: #fff9df;
   color: var(--ink-navy);
-  padding: 72px 32px 0;
-  margin-bottom: 48px;
+  padding: 88px 32px 0;
+  margin-bottom: 56px;
   overflow: hidden;
 }
 
 .pdp-archive-full__inner {
-  max-width: 760px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 52px;
 }
 
-.pdp-archive-full__copy {
-  width: 100%;
-  max-width: 640px;
-}
-
-.pdp-archive-band__head span {
-  display: block;
-  font-family: var(--font-en);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: rgba(27, 42, 67, 0.58);
-  margin-bottom: 8px;
-}
-
-.pdp-archive-band__head h3 {
-  font-size: 23px;
-  font-weight: 700;
-  color: var(--ink-navy);
-  margin-bottom: 24px;
-}
-
-.pdp-archive-steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 36px;
-}
-
-.pdp-archive-steps li {
+.pdp-archive-full__head {
+  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 14px;
+  max-width: 680px;
 }
 
-.pdp-archive-steps strong {
+.pdp-archive-eyebrow {
   font-family: var(--font-en);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
+  color: rgba(27, 42, 67, 0.56);
+}
+
+.pdp-archive-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  color: var(--ink-navy);
+  word-break: keep-all;
+}
+
+.pdp-archive-sub {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: rgba(27, 42, 67, 0.72);
+  word-break: keep-all;
+}
+
+.pdp-archive-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pdp-arc-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(27, 42, 67, 0.1);
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(27, 42, 67, 0.72);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.pdp-arc-tab:hover {
+  background: #ffffff;
   color: var(--ink-navy);
 }
 
-.pdp-archive-steps span {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(27, 42, 67, 0.78);
+.pdp-arc-tab.is-active {
+  background: var(--bg-navy);
+  border-color: var(--bg-navy);
+  color: var(--accent-yellow);
 }
 
-.pdp-archive-full__visual {
+/* Toss-Style Stage: Sleek Metallic Phone Frame + Asymmetrical Floating Tiles */
+.pdp-toss-stage {
+  position: relative;
   width: 100%;
-  max-width: 560px;
-  height: clamp(360px, 46vw, 520px);
+  max-width: 960px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.pdp-phone-frame {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 84vw);
+  height: 500px;
+  border-radius: 48px 48px 0 0;
+  padding: 11px 11px 0;
+  background: linear-gradient(155deg, #4f5866 0%, #262c36 45%, #5b6575 100%);
+  box-shadow:
+    0 24px 64px rgba(27, 42, 67, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
   overflow: hidden;
+}
+
+.pdp-phone-speaker {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(15, 20, 28, 0.65);
+  z-index: 4;
+}
+
+.pdp-phone-screen {
+  width: 100%;
+  height: 100%;
   border-radius: 38px 38px 0 0;
   background: #ffffff;
-  box-shadow: 0 -4px 44px rgba(27, 42, 67, 0.1);
+  overflow: hidden;
 }
 
-.pdp-archive-full__visual img {
+.pdp-phone-screen img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.pdp-float-tile {
+  position: absolute;
+  width: 184px;
+  height: 184px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(27, 42, 67, 0.1);
+  z-index: 1;
+}
+
+.pdp-float-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-float-tile--left {
+  left: 28px;
+  top: 190px;
+}
+
+.pdp-float-tile--right {
+  right: 28px;
+  top: 24px;
+  background: #fff3b0;
+  padding: 16px;
+}
+
+.pdp-float-tile--right img {
+  object-fit: contain;
+}
+
+/* Soft Bottom Fade so the Phone Dissolves Cleanly like Toss */
+.pdp-archive-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 249, 223, 0) 0%, rgba(255, 249, 223, 0.92) 78%, #fff9df 100%);
 }
 
 /* Minimal Accordions (DELIVERY / EXCHANGE & RETURN) */
@@ -2413,6 +2513,9 @@ img {
   .pdp-ed-duo,
   .pdp-archive-band {
     grid-template-columns: 1fr;
+  }
+  .pdp-float-tile {
+    display: none;
   }
 }
 

@@ -610,25 +610,47 @@
             </div>
           </section>
 
-          <!-- 02 / BITE ARCHIVE Full-Bleed Soft Brand Yellow Showcase -->
+          <!-- 02 / BITE ARCHIVE Full-Bleed Soft Yellow Toss-Style Mockup Showcase -->
           <section class="pdp-archive-full" id="pdp-archive">
             <div class="pdp-archive-full__inner">
-              <div class="pdp-archive-full__copy">
-                <div class="pdp-archive-band__head">
-                  <span>SIGNATURE SYSTEM · BITE ARCHIVE</span>
-                  <h3>한 입의 기록이 다음 선택이 되는 4단계</h3>
+              <div class="pdp-archive-full__head">
+                <span class="pdp-archive-eyebrow">BITE ARCHIVE APP</span>
+                <h3 class="pdp-archive-headline">
+                  먹어본 한 입을 기록하면<br />
+                  우리 아이만의 취향 도감이 완성돼요
+                </h3>
+                <p class="pdp-archive-sub">
+                  파우치 뒷면 QR을 스캔해 3초 만에 기호도와 식감을 기록하고, 안심 원료 맞춤 간식까지 추천받으세요.
+                </p>
+                <div class="pdp-archive-tabs" role="tablist" aria-label="BITE ARCHIVE 4단계">
+                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-07-snacks.png" data-pdp-arc-alt="단일 원료 간식 탐색 화면">01 소분 체험</button>
+                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-04-qr.png" data-pdp-arc-alt="QR 스캔 3초 기록 화면">02 QR 기록</button>
+                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-06-dex-detail.png" data-pdp-arc-alt="변신하는 구마왈이 도감 화면">03 왈이 도감</button>
+                  <button type="button" class="pdp-arc-tab is-active" data-pdp-arc-img="assets/app-screens/app-09-archive.png" data-pdp-arc-alt="BITE ARCHIVE 취향 리포트 화면">04 취향 리포트</button>
                 </div>
-                <ol class="pdp-archive-steps">
-                  <li><strong>01 BITE</strong><span>단일 원료 간식으로 첫 한 입 경험</span></li>
-                  <li><strong>02 MARK</strong><span>파우치 QR 스캔 · 3초 기호도 기록</span></li>
-                  <li><strong>03 MATCH</strong><span>변신하는 왈이 도감 · 취향 리포트 확인</span></li>
-                  <li><strong>04 RE:BITE</strong><span>안심 원료 위주 데일리 간식 추천</span></li>
-                </ol>
               </div>
-              <div class="pdp-archive-full__visual">
-                <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 앱 화면" loading="lazy" decoding="async" />
+
+              <div class="pdp-toss-stage">
+                <!-- Left floating rounded tile (Snack photo) -->
+                <div class="pdp-float-tile pdp-float-tile--left" aria-hidden="true">
+                  <img src="${product.image}" alt="" loading="lazy" decoding="async" />
+                </div>
+
+                <!-- Center sleek metallic iPhone frame with bottom fade -->
+                <div class="pdp-phone-frame">
+                  <div class="pdp-phone-speaker" aria-hidden="true"></div>
+                  <div class="pdp-phone-screen">
+                    <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 화면" id="pdpArchiveScreenImg" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <!-- Right floating rounded tile (Wali character) -->
+                <div class="pdp-float-tile pdp-float-tile--right" aria-hidden="true">
+                  <img src="assets/walis/wali-sweetpotato.png" alt="" loading="lazy" decoding="async" />
+                </div>
               </div>
             </div>
+            <div class="pdp-archive-fade" aria-hidden="true"></div>
           </section>
 
           <!-- 03 / Reviews Section (Wide Container) -->
@@ -1954,6 +1976,18 @@
         accBtn.setAttribute('aria-expanded', String(willOpen));
         const icon = accBtn.querySelector('.pdp-acc-icon');
         if (icon) icon.textContent = willOpen ? '−' : '+';
+      }
+      return;
+    }
+
+    // PDP BITE ARCHIVE 4-step interactive phone mockup tabs
+    const arcTabBtn = t.closest('[data-pdp-arc-img]');
+    if (arcTabBtn) {
+      document.querySelectorAll('.pdp-arc-tab').forEach((b) => b.classList.toggle('is-active', b === arcTabBtn));
+      const screenImg = document.getElementById('pdpArchiveScreenImg');
+      if (screenImg) {
+        screenImg.src = arcTabBtn.dataset.pdpArcImg;
+        screenImg.alt = arcTabBtn.dataset.pdpArcAlt || 'BITE ARCHIVE 앱 화면';
       }
       return;
     }
