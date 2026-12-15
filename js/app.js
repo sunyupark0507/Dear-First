@@ -401,23 +401,6 @@
               <div class="pdp-main-stage">
                 <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" decoding="async" />
               </div>
-              ${
-                gallery.length > 1
-                  ? `
-                <div class="pdp-thumb-strip">
-                  ${gallery
-                    .map(
-                      (g, idx) => `
-                    <button type="button" class="pdp-thumb-item ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}" aria-label="${g.alt}">
-                      <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
-                    </button>
-                  `
-                    )
-                    .join('')}
-                </div>
-              `
-                  : ''
-              }
             </div>
 
             <aside class="pdp-buy-panel" aria-label="상품 구매 정보">
@@ -548,27 +531,11 @@
               <p class="pdp-ed-lead">${product.storyBody || product.desc}</p>
             </header>
 
-            <!-- Editorial Full-Width Visual Showcase -->
+            <!-- Editorial Full-Width Product Photo -->
             <div class="pdp-ed-visuals">
               <figure class="pdp-ed-hero-img">
                 <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
               </figure>
-              <div class="pdp-ed-duo">
-                <figure class="pdp-ed-duo-item">
-                  <img src="${gallery[1] ? gallery[1].src : 'assets/hero-about.png?v=hd'}" alt="${gallery[1] ? gallery[1].alt : '반려견 첫 한 입 시식'}" loading="lazy" decoding="async" />
-                  <figcaption>
-                    <strong>100% SINGLE INGREDIENT</strong>
-                    <span>불필요한 첨가물 없이 오직 원물 본연의 식감과 향만 담았습니다.</span>
-                  </figcaption>
-                </figure>
-                <figure class="pdp-ed-duo-item">
-                  <img src="${gallery[2] ? gallery[2].src : 'assets/hero-main.png?v=hd'}" alt="${gallery[2] ? gallery[2].alt : '보호자와 반려견의 즐거운 간식 시간'}" loading="lazy" decoding="async" />
-                  <figcaption>
-                    <strong>FIRST BITE EXPERIENCE</strong>
-                    <span>처음 먹이는 간식도 부담 없이 테스트하고 기호도를 바로 기록해요.</span>
-                  </figcaption>
-                </figure>
-              </div>
             </div>
 
             <div class="pdp-spec-block">
@@ -643,10 +610,10 @@
             </div>
           </section>
 
-          <!-- 02 / BITE ARCHIVE Signature Band (Soft Brand Yellow + App Preview) -->
-          <section class="pdp-section-narrow" id="pdp-archive">
-            <div class="pdp-archive-band">
-              <div class="pdp-archive-band__copy">
+          <!-- 02 / BITE ARCHIVE Full-Bleed Soft Brand Yellow Showcase -->
+          <section class="pdp-archive-full" id="pdp-archive">
+            <div class="pdp-archive-full__inner">
+              <div class="pdp-archive-full__copy">
                 <div class="pdp-archive-band__head">
                   <span>SIGNATURE SYSTEM · BITE ARCHIVE</span>
                   <h3>한 입의 기록이 다음 선택이 되는 4단계</h3>
@@ -657,9 +624,8 @@
                   <li><strong>03 MATCH</strong><span>변신하는 왈이 도감 · 취향 리포트 확인</span></li>
                   <li><strong>04 RE:BITE</strong><span>안심 원료 위주 데일리 간식 추천</span></li>
                 </ol>
-                <a href="#bite-archive" class="pdp-archive-link">BITE ARCHIVE 앱 화면 자세히 보기 &nbsp;→</a>
               </div>
-              <div class="pdp-archive-band__visual">
+              <div class="pdp-archive-full__visual">
                 <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 앱 화면" loading="lazy" decoding="async" />
               </div>
             </div>
