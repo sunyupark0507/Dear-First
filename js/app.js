@@ -658,7 +658,7 @@
         <!-- 00 / Full-Bleed Editorial Hero -->
         <section class="ab-hero ab-snap">
           <div class="ab-hero__bg">
-            <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+            <img src="assets/hero-main.png" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
           </div>
           <div class="ab-hero__scrim"></div>
           <div class="container ab-hero__inner">
@@ -807,7 +807,7 @@
         <!-- 04 / Closing Color-Coded Brand Manifesto -->
         <section class="ab-closing ab-snap">
           <div class="ab-closing__bg">
-            <img src="assets/hero-main.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/hero-about.png" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="ab-closing__scrim"></div>
           <div class="container ab-closing__inner">

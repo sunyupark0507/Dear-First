@@ -2573,16 +2573,33 @@ img {
   box-shadow: 0 0 0 2px var(--ink-navy) inset;
 }
 
-/* 01 / Hero Band */
+/* 01 / Hero Band — seamlessly melts into .ba-showcase (#f6f7fa) */
 .ba-hero {
   position: relative;
   min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: linear-gradient(180deg, #faf7f0 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #faf7f0 0%, #f7f6f4 55%, #f6f7fa 100%);
   padding: clamp(44px, 5vw, 72px) 0 clamp(64px, 7vw, 92px);
   overflow: hidden;
+}
+
+.ba-hero::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  bottom: 0;
+  width: 120%;
+  height: 180px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(31, 42, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 42, 68, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 95%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 95%);
 }
 
 .ba-scroll-cue {
@@ -2618,6 +2635,8 @@ img {
 }
 
 .ba-hero__inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3143,14 +3162,38 @@ img {
   box-shadow: 0 6px 16px rgba(31, 42, 68, 0.18);
 }
 
-/* 03 / 4-Pillar App Features (Robot Lab .sec1 inspired) */
+/* 03 / 4-Pillar App Features — seamlessly flows from .ba-showcase (#e8ecf3) into warm cream footer (#faf7f0) */
 .ba-pillars-section {
+  position: relative;
   min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 2.5vw, 36px) 0 clamp(84px, 10vw, 128px);
-  background: var(--bg-white);
+  background: linear-gradient(180deg, #e8ecf3 0%, #f1f3f8 36%, #faf7f0 100%);
+  overflow: hidden;
+}
+
+.ba-pillars-section::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  top: 0;
+  width: 120%;
+  height: 180px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(31, 42, 68, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 42, 68, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 95%);
+}
+
+.ba-pillars-section > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .ba-pillars-head {
