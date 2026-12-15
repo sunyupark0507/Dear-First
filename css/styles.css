@@ -1687,7 +1687,7 @@ img {
    ========================================================================== */
 .about-hero {
   position: relative;
-  height: 481px;
+  min-height: calc(100svh - var(--header-h));
   overflow: hidden;
   display: flex;
   align-items: flex-start;
@@ -1733,16 +1733,20 @@ img {
 }
 
 .about-section {
-  padding-block: 48px 56px;
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 36px 76px;
 }
 
 .about-section--cream {
   background: var(--bg-cream);
-  padding-block: 56px 64px;
+  padding-block: 36px 76px;
 }
 
 .about-section--principles {
-  padding-block: 56px 64px;
+  padding-block: 36px 76px;
 }
 
 .about-section-head {
@@ -3014,8 +3018,13 @@ img {
   html.is-bite-archive {
     scroll-snap-type: y proximity;
   }
-  .ba-pillars-section {
+  .ba-pillars-section,
+  .about-section {
     min-height: auto;
+    padding-block: 48px 56px;
+  }
+  .about-hero {
+    min-height: 400px;
   }
   .products-grid-4,
   .sampler-grid,

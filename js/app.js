@@ -1860,7 +1860,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
         <div style="display:inline-flex;align-items:center;gap:8px;">
           <img src="assets/wali-logo.png" alt="" width="30" height="30" style="width:30px;height:30px;display:block;object-fit:contain;" />
-          <img src="assets/logo-horizontal.png" alt="DEAR FIRST" width="126" height="19" style="height:19px;width:auto;display:block;object-fit:contain;" />
+          <span style="font-family:var(--font-display);font-size:20px;color:var(--ink-navy);">DEAR FIRST</span>
         </div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
