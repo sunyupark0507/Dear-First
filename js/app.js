@@ -653,15 +653,6 @@
      WEB 03: ABOUT US PAGE (Pethroom Editorial Navy Storytelling Edition)
      ------------------------------------------------------------------------ */
   function renderAbout() {
-    const waliParade = [
-      { name: '구마왈이', ing: '고구마 100%', img: 'assets/walis/wali-sweetpotato.png', bg: '#fff099' },
-      { name: '오리왈이', ing: '오리안심 100%', img: 'assets/walis/wali-duck.png', bg: '#a8d0f0' },
-      { name: '꼬꼬왈이', ing: '닭가슴살 100%', img: 'assets/walis/wali-chicken.png', bg: '#faf7f0' },
-      { name: '연어왈이', ing: '연어 100%', img: 'assets/walis/wali-salmon.png', bg: '#ffe6c7' },
-      { name: '음메왈이', ing: '소고기 100%', img: 'assets/walis/wali-beef.png', bg: '#dcebfb' },
-      { name: '황태왈이', ing: '황태 100%', img: 'assets/walis/wali-pollack.png', bg: '#f3ebd8' },
-    ];
-
     return `
       <div class="ab-page">
         <!-- 00 / Full-Bleed Editorial Hero -->
@@ -682,7 +673,7 @@
           </div>
         </section>
 
-        <!-- 01 / Brand Philosophy Manifesto (Deep Navy 2-Col Bilingual) + 6-Wali Parade -->
+        <!-- 01 / Brand Philosophy Manifesto (Deep Navy 2-Col Bilingual) -->
         <section class="ab-manifesto ab-snap">
           <div class="container ab-manifesto__inner">
             <div class="ab-section-head">
@@ -725,41 +716,28 @@
               </div>
             </div>
           </div>
-
-          <!-- Full-Bleed 6-Wali Transformation Parade Strip -->
-          <div class="ab-parade" aria-label="변신하는 왈이 캐릭터 6종">
-            ${waliParade
-              .map(
-                (w) => `
-              <div class="ab-parade__tile" style="background:${w.bg};">
-                <img src="${w.img}" alt="${w.name}" loading="lazy" decoding="async" />
-                <div class="ab-parade__label">
-                  <strong>${w.name}</strong>
-                  <span>${w.ing}</span>
-                </div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
         </section>
 
-        <!-- 02 / Wali Origin Story — Overlapping 50/50 Editorial Split -->
-        <section class="ab-wali ab-snap">
-          <div class="container ab-wali__grid">
-            <div class="ab-wali__visual">
-              <span class="ab-wali__pill">CHARACTER &amp; ORIGIN STORY</span>
-              <div class="ab-wali__art">
-                <img src="assets/wali-about.png?v=15" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
-              </div>
-              <p class="ab-wali__hand">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
+        <!-- 02 / WAL-I STORY (Original Clean Figma v4 Layout) -->
+        <section class="about-section about-section--cream ab-snap">
+          <div class="container">
+            <div class="about-section-head">
+              <span class="pill pill--yellow about-pill-nunito" style="padding:6px 14px;">CHARACTER &amp; ORIGIN STORY</span>
+              <h2 class="about-h2--wali">첫 한 입 탐험가 “왈이”</h2>
+              <p class="wali-quote">"서툴렀던 우리의 첫 만남, 한 입씩 알아가며 취향이 되다."</p>
             </div>
 
-            <div class="ab-wali__content">
-              <p class="ab-wali__kicker">FIRST BITE EXPLORER</p>
-              <h2 class="ab-wali__title">첫 한 입 탐험가<br />“왈이”</h2>
-              <p class="ab-wali__quote">"서툴렀던 우리의 첫 만남, 한 입씩 알아가며 취향이 되다."</p>
-              <div class="ab-wali__body">
+            <div class="wali-card">
+              <div class="wali-visual">
+                <span class="pill pill--white wali-visual__name">왈이</span>
+                <div class="wali-visual__sprite">
+                  <img src="assets/wali-about.png?v=15" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
+                </div>
+                <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
+              </div>
+
+              <div class="wali-origin">
+                <h3>왈이의 브랜드 스토리 (Origin Story)</h3>
                 <p>
                   왈이와 보호자가 처음 가족이 된 날, 둘 앞에는 모르는 것 투성이였습니다. 보호자는 왈이가 어떤 맛을 좋아하는지,
                   어떤 식감을 편하게 먹는지 몰라 매번 간식 코너 앞에서 망설였고, 왈이 역시 처음 보는 간식들이 낯설기만 했죠.
@@ -767,11 +745,11 @@
                 <p>
                   그러다 보호자가 작은 소분 간식 중 고구마를 하나 꺼내어 건넸습니다. 왈이는 길쭉한 코로 킁킁대며 용기 내어
                   첫 한 입(First Bite)을 맛보았습니다. 바삭한 소리에 귀가 쫑긋 서고 고소한 향에 꼬리가 흔들렸습니다.
-                  그때 왈이의 몸이 변하기 시작했습니다. 고구마를 경험한 왈이는 <strong>구마왈이</strong>가 된 것입니다!
+                  그때 왈이의 몸이 변하기 시작했습니다. 고구마를 경험한 왈이는 구마왈이가 된 것입니다!
                 </p>
                 <p>
-                  보호자는 그 소소한 순간들을 놓치지 않고 하나씩 <strong>BITE ARCHIVE</strong>에 기록했고, 어느새 왈이의
-                  ‘처음’들은 둘만 아는 특별한 취향 지도가 되었습니다. 오늘도 왈이는 길쭉한 코를 킁킁대며 다음 발견을 기다립니다.
+                  보호자는 그 소소한 순간들을 놓치지 않고 하나씩 기록(BITE ARCHIVE)했고, 어느새 왈이의 '처음'들은
+                  둘만 아는 특별한 취향 지도가 되었습니다. 오늘도 왈이는 길쭉한 코를 킁킁대며 다음 발견을 기다립니다.
                 </p>
               </div>
             </div>

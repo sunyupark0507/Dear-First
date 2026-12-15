@@ -1830,22 +1830,20 @@ img {
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* 01 / Brand Philosophy Manifesto + Full-Bleed 6-Wali Parade */
+/* 01 / Brand Philosophy Manifesto */
 .ab-manifesto {
   min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   background: var(--bg-navy);
-  padding-top: clamp(44px, 5.5svh, 76px);
+  padding: clamp(36px, 4.5svh, 64px) 0 clamp(68px, 8svh, 96px);
 }
 
 .ab-manifesto__inner {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-bottom: clamp(28px, 4svh, 48px);
 }
 
 .ab-bilingual-grid {
@@ -1899,163 +1897,131 @@ img {
   letter-spacing: 0.04em;
 }
 
-/* Full-Bleed 6-Wali Character Parade Strip */
-.ab-parade {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.ab-parade__tile {
-  padding: 22px 12px 18px;
+/* 02 / Original Wali Origin Story Section (Figma v4 Warm Cream) */
+.about-section {
+  min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: transform var(--transition);
-}
-
-.ab-parade__tile img {
-  width: clamp(72px, 7.5vw, 108px);
-  height: clamp(72px, 7.5vw, 108px);
-  object-fit: contain;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.ab-parade__tile:hover img {
-  transform: translateY(-6px) scale(1.06);
-}
-
-.ab-parade__label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
+  padding-block: 36px 76px;
   color: var(--ink-navy);
 }
 
-.ab-parade__label strong {
-  font-size: 13px;
-  font-weight: 800;
+.about-section--cream {
+  background: var(--bg-cream);
 }
 
-.ab-parade__label span {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.68;
-}
-
-/* 02 / Wali Origin Story — Overlapping 50/50 Split */
-.ab-wali {
-  min-height: calc(100svh - var(--header-h));
+.about-section-head {
   display: flex;
-  align-items: center;
-  background: linear-gradient(180deg, #182644 0%, #14203a 100%);
-  padding: clamp(40px, 5svh, 68px) 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 28px;
 }
 
-.ab-wali__grid {
+.about-pill-nunito {
+  font-family: var(--font-pill-en);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.about-h2--wali {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--ink-navy);
+}
+
+.wali-quote {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
+  color: rgba(31, 42, 68, 0.8);
+}
+
+.wali-card {
+  background: transparent;
+  border-radius: 28px;
+  padding: 32px;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 32px;
   align-items: center;
-  gap: 0;
 }
 
-.ab-wali__visual {
+.wali-visual {
   position: relative;
-  border-radius: 32px;
+  height: 290px;
+  border-radius: 24px;
   background: var(--accent-yellow);
-  padding: clamp(28px, 3vw, 40px);
-  min-height: clamp(420px, 58svh, 540px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 28px 64px rgba(8, 14, 28, 0.34);
+  padding: 24px 20px;
+  overflow: hidden;
 }
 
-.ab-wali__pill {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-white);
-  color: var(--ink-navy);
-  font-family: var(--font-pill-en);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.ab-wali__art {
-  width: clamp(200px, 22vw, 276px);
-  height: clamp(200px, 22vw, 276px);
+.wali-visual__sprite {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 162px;
+  height: 167px;
 }
 
-.ab-wali__art img {
+.wali-visual__sprite img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.ab-wali__hand {
-  font-family: var(--font-hand);
-  font-size: clamp(18px, 1.7vw, 22px);
+.wali-visual__name {
+  padding: 5px 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.wali-visual__caption {
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
   color: var(--ink-navy);
 }
 
-.ab-wali__content {
-  position: relative;
-  z-index: 2;
-  margin-left: -42px;
-  background: rgba(24, 38, 68, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 28px;
-  padding: clamp(28px, 3.2vw, 44px);
-  box-shadow: 0 24px 56px rgba(8, 14, 28, 0.32);
-}
-
-.ab-wali__kicker {
-  font-family: var(--font-pill-en);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--accent-blue);
-  margin-bottom: 10px;
-}
-
-.ab-wali__title {
-  font-family: var(--font-display-kr);
-  font-size: clamp(28px, 3.2vw, 42px);
-  line-height: 1.22;
-  color: var(--bg-white);
-  margin-bottom: 12px;
-}
-
-.ab-wali__quote {
-  font-size: clamp(15px, 1.3vw, 18px);
+.wali-origin h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
   font-weight: 700;
-  color: var(--accent-yellow);
-  margin-bottom: 20px;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--ink-navy);
+  margin-bottom: 14px;
 }
 
-.ab-wali__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.wali-origin p {
+  font-family: var(--font-sans);
   font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.78;
-  color: rgba(255, 255, 255, 0.86);
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.145px;
+  color: rgba(31, 42, 68, 0.8);
+  margin-bottom: 23px;
 }
 
-.ab-wali__body strong {
-  color: var(--accent-yellow);
-  font-weight: 700;
+.wali-origin p:last-child {
+  margin-bottom: 0;
 }
 
 /* 03 / OUR PRINCIPLES — Staggered 3-Column Visual Editorial Grid */
