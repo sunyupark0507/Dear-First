@@ -112,9 +112,9 @@
           <div class="hero-main__content">
             <h1 class="hero-main__title">THE REASON<br />WE EXIST</h1>
             <p class="hero-main__desc">
-              디어퍼스트는 대용량 간식 구매의 실패 없이 우리 아이의 진짜 취향을 발견할 수 있도록 설계합니다.
-              처음 반려견을 맞이한 보호자도, 새로운 맛을 선물하고 싶은 보호자도 안심할 수 있는
-              20g 소분 단일 원료와 QR 취향 도감 시스템을 만듭니다.
+              디어퍼스트는 한 입의 기록으로 우리 아이의 진짜 취향을 발견하는 <strong>BITE ARCHIVE 앱</strong>을 중심으로 설계합니다.
+              20g 소분 단일 원료 간식의 QR을 스캔해 캘린더에 반응을 남기고, 변신하는 왈이 도감과 취향 리포트로
+              실패 없는 다음 한 입을 이어갑니다.
             </p>
             <a href="#products" class="pill pill--yellow hero-main__cta">ALL PRODUCTS &nbsp;→</a>
           </div>
