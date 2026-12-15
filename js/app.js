@@ -794,10 +794,18 @@
     {
       id: 'calendar',
       tabLabel: '한 입 캘린더',
-      step: '02 / 08 · TASTE CALENDAR',
+      step: '02 / 09 · TASTE CALENDAR',
       title: '한 입 캘린더',
       desc: '월별 급여 이력과 날짜별 반응을 캘린더로 차곡차곡 정리하고 한눈에 되돌아봐요.',
       img: 'assets/app-screens/app-02-calendar.png',
+    },
+    {
+      id: 'archive-report',
+      tabLabel: '취향 아카이브',
+      step: '03 / 09 · TASTE ARCHIVE REPORT',
+      title: '취향 아카이브 리포트',
+      desc: '누적 기록을 분석해 최애 원료 랭킹, 식감 밸런스, 안심·주의 원료를 한눈에 정리해요.',
+      img: 'assets/app-screens/app-09-archive.png',
     },
     {
       id: 'record',
