@@ -2307,9 +2307,7 @@ img {
   border-radius: 44px 44px 0 0;
   padding: 10px 10px 0;
   background: linear-gradient(155deg, #4f5866 0%, #262c36 45%, #5b6575 100%);
-  box-shadow:
-    0 20px 48px rgba(27, 42, 67, 0.14),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
   overflow: hidden;
 }
 
