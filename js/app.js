@@ -1069,6 +1069,16 @@
       if ($modal.classList.contains('is-open') || $cartDrawer.classList.contains('is-open')) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
+      // Allow smooth free scrolling inside tall story sections (e.g. BITE ARCHIVE 4-step story)
+      const freeSection = routeName === 'bite-archive' ? document.querySelector('.ba-story-section') : null;
+      if (freeSection) {
+        const headerH = $header ? $header.offsetHeight : 68;
+        const freeTop = Math.round(freeSection.getBoundingClientRect().top + window.scrollY - headerH);
+        if (window.scrollY > freeTop + 12 || (window.scrollY >= freeTop - 12 && e.deltaY > 0)) {
+          return;
+        }
+      }
+
       e.preventDefault();
       if (isSectionSnapping || Math.abs(e.deltaY) < 8) return;
 
@@ -1404,10 +1414,31 @@
 
     renderPositions();
     startAuto();
-    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .ba-story-step, .site-footer');
+    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .ba-story-section');
+
+    // Scroll-reveal fade-up animation for BITE ARCHIVE 4-step story
+    const revealEls = Array.from(document.querySelectorAll('.ba-story-head, .ba-story-step'));
+    let storyObs = null;
+    if (revealEls.length && 'IntersectionObserver' in window) {
+      storyObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              storyObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.16, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealEls.forEach((el) => storyObs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-revealed'));
+    }
 
     biteShowcaseCleanup = () => {
       stopAuto();
+      if (storyObs) storyObs.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('keydown', onKeyDown);
