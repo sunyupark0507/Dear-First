@@ -1313,64 +1313,25 @@ img {
 }
 
 /* ==========================================================================
-   WEB 02-1: PRODUCT DETAIL PAGE (Pethroom-Style Sticky 2-Column D2C Layout)
+   WEB 02-1: PRODUCT DETAIL PAGE (Airy 2-Col Hero + Akiii Full-Width Tabs)
    ========================================================================== */
-.pdp-shell {
-  max-width: 1440px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 480px;
-  align-items: start;
+.pdp-page {
   background: var(--bg-white);
   border-top: 1px solid #eceef2;
 }
 
-/* LEFT COLUMN */
-.pdp-left {
-  min-width: 0;
-  background: var(--bg-white);
+/* TOP 2-COLUMN HERO (Scrolls away naturally before full-width tabs) */
+.pdp-top-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 40px 84px;
 }
 
-/* Sticky Minimal Anchor Bar (맨 위로 | 상품 정보 | 후기 N) */
-.pdp-anchor-bar {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 30;
-  height: 50px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #eceef2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-}
-
-.pdp-anchor-btn {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: #8b93a1;
-  padding: 6px 4px;
-  transition: color var(--transition);
-}
-
-.pdp-anchor-btn:hover,
-.pdp-anchor-btn.is-active {
-  color: var(--ink-navy);
-  font-weight: 700;
-}
-
-.pdp-anchor-count {
-  font-family: var(--font-en);
-  font-weight: 700;
-  margin-left: 2px;
-}
-
-.pdp-anchor-sep {
-  color: #d7dce4;
-  font-size: 11px;
-  user-select: none;
+.pdp-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(40px, 5.5vw, 84px);
+  align-items: start;
 }
 
 /* Gallery */
@@ -1381,7 +1342,6 @@ img {
 .pdp-main-stage {
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 760px;
   background: #f6f6f4;
   overflow: hidden;
 }
@@ -1396,16 +1356,15 @@ img {
 .pdp-thumb-strip {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 14px 20px;
+  padding: 14px 0 0;
   background: var(--bg-white);
-  border-bottom: 1px solid #eef0f4;
 }
 
 .pdp-thumb-item {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
   border: 1.5px solid transparent;
   opacity: 0.56;
@@ -1425,11 +1384,89 @@ img {
   object-fit: cover;
 }
 
-/* Editorial Detail Content (Pethroom narrow centered column with breathing room) */
-.pdp-detail-body {
-  max-width: 660px;
+/* FULL-WIDTH STICKY UNDERLINE TAB BAR (Akiii Classic Style) */
+.pdp-tabbar-sticky {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 35;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #eceef2;
+  border-bottom: 1px solid #e5e8ee;
+}
+
+.pdp-tabbar {
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 76px 32px 84px;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pdp-tab-btn {
+  position: relative;
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #8b93a1;
+  transition: color var(--transition);
+}
+
+.pdp-tab-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition);
+}
+
+.pdp-tab-btn:hover,
+.pdp-tab-btn.is-active {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.pdp-tab-btn.is-active::after {
+  background: var(--ink-navy);
+}
+
+.pdp-tab-count {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* FULL-WIDTH LOWER CONTENT FLOW */
+.pdp-lower {
+  width: 100%;
+}
+
+/* Editorial Detail Content (Wide airy centered column like Akiii's 1000px flow) */
+.pdp-detail-body {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 88px 32px 64px;
+}
+
+.pdp-section-narrow {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 32px 84px;
+}
+
+.pdp-section-wide {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: 40px;
 }
 
 .pdp-ed-head {
@@ -1681,9 +1718,10 @@ img {
   text-decoration: underline;
 }
 
-/* Pethroom-Style Minimal Accordions (DELIVERY / EXCHANGE & RETURN) */
+/* Minimal Accordions (DELIVERY / EXCHANGE & RETURN) */
 .pdp-accordions {
-  padding: 0 36px;
+  padding-top: 24px;
+  padding-bottom: 64px;
 }
 
 .pdp-acc-item {
@@ -1748,18 +1786,19 @@ img {
 }
 
 .pdp-related {
-  padding: 56px 36px;
-  border-bottom: 1px solid #eceef2;
+  padding-top: 48px;
+  padding-bottom: 96px;
 }
 
 .pdp-related-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .pdp-reviews {
-  padding: 56px 36px 88px;
+  padding-top: 40px;
+  padding-bottom: 72px;
 }
 
 .pdp-reviews-head {
@@ -1847,28 +1886,13 @@ img {
 }
 
 /* ==========================================================================
-   RIGHT COLUMN: Sticky Pethroom-Style Purchase Panel
+   RIGHT COLUMN: Clean Purchase Panel (Non-sticky, airy top hero flow)
    ========================================================================== */
-.pdp-right {
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100svh - var(--header-h));
-  overflow-y: auto;
-  padding: 30px 36px 40px;
-  border-left: 1px solid #eceef2;
+.pdp-buy-panel {
   background: var(--bg-white);
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.pdp-right::-webkit-scrollbar {
-  width: 5px;
-}
-
-.pdp-right::-webkit-scrollbar-thumb {
-  background: rgba(27, 42, 67, 0.16);
-  border-radius: 99px;
+  gap: 20px;
 }
 
 .pdp-buy-head {
@@ -2281,18 +2305,23 @@ img {
   filter: brightness(0.96);
 }
 
-@media (max-width: 1080px) {
-  .pdp-shell {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  .pdp-top-wrap {
+    padding: 28px 20px 56px;
   }
-  .pdp-right {
-    position: static;
-    height: auto;
-    overflow: visible;
-    border-left: none;
-    border-top: 1px solid #eceef2;
-    order: -1;
-    padding: 24px 20px 32px;
+  .pdp-top-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pdp-tabbar {
+    padding: 0 12px;
+  }
+  .pdp-tab-btn {
+    height: 52px;
+    font-size: 12.5px;
+  }
+  .pdp-section-wide {
+    padding-inline: 20px;
   }
   .pdp-related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

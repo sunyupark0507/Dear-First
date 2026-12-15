@@ -376,7 +376,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     WEB 02-1: PRODUCT DETAIL PAGE (Pethroom-Style Sticky 2-Column D2C PDP)
+     WEB 02-1: PRODUCT DETAIL PAGE (Clean D2C Hero + Akiii-Style Full-Width Tabs)
      ------------------------------------------------------------------------ */
   function renderProductDetail(productId = state.activeProductId) {
     const product = DATA.products.find((p) => p.id === productId) || DATA.products[0];
@@ -393,50 +393,161 @@
     const enSub = `DEAR FIRST · ${product.code || 'SINGLE INGREDIENT'} · ${(product.badge || 'TREAT').toUpperCase()}`;
 
     return `
-      <div class="pdp-shell">
-        <!-- LEFT COLUMN: Sticky Minimal Anchor Bar + Gallery + Long-Form Editorial + Accordions + Reviews -->
-        <div class="pdp-left">
-          <nav class="pdp-anchor-bar" aria-label="상품 상세 바로가기">
-            <button type="button" class="pdp-anchor-btn is-active" data-pdp-scroll="pdp-top">맨 위로</button>
-            <span class="pdp-anchor-sep" aria-hidden="true">|</span>
-            <button type="button" class="pdp-anchor-btn" data-pdp-scroll="pdp-detail">상품 정보</button>
-            <span class="pdp-anchor-sep" aria-hidden="true">|</span>
-            <button type="button" class="pdp-anchor-btn" data-pdp-scroll="pdp-reviews">후기 <span class="pdp-anchor-count">${product.reviews}</span></button>
-          </nav>
-
-          <!-- Gallery -->
-          <div class="pdp-gallery" id="pdp-top">
-            <div class="pdp-main-stage">
-              <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" decoding="async" />
-            </div>
-            ${
-              gallery.length > 1
-                ? `
-              <div class="pdp-thumb-strip">
-                ${gallery
-                  .map(
-                    (g, idx) => `
-                  <button type="button" class="pdp-thumb-item ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}" aria-label="${g.alt}">
-                    <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
-                  </button>
-                `
-                  )
-                  .join('')}
+      <div class="pdp-page">
+        <!-- TOP HERO: Airy 2-Column Gallery + Buy Box (Scrolls away naturally before full-width tabs) -->
+        <section class="pdp-top-wrap" id="pdp-top">
+          <div class="pdp-top-grid">
+            <div class="pdp-gallery">
+              <div class="pdp-main-stage">
+                <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" decoding="async" />
               </div>
-            `
-                : ''
-            }
-          </div>
+              ${
+                gallery.length > 1
+                  ? `
+                <div class="pdp-thumb-strip">
+                  ${gallery
+                    .map(
+                      (g, idx) => `
+                    <button type="button" class="pdp-thumb-item ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}" aria-label="${g.alt}">
+                      <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `
+                  : ''
+              }
+            </div>
 
-          <!-- Editorial Detail Body (Centered narrow reading column like Pethroom) -->
-          <div class="pdp-detail-body" id="pdp-detail">
+            <aside class="pdp-buy-panel" aria-label="상품 구매 정보">
+              <div class="pdp-buy-head">
+                <div class="pdp-buy-top">
+                  <span class="pdp-buy-en">${enSub}</span>
+                  <button type="button" class="pdp-share-btn" id="pdpShareBtn" aria-label="상품 링크 공유">
+                    <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                  </button>
+                </div>
+                <h1 class="pdp-buy-title">${product.name}</h1>
+                <div class="pdp-today-badge">
+                  <span>오늘출발</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1.5"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                </div>
+              </div>
+
+              <!-- 3-Tab Mini Summary Switcher -->
+              <div class="pdp-mini-tabs" role="tablist">
+                <button type="button" class="pdp-mini-tab is-active" data-pdp-info-tab="intro" role="tab" aria-selected="true">INTRODUCTION</button>
+                <span class="pdp-mini-sep" aria-hidden="true">|</span>
+                <button type="button" class="pdp-mini-tab" data-pdp-info-tab="details" role="tab" aria-selected="false">DETAILS</button>
+                <span class="pdp-mini-sep" aria-hidden="true">|</span>
+                <button type="button" class="pdp-mini-tab" data-pdp-info-tab="caution" role="tab" aria-selected="false">CAUTION</button>
+              </div>
+              <div class="pdp-mini-panels">
+                <div class="pdp-mini-panel" data-pdp-info-panel="intro">
+                  <p>${product.desc}</p>
+                  <p class="pdp-mini-strong">${product.name}</p>
+                </div>
+                <div class="pdp-mini-panel" data-pdp-info-panel="details" hidden>
+                  <p><strong>원재료</strong> ${product.ingredients || '100% 휴먼그레이드 단일 원료'}</p>
+                  <p><strong>중량 · 식감</strong> ${product.weight || '20g'} · ${product.texture || '단일 원료'}</p>
+                  <p><strong>공법</strong> ${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</p>
+                </div>
+                <div class="pdp-mini-panel" data-pdp-info-panel="caution" hidden>
+                  <p>직사광선과 습기를 피해 서늘한 곳에 보관하시고, 개봉 후에는 지퍼백을 밀봉해 가급적 빠른 시일 내 급여해 주세요. 생후 3개월 이상 반려견부터 급여를 권장합니다.</p>
+                </div>
+              </div>
+
+              <!-- Delivery / Shipping Info Rows -->
+              <div class="pdp-ship-rows">
+                <div class="pdp-ship-row">
+                  <span class="pdp-ship-label">도착정보</span>
+                  <span class="pdp-ship-val">오늘출발 : <strong>평일 오후 2시 내 결제 시 오늘 출고</strong></span>
+                </div>
+                <div class="pdp-ship-row">
+                  <span class="pdp-ship-label">출고/배송</span>
+                  <span class="pdp-ship-val">CJ대한통운 · 30,000원 이상 무료배송</span>
+                </div>
+              </div>
+
+              <!-- Price Table -->
+              <div class="pdp-price-table">
+                <div class="pdp-price-msrp">${won(product.originPrice)}원</div>
+                <div class="pdp-price-line">
+                  <span class="pdp-price-name">일반할인가</span>
+                  <div class="pdp-price-nums">
+                    <span class="pdp-price-pct">${product.saleRate}%</span>
+                    <span class="pdp-price-val">${won(product.salePrice)}원</span>
+                  </div>
+                </div>
+                <div class="pdp-price-line pdp-price-line--member">
+                  <div class="pdp-price-member-left">
+                    <span class="pdp-price-name">회원혜택가</span>
+                    <span class="pdp-price-tag">추가 25% 할인가</span>
+                  </div>
+                  <div class="pdp-price-nums pdp-price-nums--member">
+                    <span class="pdp-price-pct">${product.vipRate}%</span>
+                    <span class="pdp-price-val">${won(product.vipPrice)}원</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quantity Box -->
+              <div class="pdp-qty-box">
+                <div class="pdp-qty-name">${product.name}</div>
+                <div class="pdp-qty-bottom">
+                  <div class="pdp-stepper">
+                    <button type="button" class="pdp-step-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
+                    <span class="pdp-step-val">${state.pdpQty}</span>
+                    <button type="button" class="pdp-step-btn" data-pdp-qty="1" aria-label="수량 증가">+</button>
+                  </div>
+                  <span class="pdp-qty-sub">${won(totalPrice)}원</span>
+                </div>
+              </div>
+
+              <!-- Total Price Row -->
+              <div class="pdp-total-summary">
+                <span class="pdp-total-label">총 상품금액 (수량)</span>
+                <div class="pdp-total-right">
+                  <strong>${won(totalPrice)}원</strong>
+                  <span>(${state.pdpQty}개)</span>
+                </div>
+              </div>
+
+              <!-- Primary CTAs -->
+              <div class="pdp-cta-grid">
+                <button type="button" class="pdp-cta pdp-cta--outline" id="pdpAddCartBtn">장바구니 담기</button>
+                <button type="button" class="pdp-cta pdp-cta--solid" id="pdpBuyNowBtn">구매하기</button>
+              </div>
+
+              <a href="#bite-archive" class="pdp-yellow-cta">
+                <span>BITE ARCHIVE 앱 체험하고 취향 도감 시작하기</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- FULL-WIDTH STICKY UNDERLINE TAB BAR (Akiii Classic Style) -->
+        <div class="pdp-tabbar-sticky">
+          <nav class="pdp-tabbar" aria-label="상품 상세 탭">
+            <button type="button" class="pdp-tab-btn is-active" data-pdp-scroll="pdp-detail">상세정보</button>
+            <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-reviews">후기 <span class="pdp-tab-count">${product.reviews}</span></button>
+            <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-archive">BITE ARCHIVE</button>
+            <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-delivery">배송 · 교환안내</button>
+          </nav>
+        </div>
+
+        <!-- FULL-WIDTH CENTERED DETAIL CONTENT -->
+        <div class="pdp-lower">
+          <!-- 01 / Editorial Detail & Specs -->
+          <section class="pdp-detail-body" id="pdp-detail">
             <header class="pdp-ed-head">
               <span class="pdp-ed-eyebrow">${enSub}</span>
               <h2 class="pdp-ed-title">${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
               <p class="pdp-ed-lead">${product.storyBody || product.desc}</p>
             </header>
 
-            <!-- Structured Hairline Spec Table -->
             <div class="pdp-spec-block">
               <h3 class="pdp-block-label">PRODUCT SPECIFICATIONS</h3>
               <dl class="pdp-spec-table">
@@ -463,7 +574,6 @@
               </dl>
             </div>
 
-            <!-- Contents (First Bite 6-Pack) or 3 Key Points -->
             <div class="pdp-points-block">
               ${
                 isFirstBite
@@ -508,8 +618,10 @@
               `
               }
             </div>
+          </section>
 
-            <!-- Compact Brand Signature Band: BITE ARCHIVE 4-Step -->
+          <!-- 02 / BITE ARCHIVE Signature Band -->
+          <section class="pdp-section-narrow" id="pdp-archive">
             <div class="pdp-archive-band">
               <div class="pdp-archive-band__head">
                 <span>SIGNATURE SYSTEM · BITE ARCHIVE</span>
@@ -523,10 +635,44 @@
               </ol>
               <a href="#bite-archive" class="pdp-archive-link">BITE ARCHIVE 앱 화면 자세히 보기 &nbsp;→</a>
             </div>
-          </div>
+          </section>
 
-          <!-- Pethroom-Style Minimal Accordions (DELIVERY / EXCHANGE & RETURN) -->
-          <div class="pdp-accordions">
+          <!-- 03 / Reviews Section (Wide Container) -->
+          <section class="pdp-section-wide pdp-reviews" id="pdp-reviews">
+            <div class="pdp-reviews-head">
+              <div>
+                <h3 class="pdp-left-heading" style="margin-bottom:4px;">후기 <span>${product.reviews}</span></h3>
+                <p class="pdp-reviews-sub">실제 구매 보호자님들이 남긴 기호도·식감 후기입니다.</p>
+              </div>
+              <div class="pdp-reviews-score">
+                <span class="pdp-reviews-stars">★★★★★</span>
+                <strong>${product.rating}</strong>
+                <span>/ 5.0</span>
+              </div>
+            </div>
+
+            <div class="pdp-review-list">
+              ${DATA.stories
+                .map(
+                  (s) => `
+                <article class="pdp-review-item">
+                  <img src="${s.img}" alt="${s.author}" class="pdp-review-thumb" loading="lazy" decoding="async" />
+                  <div class="pdp-review-content">
+                    <div class="pdp-review-meta">
+                      <span class="pdp-review-stars">★★★★★</span>
+                      <span class="pdp-review-author">${s.author}</span>
+                    </div>
+                    <p class="pdp-review-quote">${s.quote}</p>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- 04 / Delivery & Exchange Accordions (Wide Container) -->
+          <section class="pdp-section-wide pdp-accordions" id="pdp-delivery">
             <div class="pdp-acc-item">
               <button type="button" class="pdp-acc-trigger" data-pdp-accordion="delivery" aria-expanded="false">
                 <span>DELIVERY</span>
@@ -558,157 +704,16 @@
                 </ul>
               </div>
             </div>
-          </div>
+          </section>
 
-          <!-- Related Products -->
-          <div class="pdp-related">
+          <!-- 05 / Related Products (Wide 4-Col Grid) -->
+          <section class="pdp-section-wide pdp-related">
             <h3 class="pdp-left-heading">RELATED PRODUCTS</h3>
             <div class="pdp-related-grid">
               ${relatedProducts.map((p) => renderProductCard(p, { isCarousel: false })).join('')}
             </div>
-          </div>
-
-          <!-- Reviews Section -->
-          <div class="pdp-reviews" id="pdp-reviews">
-            <div class="pdp-reviews-head">
-              <div>
-                <h3 class="pdp-left-heading" style="margin-bottom:4px;">후기 <span>${product.reviews}</span></h3>
-                <p class="pdp-reviews-sub">실제 구매 보호자님들이 남긴 기호도·식감 후기입니다.</p>
-              </div>
-              <div class="pdp-reviews-score">
-                <span class="pdp-reviews-stars">★★★★★</span>
-                <strong>${product.rating}</strong>
-                <span>/ 5.0</span>
-              </div>
-            </div>
-
-            <div class="pdp-review-list">
-              ${DATA.stories
-                .map(
-                  (s) => `
-                <article class="pdp-review-item">
-                  <img src="${s.img}" alt="${s.author}" class="pdp-review-thumb" loading="lazy" decoding="async" />
-                  <div class="pdp-review-content">
-                    <div class="pdp-review-meta">
-                      <span class="pdp-review-stars">★★★★★</span>
-                      <span class="pdp-review-author">${s.author}</span>
-                    </div>
-                    <p class="pdp-review-quote">${s.quote}</p>
-                  </div>
-                </article>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
+          </section>
         </div>
-
-        <!-- RIGHT COLUMN: Sticky Pethroom-Style Purchase Panel -->
-        <aside class="pdp-right" aria-label="상품 구매 정보">
-          <div class="pdp-buy-head">
-            <div class="pdp-buy-top">
-              <span class="pdp-buy-en">${enSub}</span>
-              <button type="button" class="pdp-share-btn" id="pdpShareBtn" aria-label="상품 링크 공유">
-                <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-              </button>
-            </div>
-            <h1 class="pdp-buy-title">${product.name}</h1>
-            <div class="pdp-today-badge">
-              <span>오늘출발</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1.5"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-            </div>
-          </div>
-
-          <!-- Pethroom 3-Tab Mini Summary Switcher -->
-          <div class="pdp-mini-tabs" role="tablist">
-            <button type="button" class="pdp-mini-tab is-active" data-pdp-info-tab="intro" role="tab" aria-selected="true">INTRODUCTION</button>
-            <span class="pdp-mini-sep" aria-hidden="true">|</span>
-            <button type="button" class="pdp-mini-tab" data-pdp-info-tab="details" role="tab" aria-selected="false">DETAILS</button>
-            <span class="pdp-mini-sep" aria-hidden="true">|</span>
-            <button type="button" class="pdp-mini-tab" data-pdp-info-tab="caution" role="tab" aria-selected="false">CAUTION</button>
-          </div>
-          <div class="pdp-mini-panels">
-            <div class="pdp-mini-panel" data-pdp-info-panel="intro">
-              <p>${product.desc}</p>
-              <p class="pdp-mini-strong">${product.name}</p>
-            </div>
-            <div class="pdp-mini-panel" data-pdp-info-panel="details" hidden>
-              <p><strong>원재료</strong> ${product.ingredients || '100% 휴먼그레이드 단일 원료'}</p>
-              <p><strong>중량 · 식감</strong> ${product.weight || '20g'} · ${product.texture || '단일 원료'}</p>
-              <p><strong>공법</strong> ${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</p>
-            </div>
-            <div class="pdp-mini-panel" data-pdp-info-panel="caution" hidden>
-              <p>직사광선과 습기를 피해 서늘한 곳에 보관하시고, 개봉 후에는 지퍼백을 밀봉해 가급적 빠른 시일 내 급여해 주세요. 생후 3개월 이상 반려견부터 급여를 권장합니다.</p>
-            </div>
-          </div>
-
-          <!-- Delivery / Shipping Info Rows -->
-          <div class="pdp-ship-rows">
-            <div class="pdp-ship-row">
-              <span class="pdp-ship-label">도착정보</span>
-              <span class="pdp-ship-val">오늘출발 : <strong>평일 오후 2시 내 결제 시 오늘 출고</strong></span>
-            </div>
-            <div class="pdp-ship-row">
-              <span class="pdp-ship-label">출고/배송</span>
-              <span class="pdp-ship-val">CJ대한통운 · 30,000원 이상 무료배송</span>
-            </div>
-          </div>
-
-          <!-- Pethroom-Style Price Table -->
-          <div class="pdp-price-table">
-            <div class="pdp-price-msrp">${won(product.originPrice)}원</div>
-            <div class="pdp-price-line">
-              <span class="pdp-price-name">일반할인가</span>
-              <div class="pdp-price-nums">
-                <span class="pdp-price-pct">${product.saleRate}%</span>
-                <span class="pdp-price-val">${won(product.salePrice)}원</span>
-              </div>
-            </div>
-            <div class="pdp-price-line pdp-price-line--member">
-              <div class="pdp-price-member-left">
-                <span class="pdp-price-name">회원혜택가</span>
-                <span class="pdp-price-tag">추가 25% 할인가</span>
-              </div>
-              <div class="pdp-price-nums pdp-price-nums--member">
-                <span class="pdp-price-pct">${product.vipRate}%</span>
-                <span class="pdp-price-val">${won(product.vipPrice)}원</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quantity Box (Crisp 2px navy bottom border like Pethroom) -->
-          <div class="pdp-qty-box">
-            <div class="pdp-qty-name">${product.name}</div>
-            <div class="pdp-qty-bottom">
-              <div class="pdp-stepper">
-                <button type="button" class="pdp-step-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
-                <span class="pdp-step-val">${state.pdpQty}</span>
-                <button type="button" class="pdp-step-btn" data-pdp-qty="1" aria-label="수량 증가">+</button>
-              </div>
-              <span class="pdp-qty-sub">${won(totalPrice)}원</span>
-            </div>
-          </div>
-
-          <!-- Total Price Row -->
-          <div class="pdp-total-summary">
-            <span class="pdp-total-label">총 상품금액 (수량)</span>
-            <div class="pdp-total-right">
-              <strong>${won(totalPrice)}원</strong>
-              <span>(${state.pdpQty}개)</span>
-            </div>
-          </div>
-
-          <!-- Primary CTAs -->
-          <div class="pdp-cta-grid">
-            <button type="button" class="pdp-cta pdp-cta--outline" id="pdpAddCartBtn">장바구니 담기</button>
-            <button type="button" class="pdp-cta pdp-cta--solid" id="pdpBuyNowBtn">구매하기</button>
-          </div>
-
-          <a href="#bite-archive" class="pdp-yellow-cta">
-            <span>BITE ARCHIVE 앱 체험하고 취향 도감 시작하기</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </aside>
       </div>
     `;
   }
@@ -1998,23 +2003,19 @@
       return;
     }
 
-    // PDP sticky anchor bar scroll
+    // PDP full-width sticky underline tab scroll
     const pdpScrollBtn = t.closest('[data-pdp-scroll]');
     if (pdpScrollBtn) {
       const targetId = pdpScrollBtn.dataset.pdpScroll;
-      document.querySelectorAll('.pdp-anchor-btn').forEach((b) => {
+      document.querySelectorAll('.pdp-tab-btn').forEach((b) => {
         b.classList.toggle('is-active', b === pdpScrollBtn);
       });
-      if (targetId === 'pdp-top') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         const headerH = $header ? $header.offsetHeight : 68;
-        const anchorBar = document.querySelector('.pdp-anchor-bar');
-        const anchorH = anchorBar ? anchorBar.offsetHeight : 50;
-        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - anchorH - 12;
+        const tabBar = document.querySelector('.pdp-tabbar-sticky');
+        const tabH = tabBar ? tabBar.offsetHeight : 62;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - tabH - 12;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }
       return;
