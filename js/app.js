@@ -526,83 +526,97 @@
           <!-- Collapsible Long-Form Product Detail Wrapper (Olive Young Style) -->
           <div class="pdp-collapsible" id="pdpDetailCollapsible">
             <div class="pdp-collapsible__inner">
-              <!-- 01 / Olive Young-Style Vertical Card-News Storytelling (860px) -->
+              <!-- 01 / Pethroom-Grade Vertical Graphic Detail Cuts (780px Seamless Editorial Stack) -->
               <section class="pdp-cardnews" id="pdp-detail">
-                <!-- Cut 01: Brand Intro & Hero Cut -->
-                <div class="pdp-cn-cut pdp-cn-cut--hero">
-                  <span class="pdp-cn-eyebrow">${enSub}</span>
-                  <h2 class="pdp-cn-title">${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
-                  <p class="pdp-cn-lead">${product.storyBody || product.desc}</p>
-                  <div class="pdp-cn-chips">
-                    <span>100% 단일 원료</span>
-                    <span>무첨가 휴먼그레이드</span>
-                    <span>QR 취향 도감 연동</span>
-                  </div>
-                  <div class="pdp-cn-hero-photo">
+                <!-- Cut 01: Pethroom Poster Hero (Warm Oat-Cream + Bold Display Type) -->
+                <div class="pdp-pg pdp-pg--poster">
+                  <p class="pdp-pg-kicker">자연에서 온 첫 한 입<br /><strong>통 원물 그대로!</strong></p>
+                  <h2 class="pdp-pg-display">DEAR FIRST<br />FIRST BITE<br />SINGLE TREAT</h2>
+                  <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
+                  <div class="pdp-pg-poster-img">
                     <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
-                <!-- Cut 02: Check Point Card -->
-                <div class="pdp-cn-cut pdp-cn-cut--cream">
-                  <span class="pdp-cn-eyebrow">CHECK POINT</span>
-                  <h3 class="pdp-cn-h3">이런 보호자님께<br />꼭 추천해요</h3>
-                  <ul class="pdp-cn-checks">
-                    <li><strong>01</strong><span>대용량 간식을 샀다가 아이가 안 먹어서 버린 경험이 있는 분</span></li>
-                    <li><strong>02</strong><span>알러지 원인을 정확히 찾기 위해 100% 단일 원료 간식을 찾는 분</span></li>
-                    <li><strong>03</strong><span>우리 아이가 어떤 맛과 식감을 좋아하는지 데이터로 기록하고 싶은 분</span></li>
-                  </ul>
-                  <div class="pdp-cn-life-photo">
-                    <img src="assets/hero-about.png?v=hd" alt="반려견 첫 한 입 시식 장면" loading="lazy" decoding="async" />
+                <!-- Cut 02: Pethroom POINT 1 Cut (Navy-Backed Rounded Cream Sheet) -->
+                <div class="pdp-pg-navy-cap">
+                  <div class="pdp-pg pdp-pg--point">
+                    <span class="pdp-pg-pill">POINT 1</span>
+                    <h3 class="pdp-pg-h3">100% 원재료 그대로!</h3>
+                    <p class="pdp-pg-sub">${product.storyTitle || '원물의 결, 영양, 풍미를 그대로 담았습니다.'}</p>
+                    <div class="pdp-pg-bleed-photo">
+                      <img src="assets/hero-about.png?v=hd" alt="반려견 첫 한 입 시식" loading="lazy" decoding="async" />
+                    </div>
                   </div>
                 </div>
 
-                <!-- Cut 03: Ingredient & Texture Story Card -->
-                <div class="pdp-cn-cut pdp-cn-cut--white">
-                  <span class="pdp-cn-eyebrow">CLEAN SINGLE INGREDIENT</span>
-                  <h3 class="pdp-cn-h3">첨가물 0%,<br />오직 원물 그대로의 맛과 식감</h3>
-                  <p class="pdp-cn-body">
-                    ${product.ingredients || '100% 휴먼그레이드 단일 원료'}만을 사용해 ${product.method || '저온 건조 공법'}으로 천천히 완성했습니다.
-                    인공 향료·색소·보존료 없이 아이가 안심하고 즐길 수 있는 <strong>${product.texture || '부드러운'}</strong> 식감입니다.
+                <!-- Cut 03: Pethroom Why Special + 3-Circle Additive-Free Infographic -->
+                <div class="pdp-pg pdp-pg--diagram-wrap">
+                  <h3 class="pdp-pg-h3 pdp-pg-h3--sm">${product.method || '저온 건조 공법'}<br /><span>왜 특별한가요?</span></h3>
+                  <p class="pdp-pg-sub-rich">
+                    ${product.ingredients || '100% 휴먼그레이드 단일 원료'}만을 사용해<br />
+                    <strong>원물 본연의 풍미를 살리고,</strong><br />
+                    <strong>알러지 걱정 없이 첫 시식을 시작할 수 있습니다.</strong>
                   </p>
-                  <div class="pdp-cn-stat-row">
-                    <div class="pdp-cn-stat">
-                      <span>원산지</span>
-                      <strong>${product.origin || '국내산'}</strong>
+
+                  <div class="pdp-pg-diagram-card">
+                    <h4 class="pdp-pg-diag-title">100% 원재료 그대로</h4>
+                    <div class="pdp-pg-circles">
+                      <div class="pdp-pg-circle">無색소</div>
+                      <div class="pdp-pg-circle">無방부제</div>
+                      <div class="pdp-pg-circle">無첨가제</div>
                     </div>
-                    <div class="pdp-cn-stat">
-                      <span>중량</span>
-                      <strong>${product.weight || '20g'}</strong>
+                    <div class="pdp-pg-connector" aria-hidden="true">
+                      <span class="pdp-pg-conn-legs"></span>
+                      <span class="pdp-pg-conn-stem"></span>
                     </div>
-                    <div class="pdp-cn-stat">
-                      <span>식감</span>
-                      <strong>${product.texture || '단일 원료'}</strong>
-                    </div>
-                  </div>
-                  <div class="pdp-cn-life-photo">
-                    <img src="assets/hero-main.png?v=hd" alt="보호자와 반려견의 간식 시간" loading="lazy" decoding="async" />
+                    <div class="pdp-pg-zero-bar">인공첨가물 無</div>
+                    <p class="pdp-pg-diag-foot">
+                      우리 아이가 먹는 거니까<br />
+                      <strong>원재료 그대로의 건강만 담았습니다.</strong>
+                    </p>
                   </div>
                 </div>
 
-                <!-- Cut 04: Feeding & Storage Guide -->
-                <div class="pdp-cn-cut pdp-cn-cut--soft">
-                  <span class="pdp-cn-eyebrow">FEEDING GUIDE</span>
-                  <h3 class="pdp-cn-h3">1일 권장 급여량 안내</h3>
-                  <div class="pdp-cn-feed-grid">
-                    <div class="pdp-cn-feed-box">
-                      <span>소형견 (~5kg)</span>
-                      <strong>1 ~ 3개 / 일</strong>
+                <!-- Cut 04: Pethroom "tip! 다양한 급여 방법" Staggered Circular Photo Cut -->
+                <div class="pdp-pg pdp-pg--tips">
+                  <div class="pdp-pg-yellow-bar" aria-hidden="true"></div>
+                  <span class="pdp-pg-script">tip!</span>
+                  <h3 class="pdp-pg-h3">다양한 급여 방법</h3>
+
+                  <div class="pdp-pg-tip-row pdp-pg-tip-row--left">
+                    <div class="pdp-pg-tip-circle">
+                      <img src="${product.image}" alt="${product.name} 그대로 급여" loading="lazy" decoding="async" />
                     </div>
-                    <div class="pdp-cn-feed-box">
-                      <span>중형견 (5 ~ 10kg)</span>
-                      <strong>3 ~ 6개 / 일</strong>
-                    </div>
-                    <div class="pdp-cn-feed-box">
-                      <span>대형견 (10kg 이상)</span>
-                      <strong>6 ~ 10개 / 일</strong>
+                    <div class="pdp-pg-tip-copy">
+                      <span class="pdp-pg-tip-pill">원물 그대로 급여</span>
+                      <p>
+                        ${product.texture || '부드럽고 바삭한'} 식감 그대로<br />
+                        급여하면 스낵처럼<br />
+                        아이들이 맛있게 즐겨요!
+                      </p>
                     </div>
                   </div>
-                  <p class="pdp-cn-note">※ 생후 3개월 이상 반려견부터 급여를 권장하며, 개봉 후에는 지퍼백을 밀봉해 서늘한 곳에 보관해 주세요.</p>
+
+                  <div class="pdp-pg-tip-row pdp-pg-tip-row--right">
+                    <div class="pdp-pg-tip-copy">
+                      <span class="pdp-pg-tip-pill">급여 후 QR 3초 기록</span>
+                      <p>
+                        파우치 뒷면 QR을 찍어<br />
+                        기호도와 반응을 남기면<br />
+                        우리 아이 취향 도감이 쌓여요.
+                      </p>
+                    </div>
+                    <div class="pdp-pg-tip-circle">
+                      <img src="assets/hero-main.png?v=hd" alt="보호자와 반려견의 기록 시간" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+
+                  <div class="pdp-pg-feed-strip">
+                    <div><span>소형견 (~5kg)</span><strong>1 ~ 3개 / 일</strong></div>
+                    <div><span>중형견 (5~10kg)</span><strong>3 ~ 6개 / 일</strong></div>
+                    <div><span>대형견 (10kg+)</span><strong>6 ~ 10개 / 일</strong></div>
+                  </div>
                 </div>
               </section>
 

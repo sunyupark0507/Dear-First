@@ -1748,9 +1748,9 @@ img {
 
 /* Olive Young-Style Expand / Collapse Button */
 .pdp-expand-bar {
-  max-width: 860px;
-  margin: 12px auto 64px;
-  padding: 0 20px;
+  max-width: 780px;
+  margin: 16px auto 64px;
+  padding: 0;
 }
 
 .pdp-expand-btn {
@@ -1790,200 +1790,380 @@ img {
   transform: rotate(180deg);
 }
 
-/* Olive Young-Style Vertical Card-News Storytelling (860px continuous stack) */
+/* Pethroom-Grade Seamless Graphic Detail Cuts (780px Editorial Column) */
 .pdp-cardnews {
-  max-width: 860px;
+  max-width: 780px;
   margin: 56px auto 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid #eceef2;
+  overflow: hidden;
 }
 
-.pdp-cn-cut {
-  padding: 68px 56px;
-  text-align: center;
+.pdp-pg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  text-align: center;
 }
 
-.pdp-cn-cut--hero {
-  background: #ffffff;
-  padding-bottom: 0;
+/* Cut 01: Warm Oat-Cream Brand Poster */
+.pdp-pg--poster {
+  background: #f6f0e0;
+  padding: 84px 48px 0;
 }
 
-.pdp-cn-cut--cream {
-  background: #faf8f2;
+.pdp-pg-kicker {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-navy);
+  margin-bottom: 20px;
 }
 
-.pdp-cn-cut--white {
-  background: #ffffff;
+.pdp-pg-kicker strong {
+  font-weight: 700;
 }
 
-.pdp-cn-cut--soft {
-  background: #f5f7fb;
+.pdp-pg-display {
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: clamp(44px, 5.8vw, 66px);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  color: var(--ink-navy);
+  margin-bottom: 24px;
 }
 
-.pdp-cn-eyebrow {
+.pdp-pg-tag-bar {
+  display: inline-block;
+  padding: 6px 18px;
+  background: var(--bg-navy);
+  color: #ffffff;
   font-family: var(--font-en);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #7c8596;
+  letter-spacing: 0.12em;
+  margin-bottom: 44px;
 }
 
-.pdp-cn-title {
-  font-family: var(--font-sans);
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 700;
-  line-height: 1.38;
-  letter-spacing: -0.025em;
-  color: var(--ink-navy);
-  word-break: keep-all;
-  max-width: 660px;
-}
-
-.pdp-cn-h3 {
-  font-family: var(--font-sans);
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  color: var(--ink-navy);
-  word-break: keep-all;
-}
-
-.pdp-cn-lead,
-.pdp-cn-body {
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.82;
-  color: rgba(27, 42, 67, 0.78);
-  max-width: 580px;
-  word-break: keep-all;
-}
-
-.pdp-cn-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.pdp-cn-chips span {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--accent-yellow);
-  color: var(--ink-navy);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.pdp-cn-hero-photo {
-  width: calc(100% + 112px);
-  margin: 28px -56px 0;
+.pdp-pg-poster-img {
+  width: calc(100% + 96px);
+  margin: 0 -48px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #f6f6f4;
 }
 
-.pdp-cn-hero-photo img,
-.pdp-cn-life-photo img {
+.pdp-pg-poster-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.pdp-cn-life-photo {
-  width: 100%;
-  aspect-ratio: 16 / 10;
+/* Cut 02: Pethroom Navy-Backed Rounded Cream Sheet (POINT 1) */
+.pdp-pg-navy-cap {
+  background: var(--bg-navy);
+  padding-top: 28px;
+}
+
+.pdp-pg--point {
+  background: #f6f0e0;
+  border-radius: 36px 36px 0 0;
+  padding: 72px 48px 0;
   overflow: hidden;
-  border-radius: 12px;
-  margin-top: 16px;
-  background: #f6f6f4;
 }
 
-.pdp-cn-checks {
-  width: 100%;
-  max-width: 600px;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-align: left;
-}
-
-.pdp-cn-checks li {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  padding: 15px 18px;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #ece9df;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-navy);
-  line-height: 1.55;
-  word-break: keep-all;
-}
-
-.pdp-cn-checks strong {
-  font-family: var(--font-en);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-navy);
-  background: var(--accent-yellow);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+.pdp-pg-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.pdp-cn-stat-row,
-.pdp-cn-feed-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.pdp-cn-stat,
-.pdp-cn-feed-box {
-  background: #ffffff;
-  border: 1px solid #e6e9f0;
-  border-radius: 10px;
-  padding: 18px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.pdp-cn-stat span,
-.pdp-cn-feed-box span {
+  padding: 6px 24px;
+  border-radius: 999px;
+  background: var(--bg-navy);
+  color: #ffffff;
+  font-family: var(--font-en);
   font-size: 12px;
-  color: #7c8596;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.pdp-pg-h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--ink-navy);
+  word-break: keep-all;
+}
+
+.pdp-pg-h3--sm {
+  font-size: clamp(24px, 2.8vw, 32px);
+}
+
+.pdp-pg-h3--sm span {
   font-weight: 500;
 }
 
-.pdp-cn-stat strong,
-.pdp-cn-feed-box strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-navy);
+.pdp-pg-sub {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(27, 42, 67, 0.78);
+  max-width: 520px;
+  word-break: keep-all;
 }
 
-.pdp-cn-note {
-  font-size: 12px;
-  color: #7c8596;
-  margin-top: 4px;
+.pdp-pg-bleed-photo {
+  width: calc(100% + 96px);
+  margin: 44px -48px 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.pdp-pg-bleed-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cut 03: Pethroom Additive-Free 3-Circle Diagram */
+.pdp-pg--diagram-wrap {
+  background: #ffffff;
+  padding: 88px 40px 80px;
+}
+
+.pdp-pg-sub-rich {
+  margin-top: 22px;
+  margin-bottom: 52px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.78;
+  color: rgba(27, 42, 67, 0.72);
+  word-break: keep-all;
+}
+
+.pdp-pg-sub-rich strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.pdp-pg-diagram-card {
+  width: 100%;
+  max-width: 580px;
+  background: #f6f0e0;
+  padding: 64px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdp-pg-diag-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+
+.pdp-pg-circles {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-items: center;
+}
+
+.pdp-pg-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  background: transparent;
+}
+
+.pdp-pg-connector {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdp-pg-conn-legs {
+  width: 100%;
+  height: 28px;
+  border-left: 1.5px solid var(--ink-navy);
+  border-right: 1.5px solid var(--ink-navy);
+  border-bottom: 1.5px solid var(--ink-navy);
+  position: relative;
+}
+
+.pdp-pg-conn-legs::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--ink-navy);
+  transform: translateX(-50%);
+}
+
+.pdp-pg-conn-stem {
+  width: 1.5px;
+  height: 28px;
+  background: var(--ink-navy);
+}
+
+.pdp-pg-zero-bar {
+  width: 100%;
+  max-width: 340px;
+  padding: 13px 20px;
+  background: var(--bg-navy);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+
+.pdp-pg-diag-foot {
+  font-size: 16px;
+  line-height: 1.68;
+  color: rgba(27, 42, 67, 0.8);
+}
+
+.pdp-pg-diag-foot strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+/* Cut 04: Pethroom "tip! 다양한 급여 방법" Staggered Circular Photos */
+.pdp-pg--tips {
+  background: #f6f0e0;
+  padding: 0 0 72px;
+  overflow: hidden;
+}
+
+.pdp-pg-yellow-bar {
+  width: 100%;
+  height: 22px;
+  background: var(--accent-yellow);
+  margin-bottom: 52px;
+}
+
+.pdp-pg-script {
+  font-family: var(--font-hand);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  margin-bottom: 4px;
+}
+
+.pdp-pg-tip-row {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  gap: 40px;
+  margin-top: 44px;
+}
+
+.pdp-pg-tip-row--left {
+  grid-template-columns: 310px minmax(0, 1fr);
+  text-align: left;
+  padding-right: 48px;
+}
+
+.pdp-pg-tip-row--right {
+  grid-template-columns: minmax(0, 1fr) 310px;
+  text-align: left;
+  padding-left: 64px;
+}
+
+.pdp-pg-tip-circle {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 10px solid #ffffff;
+  box-shadow: 0 18px 40px rgba(27, 42, 67, 0.1);
+}
+
+.pdp-pg-tip-row--left .pdp-pg-tip-circle {
+  margin-left: -48px;
+}
+
+.pdp-pg-tip-row--right .pdp-pg-tip-circle {
+  margin-right: -48px;
+}
+
+.pdp-pg-tip-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-pg-tip-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pdp-pg-tip-pill {
+  display: inline-flex;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--bg-navy);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.pdp-pg-tip-copy p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: rgba(27, 42, 67, 0.86);
+  word-break: keep-all;
+}
+
+.pdp-pg-feed-strip {
+  width: calc(100% - 96px);
+  margin: 56px 48px 0;
+  padding-top: 28px;
+  border-top: 1px dashed rgba(27, 42, 67, 0.25);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pdp-pg-feed-strip div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdp-pg-feed-strip span {
+  font-size: 12.5px;
+  color: rgba(27, 42, 67, 0.64);
+}
+
+.pdp-pg-feed-strip strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-navy);
 }
 
 /* BITE ARCHIVE Scrollable 4-Step Vertical App Story (No Buttons) */
@@ -2751,12 +2931,35 @@ img {
   .pdp-app-step--reverse .pdp-app-step__phone {
     order: 0;
   }
-  .pdp-cn-cut {
-    padding: 44px 20px;
+  .pdp-pg-tip-row--left,
+  .pdp-pg-tip-row--right {
+    grid-template-columns: 1fr;
+    padding-inline: 24px;
+    justify-items: center;
+    text-align: center;
   }
-  .pdp-cn-hero-photo {
-    width: calc(100% + 40px);
-    margin: 20px -20px 0;
+  .pdp-pg-tip-row--left .pdp-pg-tip-circle,
+  .pdp-pg-tip-row--right .pdp-pg-tip-circle {
+    margin: 0;
+    width: 220px;
+    height: 220px;
+  }
+  .pdp-pg-tip-copy {
+    align-items: center;
+  }
+  .pdp-pg-circles {
+    gap: 10px;
+  }
+  .pdp-pg-circle {
+    width: 84px;
+    height: 84px;
+    font-size: 13px;
+  }
+  .pdp-pg-connector {
+    width: 190px;
+  }
+  .pdp-pg-feed-strip {
+    grid-template-columns: 1fr;
   }
   .pdp-app-step {
     padding: 28px 20px;
