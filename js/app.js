@@ -580,7 +580,6 @@
 
                 <!-- Cut 04: Pethroom "tip! 다양한 급여 방법" Staggered Circular Photo Cut -->
                 <div class="pdp-pg pdp-pg--tips">
-                  <div class="pdp-pg-yellow-bar" aria-hidden="true"></div>
                   <span class="pdp-pg-script">tip!</span>
                   <h3 class="pdp-pg-h3">다양한 급여 방법</h3>
 

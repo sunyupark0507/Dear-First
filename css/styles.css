@@ -1806,10 +1806,10 @@ img {
   text-align: center;
 }
 
-/* Cut 01: Warm Oat-Cream Brand Poster */
+/* Cut 01: Clean White Brand Poster */
 .pdp-pg--poster {
-  background: #f6f0e0;
-  padding: 84px 48px 0;
+  background: #ffffff;
+  padding: 64px 48px 0;
 }
 
 .pdp-pg-kicker {
@@ -1860,16 +1860,16 @@ img {
   display: block;
 }
 
-/* Cut 02: Pethroom Navy-Backed Rounded Cream Sheet (POINT 1) */
+/* Cut 02: Clean White POINT 1 Section */
 .pdp-pg-navy-cap {
-  background: var(--bg-navy);
-  padding-top: 28px;
+  background: #ffffff;
+  padding-top: 0;
 }
 
 .pdp-pg--point {
-  background: #f6f0e0;
-  border-radius: 36px 36px 0 0;
-  padding: 72px 48px 0;
+  background: #ffffff;
+  border-radius: 0;
+  padding: 80px 48px 0;
   overflow: hidden;
 }
 
@@ -1954,8 +1954,8 @@ img {
 .pdp-pg-diagram-card {
   width: 100%;
   max-width: 580px;
-  background: #f6f0e0;
-  padding: 64px 44px;
+  background: #ffffff;
+  padding: 24px 44px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2048,10 +2048,10 @@ img {
   font-weight: 700;
 }
 
-/* Cut 04: Pethroom "tip! 다양한 급여 방법" Staggered Circular Photos */
+/* Cut 04: Soft Brand Yellow "tip! 다양한 급여 방법" Staggered Circular Photos */
 .pdp-pg--tips {
-  background: #f6f0e0;
-  padding: 0 0 72px;
+  background: #fff9df;
+  padding: 68px 0 72px;
   overflow: hidden;
 }
 
@@ -2166,12 +2166,13 @@ img {
   color: var(--ink-navy);
 }
 
-/* BITE ARCHIVE Scrollable 4-Step Vertical App Story (No Buttons) */
+/* BITE ARCHIVE Scrollable 4-Step Vertical App Story (Centered 920px Soft Yellow Box matching Figma v5) */
 .pdp-archive-story {
-  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
   background: #fff9df;
   color: var(--ink-navy);
-  padding: 88px 32px 96px;
+  padding: 84px 48px 88px;
 }
 
 .pdp-archive-story__head {
