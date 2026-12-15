@@ -2047,13 +2047,13 @@
     {
       id: 'goods-keyring-basic',
       badge: 'BEST · #00',
-      featured: true,
+      featured: false,
       sub: 'ACRYLIC KEYRING · 55mm',
       reviews: '리뷰 184 / 평점 4.9',
       name: '기본 왈이 아크릴 키링',
       desc: '파란 스카프를 두른 오리지널 기본 왈이',
       price: 9800,
-      bg: '#FFF8D6',
+      bg: '#F5F2EA',
       image: 'assets/wali-about.png',
     },
     {
@@ -2065,7 +2065,7 @@
       name: '구마왈이 아크릴 키링',
       desc: '첫 고구마 한 입에 변신한 구마왈이',
       price: 9800,
-      bg: '#F7EEF8',
+      bg: '#FFF099',
       image: 'assets/walis/wali-sweetpotato.png',
     },
     {
@@ -2077,7 +2077,7 @@
       name: '오리왈이 아크릴 키링',
       desc: '말랑 오리안심을 품은 귀염 오리왈이',
       price: 9800,
-      bg: '#EAF5EE',
+      bg: '#A8D4F8',
       image: 'assets/walis/wali-duck.png',
     },
     {
@@ -2089,7 +2089,7 @@
       name: '꼬꼬왈이 아크릴 키링',
       desc: '바삭 닭가슴살 에너지 꼬꼬왈이',
       price: 9800,
-      bg: '#FFF4E2',
+      bg: '#EFECE4',
       image: 'assets/walis/wali-chicken.png',
     },
     {
@@ -2101,7 +2101,7 @@
       name: '연어왈이 아크릴 키링',
       desc: '오메가3 윤기 뿜뿜 연어왈이',
       price: 9800,
-      bg: '#FFEDE6',
+      bg: '#FDE4C8',
       image: 'assets/walis/wali-salmon.png',
     },
     {
@@ -2113,7 +2113,7 @@
       name: '음메왈이 아크릴 키링',
       desc: '든든한 소고기 저키 음메왈이',
       price: 9800,
-      bg: '#F4F1EC',
+      bg: '#D7E7FA',
       image: 'assets/walis/wali-beef.png',
     },
     {
@@ -2125,7 +2125,7 @@
       name: '황태왈이 아크릴 키링',
       desc: '구수한 보양 간식 황태왈이',
       price: 9800,
-      bg: '#EAF2FA',
+      bg: '#F2F4F8',
       image: 'assets/walis/wali-pollack.png',
     },
     {
@@ -2133,12 +2133,13 @@
       badge: '20% SET 할인',
       featured: true,
       isFullSet: true,
+      isDark: true,
       sub: '7 KEYRINGS GIFT BOX',
       reviews: '정가 68,600원 · 무료배송',
       name: '왈이 아크릴 키링 7종 풀세트',
       desc: '기본 + 변신 왈이 7종 올인원 컬렉션 박스',
       price: 54900,
-      bg: '#FAF7F0',
+      bg: '#1B2A43',
       image: 'assets/wali-about.png',
       setImages: [
         'assets/wali-about.png',
@@ -2163,8 +2164,8 @@
       desc: '산책 후 발 닦기부터 일상 손 닦기까지 부드럽게 감싸주는 도톰한 고중량 왈이 자수 핸드타올 (35×35cm)',
       options: ['크림', '버터옐로우', '스카이블루'],
       price: 14900,
-      image: 'assets/wali-logo.png',
-      visualType: 'towel',
+      bg: '#FFF099',
+      image: 'assets/wali-about.png',
     },
     {
       id: 'goods-sticker-pack',
@@ -2177,8 +2178,9 @@
       options: ['18 PCS 구성', '방수 코팅', '리무버블'],
       isStaticTags: true,
       price: 5900,
+      bg: '#A8D4F8',
       image: 'assets/walis/wali-sweetpotato.png',
-      visualType: 'sticker',
+      isStickerSet: true,
     },
     {
       id: 'goods-dog-bandana',
@@ -2190,65 +2192,41 @@
       desc: '강아지 목에 가볍게 둘러 산책 포인트를 더해주는 통기성 좋은 오가닉 코튼 손수건 스카프',
       options: ['S (소형견)', 'M (중형견)', 'L (대형견)'],
       price: 16900,
+      bg: '#EFEBE2',
       image: 'assets/wali-about.png',
-      visualType: 'bandana',
     },
   ];
 
   function renderGoodsLivingVisual(item) {
-    if (item.visualType === 'towel') {
-      return `
-        <div class="goods-living-stage goods-living-stage--towel">
-          <div class="goods-towel-fold">
-            <img src="assets/wali-logo.png" alt="${item.name}" loading="lazy" decoding="async" />
-            <span class="goods-towel-stitch">DEAR FIRST</span>
-          </div>
-          <div class="goods-swatch-dots" aria-hidden="true">
-            <span style="background:#FAF7F0;"></span>
-            <span style="background:#FFF099;"></span>
-            <span style="background:#B5D6F6;"></span>
-          </div>
-        </div>
-      `;
-    }
-    if (item.visualType === 'sticker') {
+    if (item.isStickerSet) {
       const stickers = [
-        'assets/wali-about.png',
         'assets/walis/wali-sweetpotato.png',
         'assets/walis/wali-chicken.png',
         'assets/walis/wali-duck.png',
         'assets/walis/wali-salmon.png',
+        'assets/walis/wali-beef.png',
         'assets/walis/wali-pollack.png',
       ];
       return `
-        <div class="goods-living-stage goods-living-stage--sticker">
-          <div class="goods-sticker-sheet">
-            ${stickers.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
-          </div>
+        <div class="goods-living-stickers">
+          ${stickers.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
         </div>
       `;
     }
-    return `
-      <div class="goods-living-stage goods-living-stage--bandana">
-        <div class="goods-bandana-shape">
-          <img src="assets/wali-about.png" alt="${item.name}" loading="lazy" decoding="async" />
-          <span class="goods-bandana-label">ORGANIC COTTON</span>
-        </div>
-      </div>
-    `;
+    return `<img class="goods-living-wali" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
   }
 
   function renderGoods() {
     return `
       <div class="goods-page">
-        <!-- 01 / Official Goods Hero Banner -->
+        <!-- 01 / Official Goods Hero Banner (Figma WEB 05 Yellow #FFF099 + Giant Wali) -->
         <section class="goods-hero">
           <div class="container goods-hero__inner">
             <div class="goods-hero__copy">
-              <span class="goods-hero__pill">DEAR FIRST · OFFICIAL GOODS STORE</span>
+              <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
               <h1 class="goods-hero__title">DAILY WITH WAL-I</h1>
               <p class="goods-hero__desc">
-                기본 왈이와 변신 왈이 6종 아크릴 키링(총 7종)부터 도톰한 자수 핸드타올,
+                기본 왈이와 변신 왈이 6종 아크릴 키링(총 7종)부터 도톰한 자수 핸드타올,<br />
                 리무버블 스티커팩, 강아지 목에 두르는 코튼 스카프 손수건까지 만나보세요.
               </p>
               <div class="goods-tabs" role="tablist" aria-label="굿즈 카테고리">
@@ -2259,7 +2237,7 @@
               </div>
             </div>
             <div class="goods-hero__visual" aria-hidden="true">
-              <img src="assets/wali-about.png" alt="디어퍼스트 캐릭터 왈이" decoding="async" />
+              <img src="assets/goods-hero-wali.png" alt="" decoding="async" />
             </div>
           </div>
         </section>
@@ -2279,27 +2257,24 @@
               ${OFFICIAL_GOODS_KEYRINGS.map(
                 (item) => `
                 <article class="goods-card" data-goods-id="${item.id}">
-                  <div class="goods-card__stage" style="background:${item.bg};">
+                  <div class="goods-card__stage ${item.isDark ? 'is-dark' : ''}" style="background:${item.bg};">
                     <span class="goods-card__badge ${item.featured ? 'is-featured' : ''}">${item.badge}</span>
-                    ${
-                      item.isFullSet
-                        ? `<div class="goods-fullset-grid">
-                            ${item.setImages.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
-                          </div>`
-                        : `<div class="goods-keyring-charm">
-                            <span class="goods-keyring-ring" aria-hidden="true"></span>
-                            <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
-                          </div>`
-                    }
                     <button
                       type="button"
                       class="goods-card__quick-add"
                       data-goods-add="${item.id}"
                       aria-label="${item.name} 장바구니에 담기"
                     >+</button>
+                    ${
+                      item.isFullSet
+                        ? `<div class="goods-fullset-grid">
+                            ${item.setImages.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
+                          </div>`
+                        : `<img class="goods-keyring-img" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
+                    }
+                    <span class="goods-card__stage-sub">${item.sub}</span>
                   </div>
                   <div class="goods-card__meta">
-                    <span class="goods-card__sub">${item.sub}</span>
                     <p class="goods-card__review">${item.reviews}</p>
                     <h3 class="goods-card__name">${item.name}</h3>
                     <p class="goods-card__desc">${item.desc}</p>
@@ -2313,26 +2288,25 @@
         </section>
 
         <!-- 03 / DAILY LIVING & PET ACCESSORIES -->
-        <section class="goods-section goods-section--cream" id="goodsLivingSection" data-goods-section="living">
+        <section class="goods-section goods-section--living" id="goodsLivingSection" data-goods-section="living">
           <div class="container">
             <div class="goods-sec-head">
               <div>
                 <span class="goods-sec-eyebrow">DAILY LIVING &amp; PET ACCESSORIES</span>
                 <h2 class="goods-sec-title">리빙 · 문구 · 반려견 산책 굿즈</h2>
               </div>
-              <p class="goods-sec-note">반려견과 보호자의 산책과 일상을 함께하는 디어퍼스트 시그니처 굿즈</p>
             </div>
 
             <div class="goods-living-grid">
               ${OFFICIAL_GOODS_LIVING.map(
                 (item) => `
                 <article class="goods-living-card" data-goods-living-cat="${item.cat}" data-goods-id="${item.id}">
-                  <div class="goods-living-card__media">
+                  <div class="goods-living-card__media" style="background:${item.bg};">
                     <span class="goods-card__badge">${item.badge}</span>
                     ${renderGoodsLivingVisual(item)}
+                    <span class="goods-card__stage-sub">${item.sub}</span>
                   </div>
                   <div class="goods-living-card__body">
-                    <span class="goods-card__sub">${item.sub}</span>
                     <p class="goods-card__review">${item.reviews}</p>
                     <h3 class="goods-living-card__name">${item.name}</h3>
                     <p class="goods-living-card__desc">${item.desc}</p>
