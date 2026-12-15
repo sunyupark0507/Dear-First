@@ -2211,26 +2211,25 @@ img {
 }
 
 .pdp-app-steps-flow {
-  max-width: 860px;
+  max-width: 920px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 88px;
 }
 
 .pdp-app-step {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 56px;
   align-items: center;
-  padding: 36px 40px;
-  background: rgba(255, 255, 255, 0.72);
-  border-radius: 24px;
-  border: 1px solid rgba(27, 42, 67, 0.06);
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .pdp-app-step--reverse {
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 310px minmax(0, 1fr);
 }
 
 .pdp-app-step--reverse .pdp-app-step__phone {
@@ -2258,40 +2257,58 @@ img {
 }
 
 .pdp-app-step__copy h4 {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.36;
   color: var(--ink-navy);
 }
 
 .pdp-app-step__copy p {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   line-height: 1.78;
   color: rgba(27, 42, 67, 0.76);
 }
 
 .pdp-app-step__phone {
+  position: relative;
   display: flex;
   justify-content: center;
+  overflow: hidden;
+}
+
+.pdp-app-step__phone::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: 0;
+  height: 96px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(to bottom, rgba(255, 249, 223, 0) 0%, rgba(255, 249, 223, 0.88) 70%, #fff9df 100%);
 }
 
 .pdp-mini-phone {
   position: relative;
-  width: 236px;
-  border-radius: 36px;
-  padding: 9px;
+  width: 286px;
+  height: 368px;
+  border-radius: 44px 44px 0 0;
+  padding: 10px 10px 0;
   background: linear-gradient(155deg, #4f5866 0%, #262c36 45%, #5b6575 100%);
-  box-shadow: 0 20px 44px rgba(27, 42, 67, 0.16);
+  box-shadow:
+    0 20px 48px rgba(27, 42, 67, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  overflow: hidden;
 }
 
 .pdp-mini-phone__speaker {
   position: absolute;
-  top: 4px;
+  top: 5px;
   left: 50%;
   transform: translateX(-50%);
-  width: 44px;
-  height: 3px;
+  width: 52px;
+  height: 3.5px;
   border-radius: 99px;
   background: rgba(15, 20, 28, 0.65);
   z-index: 2;
@@ -2299,7 +2316,8 @@ img {
 
 .pdp-mini-phone__screen {
   width: 100%;
-  border-radius: 28px;
+  height: 100%;
+  border-radius: 35px 35px 0 0;
   overflow: hidden;
   background: #ffffff;
 }
