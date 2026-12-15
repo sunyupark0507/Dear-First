@@ -2573,14 +2573,14 @@ img {
   box-shadow: 0 0 0 2px var(--ink-navy) inset;
 }
 
-/* 01 / Hero Band — seamlessly melts into .ba-showcase (#f6f7fa) */
+/* 01 / Hero Band — Lightest Tone (#f8f9fc) */
 .ba-hero {
   position: relative;
   min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: linear-gradient(180deg, #faf7f0 0%, #f7f6f4 55%, #f6f7fa 100%);
+  background: #f8f9fc;
   padding: clamp(44px, 5vw, 72px) 0 clamp(64px, 7vw, 92px);
   overflow: hidden;
 }
@@ -2713,7 +2713,7 @@ img {
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 3svh, 44px) 0 clamp(24px, 3.5svh, 48px);
-  background: linear-gradient(180deg, #f6f7fa 0%, #eff2f7 68%, #e8ecf3 100%);
+  background: linear-gradient(180deg, #f8f9fc 0%, #edf1f8 52%, #dde4f0 100%);
   overflow: hidden;
   user-select: none;
 }
@@ -3162,7 +3162,7 @@ img {
   box-shadow: 0 6px 16px rgba(31, 42, 68, 0.18);
 }
 
-/* 03 / 4-Pillar App Features — seamlessly flows from .ba-showcase (#e8ecf3) into warm cream footer (#faf7f0) */
+/* 03 / 4-Pillar App Features — Solid Deepest Tone (#dde4f0) matching bottom of .ba-showcase */
 .ba-pillars-section {
   position: relative;
   min-height: calc(100svh - var(--header-h));
@@ -3170,7 +3170,7 @@ img {
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 2.5vw, 36px) 0 clamp(84px, 10vw, 128px);
-  background: linear-gradient(180deg, #e8ecf3 0%, #f1f3f8 36%, #faf7f0 100%);
+  background: #dde4f0;
   overflow: hidden;
 }
 
@@ -3227,10 +3227,11 @@ img {
 .ba-pillar-card {
   border-radius: var(--radius-md);
   padding: 28px 24px;
-  background: var(--bg-cream);
+  background: var(--bg-white);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 10px 26px rgba(31, 42, 68, 0.06);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
