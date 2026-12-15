@@ -805,7 +805,7 @@
       step: '03 / 09 · TASTE ARCHIVE REPORT',
       title: '취향 아카이브 리포트',
       desc: '누적 기록을 분석해 최애 원료 랭킹, 식감 밸런스, 안심·주의 원료를 한눈에 정리해요.',
-      img: 'assets/app-screens/app-09-archive.png',
+      img: 'assets/app-screens/app-09-archive.png?v=2',
     },
     {
       id: 'record',
