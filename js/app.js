@@ -523,135 +523,253 @@
 
         <!-- FULL-WIDTH CENTERED DETAIL CONTENT -->
         <div class="pdp-lower">
-          <!-- 01 / Editorial Detail, Visuals & Specs -->
-          <section class="pdp-detail-body" id="pdp-detail">
-            <header class="pdp-ed-head">
-              <span class="pdp-ed-eyebrow">${enSub}</span>
-              <h2 class="pdp-ed-title">${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
-              <p class="pdp-ed-lead">${product.storyBody || product.desc}</p>
-            </header>
-
-            <!-- Editorial Full-Width Product Photo -->
-            <div class="pdp-ed-visuals">
-              <figure class="pdp-ed-hero-img">
-                <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
-              </figure>
-            </div>
-
-            <div class="pdp-spec-block">
-              <h3 class="pdp-block-label">PRODUCT SPECIFICATIONS</h3>
-              <dl class="pdp-spec-table">
-                <div class="pdp-spec-row">
-                  <dt>원재료 구성</dt>
-                  <dd>${product.ingredients || '100% 휴먼그레이드 단일 원료 (무첨가)'}</dd>
-                </div>
-                <div class="pdp-spec-row">
-                  <dt>원산지 · 공법</dt>
-                  <dd>${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</dd>
-                </div>
-                <div class="pdp-spec-row">
-                  <dt>중량 · 식감</dt>
-                  <dd>${product.weight || '20g'} · ${product.texture || '단일 원료'}</dd>
-                </div>
-                <div class="pdp-spec-row">
-                  <dt>추천 대상</dt>
-                  <dd>${product.recommend || '전 연령 반려견 · 알러지 탐색견'}</dd>
-                </div>
-                <div class="pdp-spec-row">
-                  <dt>기록 연동</dt>
-                  <dd>파우치 후면 고유 QR 스캔 → BITE ARCHIVE 취향 도감·리포트 자동 연동</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="pdp-points-block">
-              ${
-                isFirstBite
-                  ? `
-                <h3 class="pdp-block-label">WHAT'S INSIDE · 6 POUCHES</h3>
-                <p class="pdp-points-sub">육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 한 번에 테스트할 수 있도록 구성했습니다.</p>
-                <div class="pdp-sampler-list">
-                  ${DATA.firstBiteContents
-                    .map(
-                      (item) => `
-                    <div class="pdp-sampler-row">
-                      <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
-                      <div class="pdp-sampler-info">
-                        <span class="pdp-sampler-code">${item.code}</span>
-                        <strong>${item.name}</strong>
-                        <span>${item.tag}</span>
-                      </div>
-                    </div>
-                  `
-                    )
-                    .join('')}
-                </div>
-              `
-                  : `
-                <h3 class="pdp-block-label">WHY THIS TREAT</h3>
-                <div class="pdp-highlights-list">
-                  ${(product.highlights || [])
-                    .map(
-                      (h, i) => `
-                    <div class="pdp-hl-row">
-                      <span class="pdp-hl-num">0${i + 1}</span>
-                      <div class="pdp-hl-text">
-                        <span class="pdp-hl-tag">${h.tag}</span>
-                        <h4>${h.title}</h4>
-                        <p>${h.desc}</p>
-                      </div>
-                    </div>
-                  `
-                    )
-                    .join('')}
-                </div>
-              `
-              }
-            </div>
-          </section>
-
-          <!-- 02 / BITE ARCHIVE Full-Bleed Soft Yellow Toss-Style Mockup Showcase -->
-          <section class="pdp-archive-full" id="pdp-archive">
-            <div class="pdp-archive-full__inner">
-              <div class="pdp-archive-full__head">
-                <span class="pdp-archive-eyebrow">BITE ARCHIVE APP</span>
-                <h3 class="pdp-archive-headline">
-                  먹어본 한 입을 기록하면<br />
-                  우리 아이만의 취향 도감이 완성돼요
-                </h3>
-                <p class="pdp-archive-sub">
-                  파우치 뒷면 QR을 스캔해 3초 만에 기호도와 식감을 기록하고, 안심 원료 맞춤 간식까지 추천받으세요.
-                </p>
-                <div class="pdp-archive-tabs" role="tablist" aria-label="BITE ARCHIVE 4단계">
-                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-07-snacks.png" data-pdp-arc-alt="단일 원료 간식 탐색 화면">01 소분 체험</button>
-                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-04-qr.png" data-pdp-arc-alt="QR 스캔 3초 기록 화면">02 QR 기록</button>
-                  <button type="button" class="pdp-arc-tab" data-pdp-arc-img="assets/app-screens/app-06-dex-detail.png" data-pdp-arc-alt="변신하는 구마왈이 도감 화면">03 왈이 도감</button>
-                  <button type="button" class="pdp-arc-tab is-active" data-pdp-arc-img="assets/app-screens/app-09-archive.png" data-pdp-arc-alt="BITE ARCHIVE 취향 리포트 화면">04 취향 리포트</button>
-                </div>
-              </div>
-
-              <div class="pdp-toss-stage">
-                <!-- Left floating rounded tile (Snack photo) -->
-                <div class="pdp-float-tile pdp-float-tile--left" aria-hidden="true">
-                  <img src="${product.image}" alt="" loading="lazy" decoding="async" />
-                </div>
-
-                <!-- Center sleek metallic iPhone frame with bottom fade -->
-                <div class="pdp-phone-frame">
-                  <div class="pdp-phone-speaker" aria-hidden="true"></div>
-                  <div class="pdp-phone-screen">
-                    <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 화면" id="pdpArchiveScreenImg" loading="lazy" decoding="async" />
+          <!-- Collapsible Long-Form Product Detail Wrapper (Olive Young Style) -->
+          <div class="pdp-collapsible" id="pdpDetailCollapsible">
+            <div class="pdp-collapsible__inner">
+              <!-- 01 / Olive Young-Style Vertical Card-News Storytelling (860px) -->
+              <section class="pdp-cardnews" id="pdp-detail">
+                <!-- Cut 01: Brand Intro & Hero Cut -->
+                <div class="pdp-cn-cut pdp-cn-cut--hero">
+                  <span class="pdp-cn-eyebrow">${enSub}</span>
+                  <h2 class="pdp-cn-title">${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
+                  <p class="pdp-cn-lead">${product.storyBody || product.desc}</p>
+                  <div class="pdp-cn-chips">
+                    <span>100% 단일 원료</span>
+                    <span>무첨가 휴먼그레이드</span>
+                    <span>QR 취향 도감 연동</span>
+                  </div>
+                  <div class="pdp-cn-hero-photo">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
-                <!-- Right floating rounded tile (Wali character) -->
-                <div class="pdp-float-tile pdp-float-tile--right" aria-hidden="true">
-                  <img src="assets/walis/wali-sweetpotato.png" alt="" loading="lazy" decoding="async" />
+                <!-- Cut 02: Check Point Card -->
+                <div class="pdp-cn-cut pdp-cn-cut--cream">
+                  <span class="pdp-cn-eyebrow">CHECK POINT</span>
+                  <h3 class="pdp-cn-h3">이런 보호자님께<br />꼭 추천해요</h3>
+                  <ul class="pdp-cn-checks">
+                    <li><strong>01</strong><span>대용량 간식을 샀다가 아이가 안 먹어서 버린 경험이 있는 분</span></li>
+                    <li><strong>02</strong><span>알러지 원인을 정확히 찾기 위해 100% 단일 원료 간식을 찾는 분</span></li>
+                    <li><strong>03</strong><span>우리 아이가 어떤 맛과 식감을 좋아하는지 데이터로 기록하고 싶은 분</span></li>
+                  </ul>
+                  <div class="pdp-cn-life-photo">
+                    <img src="assets/hero-about.png?v=hd" alt="반려견 첫 한 입 시식 장면" loading="lazy" decoding="async" />
+                  </div>
                 </div>
-              </div>
+
+                <!-- Cut 03: Ingredient & Texture Story Card -->
+                <div class="pdp-cn-cut pdp-cn-cut--white">
+                  <span class="pdp-cn-eyebrow">CLEAN SINGLE INGREDIENT</span>
+                  <h3 class="pdp-cn-h3">첨가물 0%,<br />오직 원물 그대로의 맛과 식감</h3>
+                  <p class="pdp-cn-body">
+                    ${product.ingredients || '100% 휴먼그레이드 단일 원료'}만을 사용해 ${product.method || '저온 건조 공법'}으로 천천히 완성했습니다.
+                    인공 향료·색소·보존료 없이 아이가 안심하고 즐길 수 있는 <strong>${product.texture || '부드러운'}</strong> 식감입니다.
+                  </p>
+                  <div class="pdp-cn-stat-row">
+                    <div class="pdp-cn-stat">
+                      <span>원산지</span>
+                      <strong>${product.origin || '국내산'}</strong>
+                    </div>
+                    <div class="pdp-cn-stat">
+                      <span>중량</span>
+                      <strong>${product.weight || '20g'}</strong>
+                    </div>
+                    <div class="pdp-cn-stat">
+                      <span>식감</span>
+                      <strong>${product.texture || '단일 원료'}</strong>
+                    </div>
+                  </div>
+                  <div class="pdp-cn-life-photo">
+                    <img src="assets/hero-main.png?v=hd" alt="보호자와 반려견의 간식 시간" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <!-- Cut 04: Feeding & Storage Guide -->
+                <div class="pdp-cn-cut pdp-cn-cut--soft">
+                  <span class="pdp-cn-eyebrow">FEEDING GUIDE</span>
+                  <h3 class="pdp-cn-h3">1일 권장 급여량 안내</h3>
+                  <div class="pdp-cn-feed-grid">
+                    <div class="pdp-cn-feed-box">
+                      <span>소형견 (~5kg)</span>
+                      <strong>1 ~ 3개 / 일</strong>
+                    </div>
+                    <div class="pdp-cn-feed-box">
+                      <span>중형견 (5 ~ 10kg)</span>
+                      <strong>3 ~ 6개 / 일</strong>
+                    </div>
+                    <div class="pdp-cn-feed-box">
+                      <span>대형견 (10kg 이상)</span>
+                      <strong>6 ~ 10개 / 일</strong>
+                    </div>
+                  </div>
+                  <p class="pdp-cn-note">※ 생후 3개월 이상 반려견부터 급여를 권장하며, 개봉 후에는 지퍼백을 밀봉해 서늘한 곳에 보관해 주세요.</p>
+                </div>
+              </section>
+
+              <!-- 02 / Product Specifications & Highlights (Image 1 Structure) -->
+              <section class="pdp-detail-body">
+                <div class="pdp-spec-block">
+                  <h3 class="pdp-block-label">PRODUCT SPECIFICATIONS</h3>
+                  <dl class="pdp-spec-table">
+                    <div class="pdp-spec-row">
+                      <dt>원재료 구성</dt>
+                      <dd>${product.ingredients || '100% 휴먼그레이드 단일 원료 (무첨가)'}</dd>
+                    </div>
+                    <div class="pdp-spec-row">
+                      <dt>원산지 · 공법</dt>
+                      <dd>${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</dd>
+                    </div>
+                    <div class="pdp-spec-row">
+                      <dt>중량 · 식감</dt>
+                      <dd>${product.weight || '20g'} · ${product.texture || '단일 원료'}</dd>
+                    </div>
+                    <div class="pdp-spec-row">
+                      <dt>추천 대상</dt>
+                      <dd>${product.recommend || '전 연령 반려견 · 알러지 탐색견'}</dd>
+                    </div>
+                    <div class="pdp-spec-row">
+                      <dt>기록 연동</dt>
+                      <dd>파우치 후면 고유 QR 스캔 → BITE ARCHIVE 취향 도감·리포트 자동 연동</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="pdp-points-block">
+                  ${
+                    isFirstBite
+                      ? `
+                    <h3 class="pdp-block-label">WHAT'S INSIDE · 6 POUCHES</h3>
+                    <p class="pdp-points-sub">육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 한 번에 테스트할 수 있도록 구성했습니다.</p>
+                    <div class="pdp-sampler-list">
+                      ${DATA.firstBiteContents
+                        .map(
+                          (item) => `
+                        <div class="pdp-sampler-row">
+                          <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
+                          <div class="pdp-sampler-info">
+                            <span class="pdp-sampler-code">${item.code}</span>
+                            <strong>${item.name}</strong>
+                            <span>${item.tag}</span>
+                          </div>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                      : `
+                    <h3 class="pdp-block-label">WHY THIS TREAT</h3>
+                    <div class="pdp-highlights-list">
+                      ${(product.highlights || [])
+                        .map(
+                          (h, i) => `
+                        <div class="pdp-hl-row">
+                          <span class="pdp-hl-num">0${i + 1}</span>
+                          <div class="pdp-hl-text">
+                            <span class="pdp-hl-tag">${h.tag}</span>
+                            <h4>${h.title}</h4>
+                            <p>${h.desc}</p>
+                          </div>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                  }
+                </div>
+              </section>
+
+              <!-- 03 / BITE ARCHIVE Scrollable 4-Step App Story (No Tabs — Continuous Vertical Scroll) -->
+              <section class="pdp-archive-story" id="pdp-archive">
+                <div class="pdp-archive-story__head">
+                  <span class="pdp-archive-eyebrow">BITE ARCHIVE APP</span>
+                  <h3 class="pdp-archive-headline">
+                    먹어본 한 입을 기록하면<br />
+                    우리 아이만의 취향 도감이 완성돼요
+                  </h3>
+                  <p class="pdp-archive-sub">
+                    파우치 뒷면 QR을 스캔하는 순간부터 취향 리포트까지, 스크롤하며 한눈에 확인해 보세요.
+                  </p>
+                </div>
+
+                <div class="pdp-app-steps-flow">
+                  <article class="pdp-app-step">
+                    <div class="pdp-app-step__copy">
+                      <span class="pdp-app-step__num">STEP 01 · BITE</span>
+                      <h4>부담 없는 단일 원료 첫 시식</h4>
+                      <p>육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 20g 소분 파우치로 하나씩 경험하고, 앱에서 간식별 상세 원재료와 식감 정보를 바로 확인해요.</p>
+                    </div>
+                    <div class="pdp-app-step__phone">
+                      <div class="pdp-mini-phone">
+                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
+                        <div class="pdp-mini-phone__screen">
+                          <img src="assets/app-screens/app-07-snacks.png" alt="BITE ARCHIVE 간식 목록 화면" loading="lazy" decoding="async" />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="pdp-app-step pdp-app-step--reverse">
+                    <div class="pdp-app-step__copy">
+                      <span class="pdp-app-step__num">STEP 02 · MARK</span>
+                      <h4>파우치 뒷면 QR 스캔으로 3초 기록</h4>
+                      <p>복잡한 검색 없이 파우치 뒷면의 고유 QR 코드를 찍기만 하면 해당 간식이 자동 인식되어 기호도·완식 여부·알러지 반응을 3초 만에 기록할 수 있어요.</p>
+                    </div>
+                    <div class="pdp-app-step__phone">
+                      <div class="pdp-mini-phone">
+                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
+                        <div class="pdp-mini-phone__screen">
+                          <img src="assets/app-screens/app-04-qr.png" alt="BITE ARCHIVE QR 스캔 화면" loading="lazy" decoding="async" />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="pdp-app-step">
+                    <div class="pdp-app-step__copy">
+                      <span class="pdp-app-step__num">STEP 03 · MATCH</span>
+                      <h4>먹어본 원료마다 변신하는 왈이 도감</h4>
+                      <p>고구마를 먹으면 구마왈이, 연어를 먹으면 연어왈이로! 새로운 원료를 체험할 때마다 변신하는 왈이 캐릭터 스탬프가 도감에 차곡차곡 쌓입니다.</p>
+                    </div>
+                    <div class="pdp-app-step__phone">
+                      <div class="pdp-mini-phone">
+                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
+                        <div class="pdp-mini-phone__screen">
+                          <img src="assets/app-screens/app-06-dex-detail.png" alt="BITE ARCHIVE 왈이 도감 화면" loading="lazy" decoding="async" />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="pdp-app-step pdp-app-step--reverse">
+                    <div class="pdp-app-step__copy">
+                      <span class="pdp-app-step__num">STEP 04 · RE:BITE</span>
+                      <h4>데이터로 완성되는 우리 아이 취향 리포트</h4>
+                      <p>누적된 기록이 원료별 선호도 랭킹과 식감 밸런스, 안심 원료 보드로 자동 정리되어 다음 간식을 실패 없이 고를 수 있도록 도와줍니다.</p>
+                    </div>
+                    <div class="pdp-app-step__phone">
+                      <div class="pdp-mini-phone">
+                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
+                        <div class="pdp-mini-phone__screen">
+                          <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 화면" loading="lazy" decoding="async" />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
             </div>
-            <div class="pdp-archive-fade" aria-hidden="true"></div>
-          </section>
+            <div class="pdp-collapse-fade" aria-hidden="true"></div>
+          </div>
+
+          <!-- Olive Young-Style Expand / Collapse Button (Image 2) -->
+          <div class="pdp-expand-bar">
+            <button type="button" class="pdp-expand-btn" id="pdpExpandBtn" aria-expanded="false">
+              <span>상품설명 더보기</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+          </div>
 
           <!-- 03 / Reviews Section (Wide Container) -->
           <section class="pdp-section-wide pdp-reviews" id="pdp-reviews">
@@ -1980,14 +2098,24 @@
       return;
     }
 
-    // PDP BITE ARCHIVE 4-step interactive phone mockup tabs
-    const arcTabBtn = t.closest('[data-pdp-arc-img]');
-    if (arcTabBtn) {
-      document.querySelectorAll('.pdp-arc-tab').forEach((b) => b.classList.toggle('is-active', b === arcTabBtn));
-      const screenImg = document.getElementById('pdpArchiveScreenImg');
-      if (screenImg) {
-        screenImg.src = arcTabBtn.dataset.pdpArcImg;
-        screenImg.alt = arcTabBtn.dataset.pdpArcAlt || 'BITE ARCHIVE 앱 화면';
+    // PDP Olive Young-style 상품설명 더보기 / 접기 toggle
+    const expandBtn = t.closest('#pdpExpandBtn');
+    if (expandBtn) {
+      const box = document.getElementById('pdpDetailCollapsible');
+      if (box) {
+        const willExpand = !box.classList.contains('is-expanded');
+        box.classList.toggle('is-expanded', willExpand);
+        expandBtn.classList.toggle('is-expanded', willExpand);
+        expandBtn.setAttribute('aria-expanded', String(willExpand));
+        const lbl = expandBtn.querySelector('span');
+        if (lbl) lbl.textContent = willExpand ? '상품설명 접기' : '상품설명 더보기';
+        if (!willExpand) {
+          const headerH = $header ? $header.offsetHeight : 68;
+          const tabBar = document.querySelector('.pdp-tabbar-sticky');
+          const tabH = tabBar ? tabBar.offsetHeight : 62;
+          const top = box.getBoundingClientRect().top + window.scrollY - headerH - tabH;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
       }
       return;
     }
@@ -2031,13 +2159,26 @@
       return;
     }
 
-    // PDP full-width sticky underline tab scroll
+    // PDP full-width sticky underline tab scroll (auto-expand detail if jumping to BITE ARCHIVE)
     const pdpScrollBtn = t.closest('[data-pdp-scroll]');
     if (pdpScrollBtn) {
       const targetId = pdpScrollBtn.dataset.pdpScroll;
       document.querySelectorAll('.pdp-tab-btn').forEach((b) => {
         b.classList.toggle('is-active', b === pdpScrollBtn);
       });
+      if (targetId === 'pdp-archive') {
+        const box = document.getElementById('pdpDetailCollapsible');
+        const btn = document.getElementById('pdpExpandBtn');
+        if (box && !box.classList.contains('is-expanded')) {
+          box.classList.add('is-expanded');
+          if (btn) {
+            btn.classList.add('is-expanded');
+            btn.setAttribute('aria-expanded', 'true');
+            const lbl = btn.querySelector('span');
+            if (lbl) lbl.textContent = '상품설명 접기';
+          }
+        }
+      }
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         const headerH = $header ? $header.offsetHeight : 68;
