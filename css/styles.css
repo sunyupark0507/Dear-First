@@ -2653,6 +2653,12 @@ img {
   color: var(--ink-navy);
 }
 
+.wali-origin {
+  max-width: 640px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .wali-origin h3 {
   font-family: var(--font-sans);
   font-size: 18px;
