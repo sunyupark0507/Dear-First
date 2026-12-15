@@ -1916,7 +1916,7 @@
             <div class="cs-faq-list" id="csFaqList">
               ${SUPPORT_FAQS.map(
                 (item, idx) => `
-                <div class="cs-faq-item" data-cat="${item.cat}">
+                <div class="cs-faq-item" data-cs-item-cat="${item.cat}">
                   <button type="button" class="cs-faq-q" data-cs-acc="${idx}" aria-expanded="false">
                     <span class="cs-faq-q-left">
                       <span class="cs-faq-cat">${item.catLabel}</span>
@@ -1993,7 +1993,7 @@
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
       let shown = 0;
       items.forEach((item) => {
-        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchCat = activeCat === 'all' || item.dataset.csItemCat === activeCat;
         const matchText = !q || item.textContent.toLowerCase().includes(q);
         const visible = matchCat && matchText;
         item.hidden = !visible;
@@ -2255,9 +2255,9 @@
       return;
     }
 
-    // Shop category tabs
+    // Shop category tabs (scoped strictly to All Products page)
     const catBtn = t.closest('[data-cat]');
-    if (catBtn) {
+    if (catBtn && state.route === 'products') {
       state.activeCategory = catBtn.dataset.cat;
       state.shopPage = 1;
       $app.innerHTML = renderAllProducts();
