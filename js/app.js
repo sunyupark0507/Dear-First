@@ -1680,6 +1680,25 @@
     } else if (state.route === 'about') {
       $app.innerHTML = renderAbout();
       initSectionWheelSnap('about', '.ab-snap, .site-footer');
+      const prSection = document.querySelector('.ab-principles');
+      if (prSection && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              prSection.classList.toggle('is-revealed', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.2 }
+        );
+        io.observe(prSection);
+        const prevCleanup = wheelSnapCleanup;
+        wheelSnapCleanup = () => {
+          io.disconnect();
+          if (typeof prevCleanup === 'function') prevCleanup();
+        };
+      } else if (prSection) {
+        prSection.classList.add('is-revealed');
+      }
     } else {
       $app.innerHTML = renderHome();
       initCarousels();

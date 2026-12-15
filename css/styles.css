@@ -2085,20 +2085,27 @@ img {
   display: flex;
   flex-direction: column;
   box-shadow: 0 18px 42px rgba(8, 14, 28, 0.24);
-  transition: transform var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  transform: translate3d(0, 52px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
 .ab-pr-card--2 {
   margin-top: 34px;
+  transition-delay: 0.14s;
 }
 
 .ab-pr-card--3 {
   margin-top: 14px;
+  transition-delay: 0.28s;
 }
 
-.ab-pr-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 52px rgba(8, 14, 28, 0.34);
+.ab-principles.is-revealed .ab-pr-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .ab-pr-card__media {
