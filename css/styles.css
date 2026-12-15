@@ -39,7 +39,7 @@
   --accent-yellow-hover: #ffea73;
   --accent-blue: #a8d0f0;
   --accent-blue-hover: #90c2eb;
-  --bg-navy: #182644;
+  --bg-navy: #1f2a44;
   --ink-navy: #1f2a44;
   --ink-80: rgba(31, 42, 68, 0.8);
   --ink-72: rgba(31, 42, 68, 0.72);
@@ -61,12 +61,13 @@
   --font-display: 'Vitro_core', 'OkMallangB', 'KoPub Dotum', sans-serif;
   --font-display-kr: 'OkDandan', 'KoPub Dotum', sans-serif;
   --font-sans: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-num: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'Pretendard', 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hand: 'Gaegu', 'KoPub Dotum', sans-serif;
-  --font-pill-en: 'Nunito', 'KoPub Dotum', sans-serif;
+  --font-pill-en: 'Pretendard', 'KoPub Dotum', sans-serif;
 
-  --shadow-soft: 0 10px 30px rgba(24, 38, 68, 0.06);
-  --shadow-card-hover: 0 14px 32px rgba(24, 38, 68, 0.09);
+  --shadow-soft: 0 10px 30px rgba(31, 42, 68, 0.06);
+  --shadow-card-hover: 0 14px 32px rgba(31, 42, 68, 0.09);
   --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -252,7 +253,7 @@ img {
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 4px 20px rgba(24, 38, 68, 0.06);
+  box-shadow: 0 4px 20px rgba(31, 42, 68, 0.06);
 }
 
 .header-inner {
@@ -399,7 +400,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(24, 38, 68, 0.14);
+  box-shadow: 0 2px 6px rgba(31, 42, 68, 0.14);
 }
 
 .cart-badge.is-empty {
@@ -645,7 +646,7 @@ img {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.02em;
-  box-shadow: 0 2px 10px rgba(24, 38, 68, 0.08);
+  box-shadow: 0 2px 10px rgba(31, 42, 68, 0.08);
 }
 
 .product-card__badge--featured {
@@ -666,7 +667,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(24, 38, 68, 0.12);
+  box-shadow: 0 4px 14px rgba(31, 42, 68, 0.12);
   transition: transform var(--transition), background-color var(--transition);
 }
 
@@ -1720,9 +1721,9 @@ img {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 38, 68, 0.56) 0%,
-    rgba(24, 38, 68, 0.44) 50%,
-    rgba(24, 38, 68, 0.88) 100%
+    rgba(31, 42, 68, 0.56) 0%,
+    rgba(31, 42, 68, 0.44) 50%,
+    rgba(31, 42, 68, 0.88) 100%
   );
   pointer-events: none;
 }
@@ -1872,11 +1873,12 @@ img {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  font-family: var(--font-en);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.85;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.56);
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .ab-essence-pills {
@@ -2091,7 +2093,7 @@ img {
   width: 150px;
   max-height: none;
   border-radius: 18px 18px 0 0;
-  box-shadow: 0 10px 24px rgba(24, 38, 68, 0.14);
+  box-shadow: 0 10px 24px rgba(31, 42, 68, 0.14);
 }
 
 .ab-pr-card__body {
@@ -2109,7 +2111,7 @@ img {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: var(--accent-yellow);
-  font-family: var(--font-sans);
+  font-family: var(--font-en);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2133,12 +2135,12 @@ img {
 }
 
 .ab-pr-card__en {
-  font-family: var(--font-sans);
+  font-family: var(--font-en);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.6;
-  letter-spacing: 0.04em;
-  color: rgba(31, 42, 68, 0.5);
+  letter-spacing: 0.03em;
+  color: rgba(31, 42, 68, 0.56);
 }
 
 /* 04 / Closing Color-Coded Brand Manifesto */
@@ -2148,7 +2150,7 @@ img {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #101b33;
+  background: var(--bg-navy);
   padding: clamp(48px, 6svh, 80px) 0;
 }
 
@@ -2162,14 +2164,14 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.16;
+  opacity: 0.14;
   filter: grayscale(0.25);
 }
 
 .ab-closing__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(16, 27, 51, 0.92) 0%, rgba(24, 38, 68, 0.78) 100%);
+  background: linear-gradient(135deg, rgba(31, 42, 68, 0.94) 0%, rgba(31, 42, 68, 0.82) 100%);
   pointer-events: none;
 }
 
@@ -2227,11 +2229,12 @@ img {
 }
 
 .ab-closing__en {
+  font-family: var(--font-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.7;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.56);
 }
 
 /* ==========================================================================
@@ -2351,7 +2354,7 @@ img {
 .overlay-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(24, 38, 68, 0.42);
+  background: rgba(31, 42, 68, 0.42);
   backdrop-filter: blur(4px);
   z-index: 200;
   opacity: 0;
@@ -2376,7 +2379,7 @@ img {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: -12px 0 40px rgba(24, 38, 68, 0.14);
+  box-shadow: -12px 0 40px rgba(31, 42, 68, 0.14);
 }
 
 .cart-drawer.is-open {
@@ -2475,7 +2478,7 @@ img {
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition), transform var(--transition);
-  box-shadow: 0 24px 60px rgba(24, 38, 68, 0.22);
+  box-shadow: 0 24px 60px rgba(31, 42, 68, 0.22);
 }
 
 .modal-box.is-open {
@@ -2516,7 +2519,7 @@ img {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
-  box-shadow: 0 10px 28px rgba(24, 38, 68, 0.25);
+  box-shadow: 0 10px 28px rgba(31, 42, 68, 0.25);
 }
 
 .toast.is-show {
@@ -2672,8 +2675,8 @@ img {
   top: 0;
   height: 220px;
   background-image:
-    linear-gradient(to right, rgba(24, 38, 68, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 38, 68, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(31, 42, 68, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 42, 68, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 95%);
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 95%);
@@ -2683,8 +2686,8 @@ img {
   bottom: 0;
   height: 260px;
   background-image:
-    linear-gradient(to right, rgba(24, 38, 68, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 38, 68, 0.065) 1px, transparent 1px);
+    linear-gradient(to right, rgba(31, 42, 68, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 42, 68, 0.065) 1px, transparent 1px);
   background-size: 56px 36px;
   transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom center;
@@ -2751,8 +2754,8 @@ img {
   border-radius: 38px;
   background: linear-gradient(155deg, #ffffff 0%, #f1f3f7 52%, #e2e6ee 100%);
   box-shadow:
-    0 34px 68px rgba(24, 38, 68, 0.22),
-    0 12px 24px rgba(24, 38, 68, 0.12),
+    0 34px 68px rgba(31, 42, 68, 0.22),
+    0 12px 24px rgba(31, 42, 68, 0.12),
     0 0 0 1.5px rgba(176, 185, 200, 0.8),
     inset 0 2px 3px rgba(255, 255, 255, 0.98),
     inset 0 -3px 6px rgba(130, 144, 168, 0.32);
@@ -2763,7 +2766,7 @@ img {
 .ba-phone-btn {
   position: absolute;
   background: linear-gradient(180deg, #f8f9fb 0%, #dce1ea 55%, #cfd5e0 100%);
-  box-shadow: 0 1px 2px rgba(24, 38, 68, 0.18);
+  box-shadow: 0 1px 2px rgba(31, 42, 68, 0.18);
 }
 
 .ba-phone-btn--mute {
@@ -2832,7 +2835,7 @@ img {
   background: #ffffff;
   border-radius: 27px 27px 0 0;
   position: relative;
-  box-shadow: inset 0 1px 2px rgba(24, 38, 68, 0.08);
+  box-shadow: inset 0 1px 2px rgba(31, 42, 68, 0.08);
 }
 
 .ba-phone-overlay__speaker {
@@ -2844,7 +2847,7 @@ img {
   height: 5px;
   border-radius: 999px;
   background: linear-gradient(180deg, #cfd5e0 0%, #e4e8f0 100%);
-  box-shadow: inset 0 1px 1.5px rgba(24, 38, 68, 0.2);
+  box-shadow: inset 0 1px 1.5px rgba(31, 42, 68, 0.2);
 }
 
 .ba-phone-overlay__icons {
@@ -2863,8 +2866,8 @@ img {
   flex: 1;
   border-radius: 0 0 27px 27px;
   box-shadow:
-    inset 0 0 0 1px rgba(24, 38, 68, 0.09),
-    inset 0 -2px 5px rgba(24, 38, 68, 0.06);
+    inset 0 0 0 1px rgba(31, 42, 68, 0.09),
+    inset 0 -2px 5px rgba(31, 42, 68, 0.06);
 }
 
 .ba-phone-overlay__homebar {
@@ -2875,7 +2878,7 @@ img {
   width: 68px;
   height: 3.5px;
   border-radius: 999px;
-  background: rgba(24, 38, 68, 0.24);
+  background: rgba(31, 42, 68, 0.24);
 }
 
 /* Individual Screen Slides (exact 390:844 ratio at all viewport heights) */
@@ -2897,7 +2900,7 @@ img {
   border-radius: 20px;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 14px 30px rgba(24, 38, 68, 0.09);
+  box-shadow: 0 14px 30px rgba(31, 42, 68, 0.09);
   transition:
     transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2961,7 +2964,7 @@ img {
 .ba-slide[data-offset="2"]:hover {
   opacity: 0.78;
   filter: blur(2px) saturate(0.55);
-  box-shadow: 0 18px 36px rgba(24, 38, 68, 0.12);
+  box-shadow: 0 18px 36px rgba(31, 42, 68, 0.12);
 }
 
 .ba-slide[data-offset="hidden-left"] {
@@ -2988,7 +2991,7 @@ img {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid rgba(24, 38, 68, 0.1);
+  border: 1px solid rgba(31, 42, 68, 0.1);
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   color: var(--ink-navy);
@@ -2997,14 +3000,14 @@ img {
   justify-content: center;
   cursor: pointer;
   z-index: 10;
-  box-shadow: 0 8px 22px rgba(24, 38, 68, 0.1);
+  box-shadow: 0 8px 22px rgba(31, 42, 68, 0.1);
   transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
 .ba-nav-btn:hover {
   background: var(--accent-yellow);
   transform: translateY(-50%) scale(1.06);
-  box-shadow: 0 12px 26px rgba(24, 38, 68, 0.14);
+  box-shadow: 0 12px 26px rgba(31, 42, 68, 0.14);
 }
 
 .ba-nav-btn--prev {
@@ -3078,7 +3081,7 @@ img {
 .ba-pill-tab {
   padding: 8px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(24, 38, 68, 0.12);
+  border: 1px solid rgba(31, 42, 68, 0.12);
   background: rgba(255, 255, 255, 0.85);
   color: var(--ink-72);
   font-family: var(--font-sans);
@@ -3091,14 +3094,14 @@ img {
 .ba-pill-tab:hover {
   background: var(--bg-white);
   color: var(--ink-navy);
-  border-color: rgba(24, 38, 68, 0.28);
+  border-color: rgba(31, 42, 68, 0.28);
 }
 
 .ba-pill-tab.is-active {
   background: var(--bg-navy);
   color: var(--accent-yellow);
   border-color: var(--bg-navy);
-  box-shadow: 0 6px 16px rgba(24, 38, 68, 0.18);
+  box-shadow: 0 6px 16px rgba(31, 42, 68, 0.18);
 }
 
 /* 03 / 4-Pillar App Features (Robot Lab .sec1 inspired) */
@@ -3170,6 +3173,7 @@ img {
 }
 
 .ba-pillar-card__en {
+  font-family: var(--font-en);
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-58);
