@@ -516,7 +516,6 @@
           <nav class="pdp-tabbar" aria-label="상품 상세 탭">
             <button type="button" class="pdp-tab-btn is-active" data-pdp-scroll="pdp-detail">상세정보</button>
             <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-reviews">후기 <span class="pdp-tab-count">${product.reviews}</span></button>
-            <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-archive">BITE ARCHIVE</button>
             <button type="button" class="pdp-tab-btn" data-pdp-scroll="pdp-delivery">배송 · 교환안내</button>
           </nav>
         </div>
@@ -650,86 +649,6 @@
                     </div>
                   `
                   }
-                </div>
-              </section>
-
-              <!-- 03 / BITE ARCHIVE Scrollable 4-Step App Story (Centered #FFF099 Yellow Box) -->
-              <section class="pdp-archive-story" id="pdp-archive">
-                <div class="pdp-archive-story__head">
-                  <span class="pdp-archive-display">BITE ARCHIVE</span>
-                  <h3 class="pdp-archive-headline">
-                    먹어본 한 입을 기록하면<br />
-                    우리 아이만의 취향 도감이 완성돼요
-                  </h3>
-                  <p class="pdp-archive-sub">
-                    파우치 뒷면 QR을 스캔하는 순간부터 취향 리포트까지, 스크롤하며 한눈에 확인해 보세요.
-                  </p>
-                </div>
-
-                <div class="pdp-app-steps-flow">
-                  <article class="pdp-app-step">
-                    <div class="pdp-app-step__copy">
-                      <span class="pdp-app-step__num">STEP 01 · BITE</span>
-                      <h4>부담 없는 단일 원료 첫 시식</h4>
-                      <p>육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 20g 소분 파우치로 하나씩 경험하고, 앱에서 간식별 상세 원재료와 식감 정보를 바로 확인해요.</p>
-                    </div>
-                    <div class="pdp-app-step__phone">
-                      <div class="pdp-mini-phone">
-                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
-                        <div class="pdp-mini-phone__screen">
-                          <img src="assets/app-screens/app-07-snacks.png" alt="BITE ARCHIVE 간식 목록 화면" loading="lazy" decoding="async" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="pdp-app-step pdp-app-step--reverse">
-                    <div class="pdp-app-step__copy">
-                      <span class="pdp-app-step__num">STEP 02 · MARK</span>
-                      <h4>파우치 뒷면 QR 스캔으로 3초 기록</h4>
-                      <p>복잡한 검색 없이 파우치 뒷면의 고유 QR 코드를 찍기만 하면 해당 간식이 자동 인식되어 기호도·완식 여부·알러지 반응을 3초 만에 기록할 수 있어요.</p>
-                    </div>
-                    <div class="pdp-app-step__phone">
-                      <div class="pdp-mini-phone">
-                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
-                        <div class="pdp-mini-phone__screen">
-                          <img src="assets/app-screens/app-04-qr.png" alt="BITE ARCHIVE QR 스캔 화면" loading="lazy" decoding="async" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="pdp-app-step">
-                    <div class="pdp-app-step__copy">
-                      <span class="pdp-app-step__num">STEP 03 · MATCH</span>
-                      <h4>먹어본 원료마다 변신하는 왈이 도감</h4>
-                      <p>고구마를 먹으면 구마왈이, 연어를 먹으면 연어왈이로! 새로운 원료를 체험할 때마다 변신하는 왈이 캐릭터 스탬프가 도감에 차곡차곡 쌓입니다.</p>
-                    </div>
-                    <div class="pdp-app-step__phone">
-                      <div class="pdp-mini-phone">
-                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
-                        <div class="pdp-mini-phone__screen">
-                          <img src="assets/app-screens/app-06-dex-detail.png" alt="BITE ARCHIVE 왈이 도감 화면" loading="lazy" decoding="async" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="pdp-app-step pdp-app-step--reverse">
-                    <div class="pdp-app-step__copy">
-                      <span class="pdp-app-step__num">STEP 04 · RE:BITE</span>
-                      <h4>데이터로 완성되는 우리 아이 취향 리포트</h4>
-                      <p>누적된 기록이 원료별 선호도 랭킹과 식감 밸런스, 안심 원료 보드로 자동 정리되어 다음 간식을 실패 없이 고를 수 있도록 도와줍니다.</p>
-                    </div>
-                    <div class="pdp-app-step__phone">
-                      <div class="pdp-mini-phone">
-                        <div class="pdp-mini-phone__speaker" aria-hidden="true"></div>
-                        <div class="pdp-mini-phone__screen">
-                          <img src="assets/app-screens/app-09-archive.png" alt="BITE ARCHIVE 취향 리포트 화면" loading="lazy" decoding="async" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
                 </div>
               </section>
             </div>
@@ -1274,6 +1193,93 @@
           </div>
         </div>
       </section>
+
+      <!-- 04 / BITE ARCHIVE 4-Step Full-Screen Clay-White iPhone Story (#dde4f0) -->
+      <section class="ba-story-section">
+        <div class="container">
+          <div class="ba-story-head">
+            <span class="ba-story-display">BITE ARCHIVE</span>
+            <h2 class="ba-story-headline">
+              먹어본 한 입을 기록하면<br />
+              우리 아이만의 취향 도감이 완성돼요
+            </h2>
+            <p class="ba-story-sub">
+              파우치 뒷면 QR을 스캔하는 순간부터 취향 리포트까지, 실제 앱 전체 화면으로 한눈에 확인해 보세요.
+            </p>
+          </div>
+
+          <div class="ba-story-flow">
+            ${[
+              {
+                badge: 'STEP 01 · BITE',
+                title: '부담 없는 단일 원료 첫 시식',
+                desc: '육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 20g 소분 파우치로 하나씩 경험하고, 앱에서 간식별 상세 원재료와 식감 정보를 바로 확인해요.',
+                img: 'assets/app-screens/app-07-snacks.png',
+                alt: 'BITE ARCHIVE 간식 목록 화면',
+                reverse: false,
+              },
+              {
+                badge: 'STEP 02 · MARK',
+                title: '파우치 뒷면 QR 스캔으로 3초 기록',
+                desc: '복잡한 검색 없이 파우치 뒷면의 고유 QR 코드를 찍기만 하면 해당 간식이 자동 인식되어 기호도·완식 여부·알러지 반응을 3초 만에 기록할 수 있어요.',
+                img: 'assets/app-screens/app-04-qr.png',
+                alt: 'BITE ARCHIVE QR 스캔 화면',
+                reverse: true,
+              },
+              {
+                badge: 'STEP 03 · MATCH',
+                title: '먹어본 원료마다 변신하는 왈이 도감',
+                desc: '고구마를 먹으면 구마왈이, 연어를 먹으면 연어왈이로! 새로운 원료를 체험할 때마다 변신하는 왈이 캐릭터 스탬프가 도감에 차곡차곡 쌓입니다.',
+                img: 'assets/app-screens/app-06-dex-detail.png',
+                alt: 'BITE ARCHIVE 왈이 도감 화면',
+                reverse: false,
+              },
+              {
+                badge: 'STEP 04 · RE:BITE',
+                title: '데이터로 완성되는 우리 아이 취향 리포트',
+                desc: '누적된 기록이 원료별 선호도 랭킹과 식감 밸런스, 안심 원료 보드로 자동 정리되어 다음 간식을 실패 없이 고를 수 있도록 도와줍니다.',
+                img: 'assets/app-screens/app-09-archive.png',
+                alt: 'BITE ARCHIVE 취향 리포트 화면',
+                reverse: true,
+              },
+            ]
+              .map(
+                (st) => `
+              <article class="ba-story-step ${st.reverse ? 'ba-story-step--reverse' : ''}">
+                <div class="ba-story-step__copy">
+                  <span class="ba-story-step__num">${st.badge}</span>
+                  <h3>${st.title}</h3>
+                  <p>${st.desc}</p>
+                </div>
+                <div class="ba-story-step__phone">
+                  <div class="ba-clay-phone">
+                    <span class="ba-phone-btn ba-phone-btn--mute" aria-hidden="true"></span>
+                    <span class="ba-phone-btn ba-phone-btn--vol-up" aria-hidden="true"></span>
+                    <span class="ba-phone-btn ba-phone-btn--vol-down" aria-hidden="true"></span>
+                    <span class="ba-phone-btn ba-phone-btn--power" aria-hidden="true"></span>
+                    <div class="ba-clay-phone__inner">
+                      <div class="ba-clay-phone__statusbar" aria-hidden="true">
+                        <span>9:41</span>
+                        <span class="ba-clay-phone__speaker"></span>
+                        <span class="ba-clay-phone__icons">
+                          <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8"/></svg>
+                          <svg viewBox="0 0 22 12"><rect x="0.5" y="1" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3" width="14" height="6" rx="1"/><rect x="19.5" y="4" width="2" height="4" rx="0.8"/></svg>
+                        </span>
+                      </div>
+                      <div class="ba-clay-phone__screen">
+                        <img src="${st.img}" alt="${st.alt}" loading="lazy" decoding="async" />
+                      </div>
+                      <span class="ba-clay-phone__homebar" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
     `;
   }
 
@@ -1398,7 +1404,7 @@
 
     renderPositions();
     startAuto();
-    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .site-footer');
+    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .ba-story-step, .site-footer');
 
     biteShowcaseCleanup = () => {
       stopAuto();

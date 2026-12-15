@@ -1403,7 +1403,7 @@ img {
   margin: 0 auto;
   padding: 0 40px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .pdp-tab-btn {
@@ -4577,6 +4577,211 @@ img {
   font-size: 13.5px;
   color: var(--ink-72);
   line-height: 1.65;
+}
+
+/* 04 / BITE ARCHIVE 4-Step Full-Screen Clay-White iPhone Story (Matches #dde4f0 bottom tone) */
+.ba-story-section {
+  background: #dde4f0;
+  color: var(--ink-navy);
+  padding: clamp(56px, 7svh, 96px) 0 clamp(88px, 10svh, 132px);
+}
+
+.ba-story-head {
+  max-width: 680px;
+  margin: 0 auto clamp(48px, 6svh, 76px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ba-story-display {
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: clamp(36px, 4.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ink-navy);
+}
+
+.ba-story-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
+  word-break: keep-all;
+}
+
+.ba-story-sub {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: rgba(27, 42, 67, 0.72);
+  word-break: keep-all;
+}
+
+.ba-story-flow {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5svh, 64px);
+}
+
+.ba-story-step {
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(40px, 6vw, 84px);
+  align-items: center;
+  padding: 28px 0;
+}
+
+.ba-story-step--reverse {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.ba-story-step--reverse .ba-story-step__phone {
+  order: -1;
+}
+
+.ba-story-step__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  word-break: keep-all;
+}
+
+.ba-story-step__num {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-yellow);
+  font-family: var(--font-en);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-navy);
+}
+
+.ba-story-step__copy h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--ink-navy);
+}
+
+.ba-story-step__copy p {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: rgba(27, 42, 67, 0.78);
+}
+
+.ba-story-step__phone {
+  display: flex;
+  justify-content: center;
+}
+
+/* Full Uncropped 3D Clay-White iPhone Mockup (identical style to 5-screen showcase) */
+.ba-clay-phone {
+  position: relative;
+  width: clamp(244px, 24vw, 276px);
+  border-radius: 40px;
+  padding: 11px;
+  background: linear-gradient(155deg, #ffffff 0%, #f1f3f7 52%, #e2e6ee 100%);
+  box-shadow:
+    0 28px 56px rgba(27, 42, 67, 0.16),
+    0 8px 20px rgba(27, 42, 67, 0.08),
+    0 0 0 1.5px rgba(176, 185, 200, 0.78),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 6px rgba(130, 144, 168, 0.3);
+}
+
+.ba-clay-phone__inner {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(27, 42, 67, 0.09);
+}
+
+.ba-clay-phone__statusbar {
+  height: 22px;
+  padding: 2px 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  background: #ffffff;
+  position: relative;
+}
+
+.ba-clay-phone__speaker {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #cfd5e0 0%, #e4e8f0 100%);
+  box-shadow: inset 0 1px 1.5px rgba(27, 42, 67, 0.2);
+}
+
+.ba-clay-phone__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ba-clay-phone__icons svg {
+  width: 10px;
+  height: 8px;
+  fill: var(--ink-navy);
+}
+
+.ba-clay-phone__screen {
+  width: 100%;
+  background: #ffffff;
+}
+
+.ba-clay-phone__screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ba-clay-phone__homebar {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(27, 42, 67, 0.24);
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .ba-story-step,
+  .ba-story-step--reverse {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 20px 0;
+  }
+  .ba-story-step--reverse .ba-story-step__phone {
+    order: 0;
+  }
 }
 
 /* 04 / Bottom Live-App CTA Band */
