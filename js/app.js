@@ -870,14 +870,10 @@
             20g 소분 파우치 뒷면의 QR을 스캔하는 순간 시작되는 BITE ARCHIVE.
             캘린더 기록부터 변신하는 왈이 도감, 원료별 선호도 리포트까지 실제 앱 화면을 한눈에 둘러보세요.
           </p>
-          <div class="ba-hero__actions">
-            <a href="${LIVE_APP_URL}" target="_blank" rel="noopener noreferrer" class="pill pill--yellow ba-hero__cta">
-              BITE ARCHIVE 앱 직접 체험하기
-            </a>
-            <button type="button" class="pill pill--cream ba-hero__cta" data-ba-scroll="baShowcaseSection">
-              앱 화면 둘러보기
-            </button>
-          </div>
+        </div>
+        <div class="ba-scroll-cue" aria-hidden="true">
+          <span>SCROLL</span>
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
         </div>
       </section>
 
@@ -1545,6 +1541,8 @@
         (target === 'about' && state.route === 'about');
       link.classList.toggle('is-active', isMatch);
     });
+
+    document.documentElement.classList.toggle('is-bite-archive', state.route === 'bite-archive');
 
     if (state.route === 'bite-archive') {
       $app.innerHTML = renderBiteArchive();
