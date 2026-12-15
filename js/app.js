@@ -1803,6 +1803,241 @@
   }
 
   /* ------------------------------------------------------------------------
+     WEB 05: CUSTOMER SERVICE / FAQ PAGE (#support)
+     ------------------------------------------------------------------------ */
+  const SUPPORT_FAQS = [
+    {
+      cat: 'product',
+      catLabel: '제품 · 급여',
+      q: '퍼스트 바이트 샘플러 6종은 어떤 반려견에게 추천하나요?',
+      a: '처음 간식을 급여하는 초보 보호자님이나, 대용량 간식을 구매하기 전에 우리 아이의 알러지 반응과 식감 기호도를 부담 없이 먼저 테스트해 보고 싶은 모든 반려견에게 추천합니다.',
+    },
+    {
+      cat: 'product',
+      catLabel: '제품 · 급여',
+      q: '생후 몇 개월부터 급여할 수 있나요?',
+      a: '유치가 자라기 시작하는 생후 3개월 이상 반려견부터 급여를 권장합니다. 어린 반려견이나 치아가 약한 노령견에게는 동결건조 간식을 미지근한 물에 살짝 불려 급여하시면 더욱 편안하게 즐길 수 있습니다.',
+    },
+    {
+      cat: 'product',
+      catLabel: '제품 · 급여',
+      q: '알러지가 있는 아이도 안심하고 먹일 수 있나요?',
+      a: '디어퍼스트의 모든 간식은 인공 향료·색소·보존료 없이 오직 한 가지 휴먼그레이드 원물만 사용한 100% 단일 원료 간식입니다. 특정 육류 알러지가 있다면 꿀고구마 건조 칩·황태 트릿·연어 큐브 등 원료를 직접 확인하고 선택해 급여해 주세요.',
+    },
+    {
+      cat: 'app',
+      catLabel: 'BITE ARCHIVE 앱',
+      q: '파우치 뒷면의 QR 코드는 어떻게 사용하나요?',
+      a: 'BITE ARCHIVE 앱 하단 중앙의 카메라(QR) 버튼을 눌러 파우치 뒷면의 고유 QR 코드를 비추면 해당 간식의 원재료·식감 정보가 자동으로 인식됩니다. 기호도와 완식 여부를 선택하면 3초 만에 캘린더와 취향 도감에 기록됩니다.',
+    },
+    {
+      cat: 'app',
+      catLabel: 'BITE ARCHIVE 앱',
+      q: '변신하는 왈이 도감은 어떻게 수집하나요?',
+      a: '새로운 단일 원료 간식을 급여하고 BITE ARCHIVE 앱에 첫 한 입을 기록할 때마다 구마왈이, 꼬꼬왈이, 연어왈이, 오리왈이 등 해당 원료로 변신한 왈이 캐릭터 스탬프가 도감에 자동으로 해금됩니다.',
+    },
+    {
+      cat: 'app',
+      catLabel: 'BITE ARCHIVE 앱',
+      q: '취향 아카이브 리포트는 기록이 몇 개 쌓여야 볼 수 있나요?',
+      a: '단 1개의 첫 한 입 기록만 남겨도 즉시 취향 아카이브 리포트가 생성됩니다. 기록이 쌓일수록 원료별 선호도 랭킹, 식감 밸런스, 안심·주의 원료 보드가 더욱 정교하게 업데이트됩니다.',
+    },
+    {
+      cat: 'delivery',
+      catLabel: '배송 · 주문',
+      q: '평일 몇 시까지 결제하면 오늘 출고되나요?',
+      a: '평일(월~금) 오후 2시 이전 결제 완료 주문건은 당일 출고를 원칙으로 하며, 이후 주문건 및 주말·공휴일 주문건은 익영업일에 순차 출고됩니다. 출고 후 평균 1~3일 내 수령 가능합니다.',
+    },
+    {
+      cat: 'delivery',
+      catLabel: '배송 · 주문',
+      q: '배송비와 무료배송 기준이 어떻게 되나요?',
+      a: '기본 배송비는 3,000원이며, 최종 결제 금액 30,000원 이상 구매 시 무료배송 혜택을 드립니다. (제주 및 도서산간 지역은 추가 배송비가 발생할 수 있습니다.)',
+    },
+    {
+      cat: 'return',
+      catLabel: '교환 · 반품',
+      q: '교환 및 반품은 어떻게 신청할 수 있나요?',
+      a: '상품 수령일로부터 7일 이내 미개봉 상태에 한해 교환 및 반품이 가능합니다. 제품 불량이나 오배송의 경우 수령일로부터 30일 이내 무료로 처리해 드리며, 하단 1:1 문의 또는 카카오톡 채널(@디어퍼스트)로 접수해 주세요.',
+    },
+  ];
+
+  function renderSupport() {
+    return `
+      <div class="cs-page">
+        <!-- 01 / Editorial Hero + Live Search -->
+        <section class="cs-hero">
+          <div class="container cs-hero__inner">
+            <span class="cs-hero__eyebrow">CUSTOMER SERVICE · DEAR FIRST</span>
+            <h1 class="cs-hero__title">무엇을 도와드릴까요?</h1>
+            <p class="cs-hero__desc">제품 급여 방법부터 BITE ARCHIVE 앱 연동, 배송·교환까지 자주 묻는 질문을 빠르게 찾아보세요.</p>
+            <div class="cs-search-wrap">
+              <svg class="cs-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input type="search" id="csFaqSearch" class="cs-search-input" placeholder="궁금한 키워드를 검색해 보세요 (예: QR, 알러지, 배송, 교환)" autocomplete="off" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 / CS Quick Info Strip -->
+        <section class="cs-channels">
+          <div class="container cs-channels__grid">
+            <div class="cs-channel-card">
+              <span class="cs-channel-label">CS CENTER</span>
+              <strong class="cs-channel-main">1644-0486</strong>
+              <p class="cs-channel-meta">평일 10:00 – 17:00 (점심 12:30 – 13:30)<br />주말 및 공휴일 휴무</p>
+            </div>
+            <div class="cs-channel-card">
+              <span class="cs-channel-label">KAKAOTALK 1:1</span>
+              <strong class="cs-channel-main">@디어퍼스트</strong>
+              <p class="cs-channel-meta">평일 운영시간 기준 평균 10분 이내<br />실시간 1:1 채팅 상담 지원</p>
+            </div>
+            <div class="cs-channel-card">
+              <span class="cs-channel-label">EMAIL &amp; PARTNERSHIP</span>
+              <strong class="cs-channel-main">contact@dearfirst.kr</strong>
+              <p class="cs-channel-meta">브랜드 제휴·입점·대량 구매 문의<br />영업일 기준 24시간 이내 회신</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / Interactive FAQ Accordion -->
+        <section class="cs-faq-section">
+          <div class="container cs-faq-wrap">
+            <div class="cs-faq-head">
+              <h2>자주 묻는 질문 (FAQ)</h2>
+              <div class="cs-faq-tabs" role="tablist" aria-label="FAQ 카테고리">
+                <button type="button" class="cs-faq-tab is-active" data-cs-cat="all">전체</button>
+                <button type="button" class="cs-faq-tab" data-cs-cat="product">제품 · 급여</button>
+                <button type="button" class="cs-faq-tab" data-cs-cat="app">BITE ARCHIVE 앱</button>
+                <button type="button" class="cs-faq-tab" data-cs-cat="delivery">배송 · 주문</button>
+                <button type="button" class="cs-faq-tab" data-cs-cat="return">교환 · 반품</button>
+              </div>
+            </div>
+
+            <div class="cs-faq-list" id="csFaqList">
+              ${SUPPORT_FAQS.map(
+                (item, idx) => `
+                <div class="cs-faq-item" data-cat="${item.cat}">
+                  <button type="button" class="cs-faq-q" data-cs-acc="${idx}" aria-expanded="false">
+                    <span class="cs-faq-q-left">
+                      <span class="cs-faq-cat">${item.catLabel}</span>
+                      <span class="cs-faq-q-text"><strong>Q.</strong> ${item.q}</span>
+                    </span>
+                    <span class="cs-faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="cs-faq-a" data-cs-panel="${idx}" hidden>
+                    <p>${item.a}</p>
+                  </div>
+                </div>
+              `
+              ).join('')}
+            </div>
+            <p class="cs-faq-empty" id="csFaqEmpty" hidden>검색어와 일치하는 질문이 없습니다. 아래 1:1 문의를 남겨주시면 빠르게 답변드릴게요.</p>
+          </div>
+        </section>
+
+        <!-- 04 / 1:1 Inquiry Form -->
+        <section class="cs-inquiry-section">
+          <div class="container cs-inquiry-grid">
+            <div class="cs-inquiry-info">
+              <span class="cs-hero__eyebrow">1:1 INQUIRY</span>
+              <h2>찾으시는 답변이<br />없으신가요?</h2>
+              <p>주문 번호나 반려견의 연령·알러지 정보를 함께 적어주시면 담당자가 더 정확하게 안내해 드립니다.</p>
+              <div class="cs-inquiry-hours">
+                <div><span>운영시간</span><strong>평일 10:00 – 17:00</strong></div>
+                <div><span>점심시간</span><strong>12:30 – 13:30</strong></div>
+                <div><span>이메일</span><strong>contact@dearfirst.kr</strong></div>
+              </div>
+            </div>
+
+            <form class="cs-inquiry-form" id="csInquiryForm">
+              <div class="cs-form-row">
+                <label for="csType">문의 유형</label>
+                <select id="csType" required>
+                  <option value="제품·급여 문의">제품 · 급여 문의</option>
+                  <option value="BITE ARCHIVE 앱 문의">BITE ARCHIVE 앱 문의</option>
+                  <option value="주문·배송 문의">주문 · 배송 문의</option>
+                  <option value="교환·반품 문의">교환 · 반품 문의</option>
+                  <option value="제휴·입점 문의">제휴 · 입점 문의</option>
+                </select>
+              </div>
+              <div class="cs-form-2col">
+                <div class="cs-form-row">
+                  <label for="csName">성함</label>
+                  <input type="text" id="csName" placeholder="홍길동" required />
+                </div>
+                <div class="cs-form-row">
+                  <label for="csContact">이메일 또는 연락처</label>
+                  <input type="text" id="csContact" placeholder="example@email.com" required />
+                </div>
+              </div>
+              <div class="cs-form-row">
+                <label for="csMessage">문의 내용</label>
+                <textarea id="csMessage" rows="5" placeholder="문의하실 내용을 자세히 적어주세요." required></textarea>
+              </div>
+              <button type="submit" class="cs-submit-btn">1:1 문의 접수하기</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function initSupportPage() {
+    let activeCat = 'all';
+    const searchInput = document.getElementById('csFaqSearch');
+    const items = Array.from(document.querySelectorAll('.cs-faq-item'));
+    const emptyEl = document.getElementById('csFaqEmpty');
+    const tabs = Array.from(document.querySelectorAll('.cs-faq-tab'));
+
+    const applyFilter = () => {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      let shown = 0;
+      items.forEach((item) => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = !q || item.textContent.toLowerCase().includes(q);
+        const visible = matchCat && matchText;
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCat = tab.dataset.csCat || 'all';
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+
+    document.querySelectorAll('[data-cs-acc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.dataset.csAcc;
+        const panel = document.querySelector(`[data-cs-panel="${idx}"]`);
+        if (!panel) return;
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+        const icon = btn.querySelector('.cs-faq-icon');
+        if (icon) icon.textContent = willOpen ? '−' : '+';
+      });
+    });
+
+    const form = document.getElementById('csInquiryForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.reset();
+        showToast('1:1 문의가 접수되었습니다. 영업일 기준 24시간 내에 답변드릴게요!');
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Router with Smooth Directional Slide & Fade Page Transitions
      ------------------------------------------------------------------------ */
   const ROUTE_ORDER = {
@@ -1811,6 +2046,7 @@
     products: 2,
     product: 3,
     about: 4,
+    support: 5,
   };
 
   let transitionTimer = null;
@@ -1820,6 +2056,7 @@
     if (hash === 'bite-archive') return { route: 'bite-archive', productId: null };
     if (hash === 'products') return { route: 'products', productId: null };
     if (hash === 'about') return { route: 'about', productId: null };
+    if (hash === 'support' || hash === 'faq') return { route: 'support', productId: null };
     if (hash.startsWith('product/')) {
       const pid = decodeURIComponent(hash.slice('product/'.length));
       const found = DATA.products.find((p) => p.id === pid);
@@ -1854,7 +2091,8 @@
       const isMatch =
         (target === 'bite-archive' && state.route === 'bite-archive') ||
         (target === 'products' && (state.route === 'products' || state.route === 'product')) ||
-        (target === 'about' && state.route === 'about');
+        (target === 'about' && state.route === 'about') ||
+        (target === 'support' && state.route === 'support');
       link.classList.toggle('is-active', isMatch);
     });
 
@@ -1867,6 +2105,9 @@
       $app.innerHTML = renderAllProducts();
     } else if (state.route === 'product') {
       $app.innerHTML = renderProductDetail(state.activeProductId);
+    } else if (state.route === 'support') {
+      $app.innerHTML = renderSupport();
+      initSupportPage();
     } else if (state.route === 'about') {
       $app.innerHTML = renderAbout();
       initSectionWheelSnap('about', '.ab-snap, .site-footer');
@@ -2237,6 +2478,7 @@
         <a href="#products" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ALL PRODUCTS · 전체 상품 (4단)</a>
         <a href="#product/first-bite" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>FIRST BITE · 퍼스트 바이트 상세</a>
         <a href="#about" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>ABOUT US · 브랜드 &amp; 왈이 스토리</a>
+        <a href="#support" class="pill pill--cream" style="padding:13px;justify-content:flex-start;" data-close-modal>고객센터 / FAQ</a>
       </div>
     `);
   });
