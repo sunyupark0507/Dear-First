@@ -1069,16 +1069,6 @@
       if ($modal.classList.contains('is-open') || $cartDrawer.classList.contains('is-open')) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-      // Allow smooth free scrolling inside tall story sections (e.g. BITE ARCHIVE 4-step story)
-      const freeSection = routeName === 'bite-archive' ? document.querySelector('.ba-story-section') : null;
-      if (freeSection) {
-        const headerH = $header ? $header.offsetHeight : 68;
-        const freeTop = Math.round(freeSection.getBoundingClientRect().top + window.scrollY - headerH);
-        if (window.scrollY > freeTop + 12 || (window.scrollY >= freeTop - 12 && e.deltaY > 0)) {
-          return;
-        }
-      }
-
       e.preventDefault();
       if (isSectionSnapping || Math.abs(e.deltaY) < 8) return;
 
@@ -1207,17 +1197,6 @@
       <!-- 04 / BITE ARCHIVE 4-Step Full-Screen Clay-White iPhone Story (#dde4f0) -->
       <section class="ba-story-section">
         <div class="container">
-          <div class="ba-story-head">
-            <span class="ba-story-display">BITE ARCHIVE</span>
-            <h2 class="ba-story-headline">
-              먹어본 한 입을 기록하면<br />
-              우리 아이만의 취향 도감이 완성돼요
-            </h2>
-            <p class="ba-story-sub">
-              파우치 뒷면 QR을 스캔하는 순간부터 취향 리포트까지, 실제 앱 전체 화면으로 한눈에 확인해 보세요.
-            </p>
-          </div>
-
           <div class="ba-story-flow">
             ${[
               {
@@ -1414,7 +1393,7 @@
 
     renderPositions();
     startAuto();
-    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .ba-story-section');
+    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .ba-story-step, .site-footer');
 
     // Scroll-reveal fade-up animation for BITE ARCHIVE 4-step story
     const revealEls = Array.from(document.querySelectorAll('.ba-story-head, .ba-story-step'));

@@ -4583,7 +4583,7 @@ img {
 .ba-story-section {
   background: #dde4f0;
   color: var(--ink-navy);
-  padding: clamp(56px, 7svh, 96px) 0 clamp(88px, 10svh, 132px);
+  padding: 0;
 }
 
 .ba-story-head {
@@ -4634,7 +4634,7 @@ img {
 }
 
 .ba-story-flow {
-  max-width: 880px;
+  max-width: 920px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -4642,19 +4642,16 @@ img {
 }
 
 .ba-story-step {
+  min-height: calc(100svh - var(--header-h));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: clamp(36px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: clamp(40px, 6vw, 84px);
   align-items: center;
-  padding: 0;
-}
-
-.ba-story-step + .ba-story-step {
-  margin-top: -54px;
+  padding: 28px 0;
 }
 
 .ba-story-step--reverse {
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 290px minmax(0, 1fr);
 }
 
 .ba-story-step--reverse .ba-story-step__phone {
