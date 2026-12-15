@@ -376,7 +376,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     WEB 02-1: PRODUCT DETAIL PAGE (Dedicated Full PDP for Every Product)
+     WEB 02-1: PRODUCT DETAIL PAGE (Pethroom-Style Sticky 2-Column D2C PDP)
      ------------------------------------------------------------------------ */
   function renderProductDetail(productId = state.activeProductId) {
     const product = DATA.products.find((p) => p.id === productId) || DATA.products[0];
@@ -387,265 +387,333 @@
         : [{ src: product.image, alt: product.name }];
     const safeIdx = state.pdpImgIdx < gallery.length ? state.pdpImgIdx : 0;
     const activeImg = gallery[safeIdx] || gallery[0];
-    const unitPrice = state.pdpMode === 'vip' ? product.vipPrice : product.salePrice;
+    const unitPrice = product.salePrice;
     const totalPrice = unitPrice * state.pdpQty;
     const relatedProducts = DATA.products.filter((p) => p.id !== product.id).slice(0, 4);
-    const secondTabLabel = isFirstBite ? '6종 구성품 안내' : '제품 핵심 포인트';
+    const enSub = `DEAR FIRST · ${product.code || 'SINGLE INGREDIENT'} · ${(product.badge || 'TREAT').toUpperCase()}`;
 
     return `
-      <section class="container pdp-wrap">
-        <nav class="breadcrumb" aria-label="경로">
-          <a href="#home">HOME</a>
-          <span>/</span>
-          <a href="#products">ALL PRODUCTS</a>
-          <span>/</span>
-          <strong>${product.name}</strong>
-        </nav>
+      <div class="pdp-shell">
+        <!-- LEFT COLUMN: Sticky Minimal Anchor Bar + Gallery + Long-Form Editorial + Accordions + Reviews -->
+        <div class="pdp-left">
+          <nav class="pdp-anchor-bar" aria-label="상품 상세 바로가기">
+            <button type="button" class="pdp-anchor-btn is-active" data-pdp-scroll="pdp-top">맨 위로</button>
+            <span class="pdp-anchor-sep" aria-hidden="true">|</span>
+            <button type="button" class="pdp-anchor-btn" data-pdp-scroll="pdp-detail">상품 정보</button>
+            <span class="pdp-anchor-sep" aria-hidden="true">|</span>
+            <button type="button" class="pdp-anchor-btn" data-pdp-scroll="pdp-reviews">후기 <span class="pdp-anchor-count">${product.reviews}</span></button>
+          </nav>
 
-        <div class="pdp-hero">
-          <div class="pdp-gallery">
-            <div class="pdp-main-img">
+          <!-- Gallery -->
+          <div class="pdp-gallery" id="pdp-top">
+            <div class="pdp-main-stage">
               <img src="${activeImg.src}" alt="${activeImg.alt}" id="pdpMainImg" decoding="async" />
-              <span class="product-card__badge ${product.featured ? 'product-card__badge--featured' : ''}">${product.badge}${product.featured ? ' · 대표 제품' : ''}</span>
             </div>
-            <div class="pdp-thumbs">
-              ${gallery
-                .map(
-                  (g, idx) => `
-                <button type="button" class="pdp-thumb-btn ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}">
-                  <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
-                </button>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-
-          <div class="pdp-buybox">
-            <div class="pdp-badges">
-              <span class="pill pill--yellow pdp-badge">${product.badge}</span>
-              <span class="pill pill--blue pdp-badge">QR 도감 스탬프 포함</span>
-              <span class="pill pill--cream pdp-badge">${product.weight || '단일 원료'} · ${product.texture || '100% 원물'}</span>
-            </div>
-
-            <div>
-              <h1 class="pdp-title">${product.name}</h1>
-              <p class="pdp-subtitle" style="margin-top:6px;">
-                ${product.desc}
-              </p>
-            </div>
-
-            <div class="pdp-rating-row">
-              <span class="pdp-stars">★★★★★</span>
-              <span>${product.rating}</span>
-              <span style="color:var(--ink-58);font-weight:500;">(실구매 리뷰 ${product.reviews}건)</span>
-            </div>
-
-            <div class="pdp-price-box">
-              <span class="price-origin">${won(product.originPrice)}원</span>
-              <div class="price-row">
-                <span class="price-val">${won(product.salePrice)}원</span>
-                <span class="price-rate">${product.saleRate}%</span>
-                <span class="price-label">일반할인가</span>
+            ${
+              gallery.length > 1
+                ? `
+              <div class="pdp-thumb-strip">
+                ${gallery
+                  .map(
+                    (g, idx) => `
+                  <button type="button" class="pdp-thumb-item ${idx === safeIdx ? 'is-active' : ''}" data-pdp-img="${idx}" aria-label="${g.alt}">
+                    <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async" />
+                  </button>
+                `
+                  )
+                  .join('')}
               </div>
-              <div class="price-row price-row--vip">
-                <span class="price-val">${won(product.vipPrice)}원</span>
-                <span class="price-rate">${product.vipRate}%</span>
-                <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
-              </div>
-            </div>
-
-            <div class="purchase-mode-toggle">
-              <button type="button" class="mode-card ${state.pdpMode === 'vip' ? 'is-selected' : ''}" data-pdp-mode="vip">
-                <span class="mode-card__tag">가장 인기 · 무료배송</span>
-                <div class="mode-card__title">RE:BITE 정기구독</div>
-                <div class="mode-card__price">${won(product.vipPrice)}원</div>
-              </button>
-              <button type="button" class="mode-card ${state.pdpMode === 'normal' ? 'is-selected' : ''}" data-pdp-mode="normal">
-                <span class="mode-card__tag" style="background:var(--bg-white);">1회 체험 구매</span>
-                <div class="mode-card__title">일반 구매</div>
-                <div class="mode-card__price">${won(product.salePrice)}원</div>
-              </button>
-            </div>
-
-            <div class="pdp-option-box">
-              <div>
-                <div style="font-size:13px;font-weight:800;">${product.name} (${product.weight || '단품'})</div>
-                <div style="font-size:11.5px;color:var(--ink-58);margin-top:2px;">제품코드 ${product.code || 'DF-STD'} · ${product.texture || '단일 원료'}</div>
-              </div>
-              <div class="qty-control">
-                <button type="button" class="qty-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
-                <span class="qty-val">${state.pdpQty}</span>
-                <button type="button" class="qty-btn" data-pdp-qty="1" aria-label="수량 증가">+</button>
-              </div>
-            </div>
-
-            <div class="pdp-total-row">
-              <span class="pdp-total-label">총 상품 금액</span>
-              <span class="pdp-total-val">${won(totalPrice)}원</span>
-            </div>
-
-            <div class="pdp-actions">
-              <button type="button" class="pill pill--cream pdp-action-btn" id="pdpAddCartBtn">장바구니 담기</button>
-              <button type="button" class="pill pill--yellow pdp-action-btn" id="pdpBuyNowBtn">바로 구매하기</button>
-            </div>
-
-            <div class="pdp-perks">
-              <div class="pdp-perk"><strong>100% 단일 원료</strong>무첨가 휴먼그레이드</div>
-              <div class="pdp-perk"><strong>고유 QR코드</strong>앱 3초 기호도 기록</div>
-              <div class="pdp-perk"><strong>당일 출고</strong>평일 오후 2시 이전</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sticky Detail Tabs -->
-        <div class="pdp-tabs">
-          <button type="button" class="pill pill--yellow" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-story">제품 소개 &amp; 스펙</button>
-          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-contents">${secondTabLabel}</button>
-          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-cycle">BITE ARCHIVE 순환</button>
-          <button type="button" class="pill pill--cream" style="padding:8px 16px;font-size:12.5px;" data-pdp-scroll="pdp-reviews">실구매 리뷰 (${product.reviews})</button>
-        </div>
-
-        <!-- 01 / Product Story & Spec -->
-        <div class="pdp-section" id="pdp-story">
-          <div class="pdp-banner">
-            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">DEAR FIRST · ${product.code || 'SINGLE INGREDIENT'}</span>
-            <h2>${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
-            <p>${product.storyBody || product.desc}</p>
-          </div>
-
-          <div class="pdp-spec-grid">
-            <div class="pdp-spec-item">
-              <span class="pdp-spec-label">원재료 구성</span>
-              <strong>${product.ingredients || '100% 휴먼그레이드 단일 원료 (무첨가)'}</strong>
-            </div>
-            <div class="pdp-spec-item">
-              <span class="pdp-spec-label">원산지 · 공법</span>
-              <strong>${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</strong>
-            </div>
-            <div class="pdp-spec-item">
-              <span class="pdp-spec-label">중량 · 식감</span>
-              <strong>${product.weight || '20g'} · ${product.texture || '단일 원료'}</strong>
-            </div>
-            <div class="pdp-spec-item">
-              <span class="pdp-spec-label">추천 대상</span>
-              <strong>${product.recommend || '전 연령 반려견 · 알러지 탐색견'}</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 / Contents or Highlights -->
-        <div class="pdp-section" id="pdp-contents">
-          ${
-            isFirstBite
-              ? `
-            <div class="about-section-head">
-              <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">WHAT'S INSIDE · 20g × 6 POUCHES</span>
-              <h2 class="about-h2">퍼스트 바이트 6종 올인원 구성</h2>
-              <p class="about-sub">육류 · 어류 · 채소 원료와 바삭 · 말랑 · 쫄깃 식감을 한 번에 테스트할 수 있도록 설계했습니다.</p>
-            </div>
-            <div class="sampler-grid">
-              ${DATA.firstBiteContents
-                .map(
-                  (item) => `
-                <div class="sampler-item">
-                  <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
-                  <div>
-                    <div class="sampler-item__code">${item.code}</div>
-                    <div class="sampler-item__name">${item.name}</div>
-                    <div class="sampler-item__tag">${item.tag}</div>
-                  </div>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          `
-              : `
-            <div class="about-section-head">
-              <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">WHY THIS TREAT · 3 KEY POINTS</span>
-              <h2 class="about-h2">${product.name} 핵심 포인트</h2>
-              <p class="about-sub">단일 원료 본연의 맛과 영양을 가장 신선한 상태로 담아냈습니다.</p>
-            </div>
-            <div class="principles-grid">
-              ${(product.highlights || [])
-                .map(
-                  (h, i) => `
-                <div class="principle-card ${i === 0 ? 'principle-card--yellow' : i === 1 ? 'principle-card--blue' : 'principle-card--cream'}">
-                  <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">${h.tag}</span>
-                  <h3>${h.title}</h3>
-                  <p>${h.desc}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          `
-          }
-        </div>
-
-        <!-- 03 / 4-Step BITE ARCHIVE Cycle -->
-        <div class="pdp-section" id="pdp-cycle">
-          <div class="about-section-head">
-            <span class="pill pill--blue" style="padding:6px 14px;font-size:11px;">SIGNATURE SYSTEM · BITE ARCHIVE</span>
-            <h2 class="about-h2">한 입의 경험이 다음 발견으로 이어지는 4단계</h2>
-          </div>
-          <div class="cycle-grid">
-            <div class="cycle-card" style="background:var(--accent-yellow);">
-              <span class="pill pill--white" style="padding:4px 10px;font-size:10.5px;">STEP 01 · BITE</span>
-              <h3 style="font-size:17px;font-weight:800;">소분 체험</h3>
-              <p style="font-size:13px;color:var(--ink-72);">20g 소분 파우치로 다양한 원료와 식감을 부담 없이 경험합니다.</p>
-            </div>
-            <div class="cycle-card" style="background:var(--accent-blue);">
-              <span class="pill pill--white" style="padding:4px 10px;font-size:10.5px;">STEP 02 · MARK</span>
-              <h3 style="font-size:17px;font-weight:800;">QR 스캔 &amp; 도감 기록</h3>
-              <p style="font-size:13px;color:var(--ink-72);">패키지 QR을 찍어 기호도와 이상 반응을 기록하고 왈이 도감을 채웁니다.</p>
-            </div>
-            <div class="cycle-card" style="background:var(--bg-cream);">
-              <span class="pill pill--white" style="padding:4px 10px;font-size:10.5px;">STEP 03 · MATCH</span>
-              <h3 style="font-size:17px;font-weight:800;">취향 분석 &amp; 맞춤 추천</h3>
-              <p style="font-size:13px;color:var(--ink-72);">축적된 기록을 바탕으로 식이 제한을 제외한 맞춤 간식을 제안합니다.</p>
-            </div>
-            <div class="cycle-card" style="background:var(--bg-cream);">
-              <span class="pill pill--white" style="padding:4px 10px;font-size:10.5px;">STEP 04 · RE:BITE</span>
-              <h3 style="font-size:17px;font-weight:800;">재구매 &amp; 새 탐색</h3>
-              <p style="font-size:13px;color:var(--ink-72);">최애 간식은 DAILY BITE 80g으로 재구매하고, 새로운 맛을 계속 탐색해요.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04 / Reviews -->
-        <div class="pdp-section" id="pdp-reviews">
-          <div class="about-section-head">
-            <span class="pill pill--yellow" style="padding:6px 14px;font-size:11px;">VERIFIED REVIEWS · ★ ${product.rating}</span>
-            <h2 class="about-h2">디어퍼스트 실구매 포토리뷰</h2>
-          </div>
-          <div class="story-grid">
-            ${DATA.stories
-              .map(
-                (s) => `
-              <article class="story-card">
-                <img src="${s.img}" alt="${s.author}" class="story-card__img" loading="lazy" decoding="async" />
-                <p class="story-card__quote">${s.quote}</p>
-                <p class="story-card__author">${s.author}</p>
-              </article>
             `
-              )
-              .join('')}
+                : ''
+            }
+          </div>
+
+          <!-- Editorial Detail Body (Centered narrow reading column like Pethroom) -->
+          <div class="pdp-detail-body" id="pdp-detail">
+            <header class="pdp-ed-head">
+              <span class="pdp-ed-eyebrow">${enSub}</span>
+              <h2 class="pdp-ed-title">${product.storyTitle || '한 입마다, 새로운 발견.'}</h2>
+              <p class="pdp-ed-lead">${product.storyBody || product.desc}</p>
+            </header>
+
+            <!-- Structured Hairline Spec Table -->
+            <div class="pdp-spec-block">
+              <h3 class="pdp-block-label">PRODUCT SPECIFICATIONS</h3>
+              <dl class="pdp-spec-table">
+                <div class="pdp-spec-row">
+                  <dt>원재료 구성</dt>
+                  <dd>${product.ingredients || '100% 휴먼그레이드 단일 원료 (무첨가)'}</dd>
+                </div>
+                <div class="pdp-spec-row">
+                  <dt>원산지 · 공법</dt>
+                  <dd>${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</dd>
+                </div>
+                <div class="pdp-spec-row">
+                  <dt>중량 · 식감</dt>
+                  <dd>${product.weight || '20g'} · ${product.texture || '단일 원료'}</dd>
+                </div>
+                <div class="pdp-spec-row">
+                  <dt>추천 대상</dt>
+                  <dd>${product.recommend || '전 연령 반려견 · 알러지 탐색견'}</dd>
+                </div>
+                <div class="pdp-spec-row">
+                  <dt>기록 연동</dt>
+                  <dd>파우치 후면 고유 QR 스캔 → BITE ARCHIVE 취향 도감·리포트 자동 연동</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Contents (First Bite 6-Pack) or 3 Key Points -->
+            <div class="pdp-points-block">
+              ${
+                isFirstBite
+                  ? `
+                <h3 class="pdp-block-label">WHAT'S INSIDE · 6 POUCHES</h3>
+                <p class="pdp-points-sub">육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 한 번에 테스트할 수 있도록 구성했습니다.</p>
+                <div class="pdp-sampler-list">
+                  ${DATA.firstBiteContents
+                    .map(
+                      (item) => `
+                    <div class="pdp-sampler-row">
+                      <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
+                      <div class="pdp-sampler-info">
+                        <span class="pdp-sampler-code">${item.code}</span>
+                        <strong>${item.name}</strong>
+                        <span>${item.tag}</span>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `
+                  : `
+                <h3 class="pdp-block-label">WHY THIS TREAT</h3>
+                <div class="pdp-highlights-list">
+                  ${(product.highlights || [])
+                    .map(
+                      (h, i) => `
+                    <div class="pdp-hl-row">
+                      <span class="pdp-hl-num">0${i + 1}</span>
+                      <div class="pdp-hl-text">
+                        <span class="pdp-hl-tag">${h.tag}</span>
+                        <h4>${h.title}</h4>
+                        <p>${h.desc}</p>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `
+              }
+            </div>
+
+            <!-- Compact Brand Signature Band: BITE ARCHIVE 4-Step -->
+            <div class="pdp-archive-band">
+              <div class="pdp-archive-band__head">
+                <span>SIGNATURE SYSTEM · BITE ARCHIVE</span>
+                <h3>한 입의 기록이 다음 선택이 되는 4단계</h3>
+              </div>
+              <ol class="pdp-archive-steps">
+                <li><strong>01 BITE</strong><span>단일 원료 간식으로 첫 한 입 경험</span></li>
+                <li><strong>02 MARK</strong><span>파우치 QR 스캔 · 3초 기호도 기록</span></li>
+                <li><strong>03 MATCH</strong><span>변신하는 왈이 도감 · 취향 리포트 확인</span></li>
+                <li><strong>04 RE:BITE</strong><span>안심 원료 위주 데일리 간식 추천</span></li>
+              </ol>
+              <a href="#bite-archive" class="pdp-archive-link">BITE ARCHIVE 앱 화면 자세히 보기 &nbsp;→</a>
+            </div>
+          </div>
+
+          <!-- Pethroom-Style Minimal Accordions (DELIVERY / EXCHANGE & RETURN) -->
+          <div class="pdp-accordions">
+            <div class="pdp-acc-item">
+              <button type="button" class="pdp-acc-trigger" data-pdp-accordion="delivery" aria-expanded="false">
+                <span>DELIVERY</span>
+                <span class="pdp-acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="pdp-acc-panel" data-pdp-panel="delivery" hidden>
+                <p><strong>배송 지역</strong> : 전국 (제주 및 도서산간 지역 추가 배송비 발생)</p>
+                <p><strong>배송 비용</strong> : 3,000원 (30,000원 이상 구매 시 무료배송)</p>
+                <p><strong>배송 기간</strong> : 결제 완료 후 평균 1~3일 소요 (주말·공휴일 제외)</p>
+                <p><strong>출고 안내</strong> : 평일 오후 2시 이전 결제 완료 주문건은 당일 출고를 원칙으로 하며, 이후 주문건은 익영업일 순차 출고됩니다.</p>
+              </div>
+            </div>
+
+            <div class="pdp-acc-item">
+              <button type="button" class="pdp-acc-trigger" data-pdp-accordion="exchange" aria-expanded="false">
+                <span>EXCHANGE &amp; RETURN</span>
+                <span class="pdp-acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="pdp-acc-panel" data-pdp-panel="exchange" hidden>
+                <p><strong>교환 및 반품이 가능한 경우</strong></p>
+                <ul>
+                  <li>상품을 인도받은 날로부터 7일 이내에 미개봉 상태에 한해 교환·반품 신청이 가능합니다.</li>
+                  <li>표시·광고 내용과 다르거나 제품 불량·오배송의 경우 수령일로부터 30일 이내 무료 교환·반품이 가능합니다.</li>
+                </ul>
+                <p style="margin-top:12px;"><strong>교환 및 반품이 불가능한 경우</strong></p>
+                <ul>
+                  <li>반려견 식품 특성상 포장을 개봉하였거나 훼손되어 상품 가치가 상실된 경우</li>
+                  <li>고객 부주의로 인한 보관 불량 또는 소비로 상품 가치가 현저히 감소한 경우</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          <div class="pdp-related">
+            <h3 class="pdp-left-heading">RELATED PRODUCTS</h3>
+            <div class="pdp-related-grid">
+              ${relatedProducts.map((p) => renderProductCard(p, { isCarousel: false })).join('')}
+            </div>
+          </div>
+
+          <!-- Reviews Section -->
+          <div class="pdp-reviews" id="pdp-reviews">
+            <div class="pdp-reviews-head">
+              <div>
+                <h3 class="pdp-left-heading" style="margin-bottom:4px;">후기 <span>${product.reviews}</span></h3>
+                <p class="pdp-reviews-sub">실제 구매 보호자님들이 남긴 기호도·식감 후기입니다.</p>
+              </div>
+              <div class="pdp-reviews-score">
+                <span class="pdp-reviews-stars">★★★★★</span>
+                <strong>${product.rating}</strong>
+                <span>/ 5.0</span>
+              </div>
+            </div>
+
+            <div class="pdp-review-list">
+              ${DATA.stories
+                .map(
+                  (s) => `
+                <article class="pdp-review-item">
+                  <img src="${s.img}" alt="${s.author}" class="pdp-review-thumb" loading="lazy" decoding="async" />
+                  <div class="pdp-review-content">
+                    <div class="pdp-review-meta">
+                      <span class="pdp-review-stars">★★★★★</span>
+                      <span class="pdp-review-author">${s.author}</span>
+                    </div>
+                    <p class="pdp-review-quote">${s.quote}</p>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
           </div>
         </div>
 
-        <!-- 05 / Related Products -->
-        <div class="pdp-section" style="margin-bottom:0;">
-          <div class="about-section-head">
-            <span class="pill pill--cream" style="padding:6px 14px;font-size:11px;">DISCOVER MORE</span>
-            <h2 class="about-h2">함께 둘러보면 좋은 간식</h2>
+        <!-- RIGHT COLUMN: Sticky Pethroom-Style Purchase Panel -->
+        <aside class="pdp-right" aria-label="상품 구매 정보">
+          <div class="pdp-buy-head">
+            <div class="pdp-buy-top">
+              <span class="pdp-buy-en">${enSub}</span>
+              <button type="button" class="pdp-share-btn" id="pdpShareBtn" aria-label="상품 링크 공유">
+                <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </button>
+            </div>
+            <h1 class="pdp-buy-title">${product.name}</h1>
+            <div class="pdp-today-badge">
+              <span>오늘출발</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1.5"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
           </div>
-          <div class="products-grid-4">
-            ${relatedProducts.map((p) => renderProductCard(p, { isCarousel: false })).join('')}
+
+          <!-- Pethroom 3-Tab Mini Summary Switcher -->
+          <div class="pdp-mini-tabs" role="tablist">
+            <button type="button" class="pdp-mini-tab is-active" data-pdp-info-tab="intro" role="tab" aria-selected="true">INTRODUCTION</button>
+            <span class="pdp-mini-sep" aria-hidden="true">|</span>
+            <button type="button" class="pdp-mini-tab" data-pdp-info-tab="details" role="tab" aria-selected="false">DETAILS</button>
+            <span class="pdp-mini-sep" aria-hidden="true">|</span>
+            <button type="button" class="pdp-mini-tab" data-pdp-info-tab="caution" role="tab" aria-selected="false">CAUTION</button>
           </div>
-        </div>
-      </section>
+          <div class="pdp-mini-panels">
+            <div class="pdp-mini-panel" data-pdp-info-panel="intro">
+              <p>${product.desc}</p>
+              <p class="pdp-mini-strong">${product.name}</p>
+            </div>
+            <div class="pdp-mini-panel" data-pdp-info-panel="details" hidden>
+              <p><strong>원재료</strong> ${product.ingredients || '100% 휴먼그레이드 단일 원료'}</p>
+              <p><strong>중량 · 식감</strong> ${product.weight || '20g'} · ${product.texture || '단일 원료'}</p>
+              <p><strong>공법</strong> ${product.origin || '국내산'} · ${product.method || '저온 건조 공법'}</p>
+            </div>
+            <div class="pdp-mini-panel" data-pdp-info-panel="caution" hidden>
+              <p>직사광선과 습기를 피해 서늘한 곳에 보관하시고, 개봉 후에는 지퍼백을 밀봉해 가급적 빠른 시일 내 급여해 주세요. 생후 3개월 이상 반려견부터 급여를 권장합니다.</p>
+            </div>
+          </div>
+
+          <!-- Delivery / Shipping Info Rows -->
+          <div class="pdp-ship-rows">
+            <div class="pdp-ship-row">
+              <span class="pdp-ship-label">도착정보</span>
+              <span class="pdp-ship-val">오늘출발 : <strong>평일 오후 2시 내 결제 시 오늘 출고</strong></span>
+            </div>
+            <div class="pdp-ship-row">
+              <span class="pdp-ship-label">출고/배송</span>
+              <span class="pdp-ship-val">CJ대한통운 · 30,000원 이상 무료배송</span>
+            </div>
+          </div>
+
+          <!-- Pethroom-Style Price Table -->
+          <div class="pdp-price-table">
+            <div class="pdp-price-msrp">${won(product.originPrice)}원</div>
+            <div class="pdp-price-line">
+              <span class="pdp-price-name">일반할인가</span>
+              <div class="pdp-price-nums">
+                <span class="pdp-price-pct">${product.saleRate}%</span>
+                <span class="pdp-price-val">${won(product.salePrice)}원</span>
+              </div>
+            </div>
+            <div class="pdp-price-line pdp-price-line--member">
+              <div class="pdp-price-member-left">
+                <span class="pdp-price-name">회원혜택가</span>
+                <span class="pdp-price-tag">추가 25% 할인가</span>
+              </div>
+              <div class="pdp-price-nums pdp-price-nums--member">
+                <span class="pdp-price-pct">${product.vipRate}%</span>
+                <span class="pdp-price-val">${won(product.vipPrice)}원</span>
+              </div>
+            </div>
+            <a href="#bite-archive" class="pdp-member-bar">
+              <span>BITE ARCHIVE 앱으로 우리 아이 취향 도감 기록하기</span>
+              <span aria-hidden="true">›</span>
+            </a>
+          </div>
+
+          <!-- Quantity Box (Crisp 2px navy bottom border like Pethroom) -->
+          <div class="pdp-qty-box">
+            <div class="pdp-qty-name">${product.name}</div>
+            <div class="pdp-qty-bottom">
+              <div class="pdp-stepper">
+                <button type="button" class="pdp-step-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
+                <span class="pdp-step-val">${state.pdpQty}</span>
+                <button type="button" class="pdp-step-btn" data-pdp-qty="1" aria-label="수량 증가">+</button>
+              </div>
+              <span class="pdp-qty-sub">${won(totalPrice)}원</span>
+            </div>
+          </div>
+
+          <!-- Total Price Row -->
+          <div class="pdp-total-summary">
+            <span class="pdp-total-label">총 상품금액 (수량)</span>
+            <div class="pdp-total-right">
+              <strong>${won(totalPrice)}원</strong>
+              <span>(${state.pdpQty}개)</span>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="pdp-cta-grid">
+            <button type="button" class="pdp-cta pdp-cta--outline" id="pdpAddCartBtn">장바구니 담기</button>
+            <button type="button" class="pdp-cta pdp-cta--solid" id="pdpBuyNowBtn">구매하기</button>
+          </div>
+
+          <a href="#bite-archive" class="pdp-yellow-cta">
+            <span>BITE ARCHIVE 앱 체험하고 취향 도감 시작하기</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+      </div>
     `;
   }
 
@@ -1853,24 +1921,72 @@
     const thumbBtn = t.closest('[data-pdp-img]');
     if (thumbBtn) {
       state.pdpImgIdx = Number(thumbBtn.dataset.pdpImg);
-      $app.innerHTML = renderProductDetail(state.activeProductId);
+      const product = DATA.products.find((p) => p.id === state.activeProductId) || DATA.products[0];
+      const gallery = product.gallery && product.gallery.length ? product.gallery : [{ src: product.image, alt: product.name }];
+      const nextImg = gallery[state.pdpImgIdx] || gallery[0];
+      const mainImg = document.getElementById('pdpMainImg');
+      if (mainImg && nextImg) {
+        mainImg.src = nextImg.src;
+        mainImg.alt = nextImg.alt;
+      }
+      document.querySelectorAll('.pdp-thumb-item').forEach((el, i) => el.classList.toggle('is-active', i === state.pdpImgIdx));
       return;
     }
 
-    // PDP purchase mode toggle
-    const modeBtn = t.closest('[data-pdp-mode]');
-    if (modeBtn) {
-      state.pdpMode = modeBtn.dataset.pdpMode;
-      $app.innerHTML = renderProductDetail(state.activeProductId);
+    // PDP 3-tab mini info switcher (INTRODUCTION / DETAILS / CAUTION)
+    const infoTabBtn = t.closest('[data-pdp-info-tab]');
+    if (infoTabBtn) {
+      const targetTab = infoTabBtn.dataset.pdpInfoTab;
+      document.querySelectorAll('[data-pdp-info-tab]').forEach((btn) => {
+        const active = btn.dataset.pdpInfoTab === targetTab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('[data-pdp-info-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.pdpInfoPanel !== targetTab;
+      });
       return;
     }
 
-    // PDP qty stepper
+    // PDP DELIVERY / EXCHANGE & RETURN accordions
+    const accBtn = t.closest('[data-pdp-accordion]');
+    if (accBtn) {
+      const key = accBtn.dataset.pdpAccordion;
+      const panel = document.querySelector(`[data-pdp-panel="${key}"]`);
+      if (panel) {
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        accBtn.setAttribute('aria-expanded', String(willOpen));
+        const icon = accBtn.querySelector('.pdp-acc-icon');
+        if (icon) icon.textContent = willOpen ? '−' : '+';
+      }
+      return;
+    }
+
+    // PDP Share button
+    if (t.closest('#pdpShareBtn')) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      showToast('상품 링크가 복사되었습니다.');
+      return;
+    }
+
+    // PDP qty stepper (update in-place without scroll jump)
     const pdpQtyBtn = t.closest('[data-pdp-qty]');
     if (pdpQtyBtn) {
       const delta = Number(pdpQtyBtn.dataset.pdpQty);
       state.pdpQty = Math.max(1, state.pdpQty + delta);
-      $app.innerHTML = renderProductDetail(state.activeProductId);
+      const product = DATA.products.find((p) => p.id === state.activeProductId) || DATA.products[0];
+      const total = product.salePrice * state.pdpQty;
+      const qtyEl = document.querySelector('.pdp-step-val');
+      const subEl = document.querySelector('.pdp-qty-sub');
+      const totStrong = document.querySelector('.pdp-total-right strong');
+      const totCount = document.querySelector('.pdp-total-right span');
+      if (qtyEl) qtyEl.textContent = String(state.pdpQty);
+      if (subEl) subEl.textContent = `${won(total)}원`;
+      if (totStrong) totStrong.textContent = `${won(total)}원`;
+      if (totCount) totCount.textContent = `(${state.pdpQty}개)`;
       return;
     }
 
@@ -1886,13 +2002,23 @@
       return;
     }
 
-    // PDP sticky detail tabs scroll
+    // PDP sticky anchor bar scroll
     const pdpScrollBtn = t.closest('[data-pdp-scroll]');
     if (pdpScrollBtn) {
-      const targetEl = document.getElementById(pdpScrollBtn.dataset.pdpScroll);
+      const targetId = pdpScrollBtn.dataset.pdpScroll;
+      document.querySelectorAll('.pdp-anchor-btn').forEach((b) => {
+        b.classList.toggle('is-active', b === pdpScrollBtn);
+      });
+      if (targetId === 'pdp-top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const targetEl = document.getElementById(targetId);
       if (targetEl) {
         const headerH = $header ? $header.offsetHeight : 68;
-        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - 16;
+        const anchorBar = document.querySelector('.pdp-anchor-bar');
+        const anchorH = anchorBar ? anchorBar.offsetHeight : 50;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - anchorH - 12;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }
       return;
@@ -1900,11 +2026,11 @@
 
     // PDP Add / Buy
     if (t.closest('#pdpAddCartBtn')) {
-      addToCart(state.activeProductId, { qty: state.pdpQty, mode: state.pdpMode, openDrawer: false });
+      addToCart(state.activeProductId, { qty: state.pdpQty, mode: 'normal', openDrawer: false });
       return;
     }
     if (t.closest('#pdpBuyNowBtn')) {
-      addToCart(state.activeProductId, { qty: state.pdpQty, mode: state.pdpMode, openDrawer: true });
+      addToCart(state.activeProductId, { qty: state.pdpQty, mode: 'normal', openDrawer: true });
       return;
     }
 
