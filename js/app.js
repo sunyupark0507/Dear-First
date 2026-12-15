@@ -1924,8 +1924,10 @@
                     </span>
                     <span class="cs-faq-icon" aria-hidden="true">+</span>
                   </button>
-                  <div class="cs-faq-a" data-cs-panel="${idx}" hidden>
-                    <p>${item.a}</p>
+                  <div class="cs-faq-a" data-cs-panel="${idx}" aria-hidden="true">
+                    <div class="cs-faq-a-inner">
+                      <p><strong class="cs-faq-a-prefix">A.</strong> ${item.a}</p>
+                    </div>
                   </div>
                 </div>
               `
@@ -2019,8 +2021,9 @@
         const idx = btn.dataset.csAcc;
         const panel = document.querySelector(`[data-cs-panel="${idx}"]`);
         if (!panel) return;
-        const willOpen = panel.hidden;
-        panel.hidden = !willOpen;
+        const willOpen = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', willOpen);
+        panel.setAttribute('aria-hidden', String(!willOpen));
         btn.setAttribute('aria-expanded', String(willOpen));
         const icon = btn.querySelector('.cs-faq-icon');
         if (icon) icon.textContent = willOpen ? '−' : '+';

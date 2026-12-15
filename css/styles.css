@@ -5240,13 +5240,38 @@ img {
 }
 
 .cs-faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
   background: var(--bg-cream);
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.cs-faq-a.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cs-faq-a-inner {
+  overflow: hidden;
+}
+
+.cs-faq-a-inner p {
   padding: 22px 28px 22px 140px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.82;
   color: rgba(27, 42, 67, 0.84);
   word-break: keep-all;
+}
+
+.cs-faq-a-prefix {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--ink-navy);
+  margin-right: 6px;
 }
 
 .cs-faq-empty {
@@ -5384,7 +5409,7 @@ img {
     align-items: flex-start;
     gap: 4px;
   }
-  .cs-faq-a {
+  .cs-faq-a-inner p {
     padding: 18px 16px;
   }
   .cs-inquiry-form {
