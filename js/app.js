@@ -658,7 +658,7 @@
         <!-- 00 / Full-Bleed Editorial Hero -->
         <section class="ab-hero ab-snap">
           <div class="ab-hero__bg">
-            <img src="assets/hero-main.png" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+            <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
           </div>
           <div class="ab-hero__scrim"></div>
           <div class="container ab-hero__inner">
@@ -692,8 +692,8 @@
                   함께하는 시간이 쌓여도 강아지의 취향은 자라고 변하기 때문에 보호자는 늘 같은 마음으로 고민합니다.
                 </p>
                 <p>
-                  보호자는 작은 한 입으로 마음을 건네고, 강아지는 꼬리와 표정으로 자신의 취향을 들려줍니다.
-                  <strong>DEAR FIRST</strong>는 그 소중한 첫 입의 순간을 <strong>BITE ARCHIVE</strong>로 기록해
+                  보호자는 작은 한 입으로 마음을 건네고, 강아지는 꼬리와 표정으로 자신의 취향을 들려줍니다.<br />
+                  <strong>DEAR FIRST</strong>는 그 소중한 첫 입의 순간을 <strong>BITE ARCHIVE</strong>로 기록해<br />
                   서로의 취향을 발견하는 모든 순간을 위한 브랜드입니다.
                 </p>
               </div>
@@ -770,10 +770,12 @@
                   <img src="assets/product-first-bite.png" alt="퍼스트 바이트 샘플러" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
-                  <span class="ab-pr-card__tag">01 · FIRST BITE EMPATHY</span>
-                  <h3 class="ab-pr-card__title">초보 보호자의 첫 입양 중심 설계</h3>
-                  <p class="ab-pr-card__kr">안 먹을까 봐 망설여지는 대용량 대신 부담 없는 첫 시식으로 실패의 걱정을 덜었습니다.</p>
-                  <p class="ab-pr-card__en">DESIGNED FOR FIRST-TIME GUARDIANS TO DISCOVER TASTE WITHOUT WASTE.</p>
+                  <div class="ab-pr-card__body-inner">
+                    <span class="ab-pr-card__tag">01 · FIRST BITE EMPATHY</span>
+                    <h3 class="ab-pr-card__title">초보 보호자의 첫 입양 중심 설계</h3>
+                    <p class="ab-pr-card__kr">안 먹을까 봐 망설여지는 대용량 대신 부담 없는 첫 시식으로 실패의 걱정을 덜었습니다.</p>
+                    <p class="ab-pr-card__en">DESIGNED FOR FIRST-TIME GUARDIANS TO DISCOVER TASTE WITHOUT WASTE.</p>
+                  </div>
                 </div>
               </article>
 
@@ -782,10 +784,12 @@
                   <img src="assets/product-chicken-20g.png" alt="단일 원료 간식" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
-                  <span class="ab-pr-card__tag">02 · 100% CLEAN SINGLE</span>
-                  <h3 class="ab-pr-card__title">휴먼그레이드 단일 원료 &amp; 무첨가</h3>
-                  <p class="ab-pr-card__kr">알러지 원인을 정확히 파악할 수 있도록 오직 한 가지 원물만 정직하게 담습니다.</p>
-                  <p class="ab-pr-card__en">ONE HONEST HUMAN-GRADE INGREDIENT WITH ZERO UNNECESSARY ADDITIVES.</p>
+                  <div class="ab-pr-card__body-inner">
+                    <span class="ab-pr-card__tag">02 · 100% CLEAN SINGLE</span>
+                    <h3 class="ab-pr-card__title">휴먼그레이드 단일 원료 &amp; 무첨가</h3>
+                    <p class="ab-pr-card__kr">알러지 원인을 정확히 파악할 수 있도록 오직 한 가지 원물만 정직하게 담습니다.</p>
+                    <p class="ab-pr-card__en">ONE HONEST HUMAN-GRADE INGREDIENT WITH ZERO UNNECESSARY ADDITIVES.</p>
+                  </div>
                 </div>
               </article>
 
@@ -794,10 +798,12 @@
                   <img src="assets/app-screens/app-09-archive.png?v=2" alt="BITE ARCHIVE 취향 리포트 앱 화면" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
-                  <span class="ab-pr-card__tag">03 · CONNECTED ARCHIVE</span>
-                  <h3 class="ab-pr-card__title">구매에서 끝나지 않는 기록의 순환</h3>
-                  <p class="ab-pr-card__kr">패키지 QR과 BITE ARCHIVE 앱을 연결해 캘린더·왈이 도감·취향 리포트로 다음 선택까지 돕습니다.</p>
-                  <p class="ab-pr-card__en">CONNECTING PACKAGE QR WITH CALENDAR, WALI DEX, AND TASTE REPORTS.</p>
+                  <div class="ab-pr-card__body-inner">
+                    <span class="ab-pr-card__tag">03 · CONNECTED ARCHIVE</span>
+                    <h3 class="ab-pr-card__title">구매에서 끝나지 않는 기록의 순환</h3>
+                    <p class="ab-pr-card__kr">패키지 QR과 BITE ARCHIVE 앱을 연결해 캘린더·왈이 도감·취향 리포트로 다음 선택까지 돕습니다.</p>
+                    <p class="ab-pr-card__en">CONNECTING PACKAGE QR WITH CALENDAR, WALI DEX, AND TASTE REPORTS.</p>
+                  </div>
                 </div>
               </article>
             </div>
@@ -807,7 +813,7 @@
         <!-- 04 / Closing Color-Coded Brand Manifesto -->
         <section class="ab-closing ab-snap">
           <div class="ab-closing__bg">
-            <img src="assets/hero-about.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/hero-main.png" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="ab-closing__scrim"></div>
           <div class="container ab-closing__inner">
@@ -823,21 +829,21 @@
                   <h3>실패 없는 첫 한 입의 경험</h3>
                   <p>어떤 간식을 좋아할지 모르는 막막함을 단일 원료 시식과 직관적인 반응 기록으로 해결합니다.</p>
                 </div>
-                <p class="ab-closing__en">SOLVING FIRST-BITE UNCERTAINTY THROUGH SINGLE-INGREDIENT TASTING AND SIMPLE REACTION LOGGING.</p>
+                <p class="ab-closing__en">SOLVING FIRST-BITE UNCERTAINTY THROUGH SINGLE-INGREDIENT TASTING AND<br />SIMPLE REACTION LOGGING.</p>
               </div>
               <div class="ab-closing__row">
                 <div class="ab-closing__kr">
                   <h3>데이터로 쌓이는 취향 아카이브</h3>
                   <p>한 입의 기호도, 식감 선호도, 알러지 안심 원료를 BITE ARCHIVE 앱에 차곡차곡 축적합니다.</p>
                 </div>
-                <p class="ab-closing__en">ACCUMULATING PREFERENCE SCORES, TEXTURE BALANCE, AND SAFE INGREDIENTS IN BITE ARCHIVE.</p>
+                <p class="ab-closing__en">ACCUMULATING PREFERENCE SCORES, TEXTURE BALANCE, AND SAFE INGREDIENTS<br />IN BITE ARCHIVE.</p>
               </div>
               <div class="ab-closing__row">
                 <div class="ab-closing__kr">
                   <h3>보호자와 반려견이 함께 크는 일상</h3>
                   <p>변신하는 왈이 도감과 함께 매번 새로운 취향을 발견하는 즐거운 루틴을 만들어갑니다.</p>
                 </div>
-                <p class="ab-closing__en">BUILDING A JOYFUL ROUTINE OF DISCOVERING TOGETHER WITH THE TRANSFORMING WALI DEX.</p>
+                <p class="ab-closing__en">BUILDING A JOYFUL ROUTINE OF DISCOVERING TOGETHER WITH THE TRANSFORMING<br />WALI DEX.</p>
               </div>
             </div>
           </div>
