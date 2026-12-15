@@ -1041,7 +1041,7 @@
       const els = Array.from(document.querySelectorAll(selector));
       const raw = els.map((el, i) => {
         if (i === 0) return 0;
-        if (i === els.length - 1) return maxScroll;
+        if (i === els.length - 1 && el.classList.contains('site-footer')) return maxScroll;
         const rectTop = el.getBoundingClientRect().top + window.scrollY;
         return Math.max(0, Math.min(maxScroll, Math.round(rectTop - headerH)));
       });
