@@ -106,7 +106,7 @@
       <!-- 01 / THE REASON WE EXIST -->
       <section class="hero-main">
         <div class="hero-main__bg">
-          <img src="assets/hero-main.png" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-main.png?v=hd" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
@@ -209,7 +209,7 @@
 
           <div class="curation-stack">
             <div class="quick-buy-row">
-              <img src="assets/product-chicken-20g.png" alt="닭가슴살 동결건조 큐브 20g 샘플러" class="quick-buy-row__img" data-product-click="chicken-20g-sampler" loading="lazy" decoding="async" />
+              <img src="assets/product-chicken-20g.png?v=hd" alt="닭가슴살 동결건조 큐브 20g 샘플러" class="quick-buy-row__img" data-product-click="chicken-20g-sampler" loading="lazy" decoding="async" />
               <div class="quick-buy-row__info" data-product-click="chicken-20g-sampler">
                 <span class="pill pill--white quick-buy-row__step">STEP 01 · FIRST BITE 20g</span>
                 <h3 class="quick-buy-row__title">닭가슴살 동결건조 큐브 20g 샘플러</h3>
@@ -225,7 +225,7 @@
             </div>
 
             <div class="quick-buy-row">
-              <img src="assets/product-pollack-treat.png" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
+              <img src="assets/product-pollack-treat.png?v=hd" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
               <div class="quick-buy-row__info" data-product-click="duck-daily-80g">
                 <span class="pill pill--white quick-buy-row__step">STEP 02 · DAILY BITE 80g</span>
                 <h3 class="quick-buy-row__title">오리안심 소프트 저키 80g 본품 팩</h3>
@@ -658,7 +658,7 @@
         <!-- 00 / Full-Bleed Editorial Hero -->
         <section class="ab-hero ab-snap">
           <div class="ab-hero__bg">
-            <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+            <img src="assets/hero-about.png?v=hd" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
           </div>
           <div class="ab-hero__scrim"></div>
           <div class="container ab-hero__inner">
@@ -777,7 +777,7 @@
 
               <article class="ab-pr-card ab-pr-card--2">
                 <div class="ab-pr-card__media">
-                  <img src="assets/product-chicken-20g.png" alt="단일 원료 간식" loading="lazy" decoding="async" />
+                  <img src="assets/product-chicken-20g.png?v=hd" alt="단일 원료 간식" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
                   <div class="ab-pr-card__body-inner">
@@ -809,7 +809,7 @@
         <!-- 04 / Closing Color-Coded Brand Manifesto -->
         <section class="ab-closing ab-snap">
           <div class="ab-closing__bg">
-            <img src="assets/hero-main.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/hero-main.png?v=hd" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="ab-closing__scrim"></div>
           <div class="container ab-closing__inner">
