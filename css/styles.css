@@ -4530,7 +4530,7 @@ img {
 .ba-pillar-card {
   border-radius: var(--radius-md);
   padding: 28px 24px;
-  background: var(--bg-white);
+  background: var(--accent-yellow);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -4539,7 +4539,7 @@ img {
 
 .ba-pillar-card--yellow,
 .ba-pillar-card--blue {
-  background: var(--bg-white);
+  background: var(--accent-yellow);
 }
 
 .ba-pillar-card__num {
