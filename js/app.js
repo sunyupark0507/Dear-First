@@ -858,6 +858,77 @@
   ];
 
   let biteShowcaseCleanup = null;
+  let wheelSnapCleanup = null;
+
+  function initSectionWheelSnap(routeName, selector) {
+    if (typeof wheelSnapCleanup === 'function') {
+      wheelSnapCleanup();
+      wheelSnapCleanup = null;
+    }
+
+    let isSectionSnapping = false;
+    let snapUnlockTimer = null;
+
+    const getSnapTargets = () => {
+      const headerH = $header ? $header.offsetHeight : 68;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const els = Array.from(document.querySelectorAll(selector));
+      const raw = els.map((el, i) => {
+        if (i === 0) return 0;
+        if (i === els.length - 1) return maxScroll;
+        const rectTop = el.getBoundingClientRect().top + window.scrollY;
+        return Math.max(0, Math.min(maxScroll, Math.round(rectTop - headerH)));
+      });
+      // Deduplicate targets that are within 20px of each other (e.g. short last section)
+      return raw.filter((y, i) => i === 0 || Math.abs(y - raw[i - 1]) > 20);
+    };
+
+    const getCurrentSectionIdx = (targets) => {
+      const y = window.scrollY;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      targets.forEach((t, idx) => {
+        const d = Math.abs(t - y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    };
+
+    const onWheelSnap = (e) => {
+      if (state.route !== routeName) return;
+      if (window.innerWidth <= 820) return;
+      if ($modal.classList.contains('is-open') || $cartDrawer.classList.contains('is-open')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      e.preventDefault();
+      if (isSectionSnapping || Math.abs(e.deltaY) < 8) return;
+
+      const targets = getSnapTargets();
+      if (!targets.length) return;
+      const curIdx = getCurrentSectionIdx(targets);
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(targets.length - 1, curIdx + dir));
+
+      if (nextIdx === curIdx && Math.abs(window.scrollY - targets[curIdx]) < 4) return;
+
+      isSectionSnapping = true;
+      window.scrollTo({ top: targets[nextIdx], behavior: 'smooth' });
+      clearTimeout(snapUnlockTimer);
+      snapUnlockTimer = setTimeout(() => {
+        isSectionSnapping = false;
+      }, 650);
+    };
+
+    window.addEventListener('wheel', onWheelSnap, { passive: false });
+
+    wheelSnapCleanup = () => {
+      clearTimeout(snapUnlockTimer);
+      window.removeEventListener('wheel', onWheelSnap);
+    };
+  }
 
   function renderBiteArchive() {
     return `
@@ -1077,77 +1148,20 @@
       }
     };
 
-    // Precise desktop section-by-section wheel snapping
-    let isSectionSnapping = false;
-    let snapUnlockTimer = null;
-
-    const getSnapTargets = () => {
-      const headerH = $header ? $header.offsetHeight : 68;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const els = Array.from(document.querySelectorAll('.ba-hero, .ba-showcase, .ba-pillars-section, .site-footer'));
-      return els.map((el, i) => {
-        if (i === 0) return 0;
-        if (i === els.length - 1) return maxScroll;
-        const rectTop = el.getBoundingClientRect().top + window.scrollY;
-        return Math.max(0, Math.min(maxScroll, Math.round(rectTop - headerH)));
-      });
-    };
-
-    const getCurrentSectionIdx = (targets) => {
-      const y = window.scrollY;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      targets.forEach((t, idx) => {
-        const d = Math.abs(t - y);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = idx;
-        }
-      });
-      return bestIdx;
-    };
-
-    const onWheelSnap = (e) => {
-      if (state.route !== 'bite-archive') return;
-      if (window.innerWidth <= 820) return;
-      if ($modal.classList.contains('is-open') || $cartDrawer.classList.contains('is-open')) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-      e.preventDefault();
-      if (isSectionSnapping || Math.abs(e.deltaY) < 8) return;
-
-      const targets = getSnapTargets();
-      if (!targets.length) return;
-      const curIdx = getCurrentSectionIdx(targets);
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const nextIdx = Math.max(0, Math.min(targets.length - 1, curIdx + dir));
-
-      if (nextIdx === curIdx && Math.abs(window.scrollY - targets[curIdx]) < 4) return;
-
-      isSectionSnapping = true;
-      window.scrollTo({ top: targets[nextIdx], behavior: 'smooth' });
-      clearTimeout(snapUnlockTimer);
-      snapUnlockTimer = setTimeout(() => {
-        isSectionSnapping = false;
-      }, 650);
-    };
-
     stage.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('wheel', onWheelSnap, { passive: false });
 
     renderPositions();
     startAuto();
+    initSectionWheelSnap('bite-archive', '.ba-hero, .ba-showcase, .ba-pillars-section, .site-footer');
 
     biteShowcaseCleanup = () => {
       stopAuto();
-      clearTimeout(snapUnlockTimer);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('wheel', onWheelSnap);
     };
   }
 
@@ -1560,6 +1574,10 @@
       biteShowcaseCleanup();
       biteShowcaseCleanup = null;
     }
+    if (typeof wheelSnapCleanup === 'function') {
+      wheelSnapCleanup();
+      wheelSnapCleanup = null;
+    }
 
     const switchedProduct = nextRoute === 'product' && productId && state.activeProductId !== productId;
     state.route = nextRoute;
@@ -1592,6 +1610,7 @@
       $app.innerHTML = renderProductDetail(state.activeProductId);
     } else if (state.route === 'about') {
       $app.innerHTML = renderAbout();
+      initSectionWheelSnap('about', '.about-hero, .about-section, .site-footer');
     } else {
       $app.innerHTML = renderHome();
       initCarousels();
