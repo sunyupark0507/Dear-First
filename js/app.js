@@ -674,10 +674,6 @@
                 <span class="pdp-price-val">${won(product.vipPrice)}원</span>
               </div>
             </div>
-            <a href="#bite-archive" class="pdp-member-bar">
-              <span>BITE ARCHIVE 앱으로 우리 아이 취향 도감 기록하기</span>
-              <span aria-hidden="true">›</span>
-            </a>
           </div>
 
           <!-- Quantity Box (Crisp 2px navy bottom border like Pethroom) -->
