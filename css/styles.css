@@ -4537,9 +4537,12 @@ img {
   box-shadow: 0 10px 26px rgba(27, 42, 67, 0.06);
 }
 
-.ba-pillar-card--yellow,
-.ba-pillar-card--blue {
-  background: var(--accent-yellow);
+.ba-pillar-card:nth-child(odd) {
+  background: #fff099;
+}
+
+.ba-pillar-card:nth-child(even) {
+  background: #faf7f0;
 }
 
 .ba-pillar-card__num {
