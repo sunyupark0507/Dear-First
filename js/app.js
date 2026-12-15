@@ -1326,7 +1326,7 @@
       if (isDragging) return;
       autoTimer = setInterval(() => {
         goTo(activeIdx + 1);
-      }, 2400);
+      }, 1500);
     };
 
     slides.forEach((el, idx) => {
