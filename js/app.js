@@ -667,10 +667,6 @@
             <p class="ab-hero__sub">서로가 처음인 반려견과 보호자가 한 입씩 알아가며 진짜 가족이 되는 여정</p>
             <p class="ab-hero__en">DISCOVER TOGETHER — EVERY FIRST BITE BECOMES A TASTE ARCHIVE</p>
           </div>
-          <div class="ab-scroll-cue" aria-hidden="true">
-            <span>SCROLL</span>
-            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
-          </div>
         </section>
 
         <!-- 01 / Brand Philosophy Manifesto (Deep Navy 2-Col Bilingual) -->
@@ -1016,10 +1012,6 @@
             파우치 뒷면의 QR을 스캔하는 순간 시작되는 BITE ARCHIVE.
             캘린더 기록부터 변신하는 왈이 도감, 원료별 선호도 리포트까지 실제 앱 화면을 한눈에 둘러보세요.
           </p>
-        </div>
-        <div class="ba-scroll-cue" aria-hidden="true">
-          <span>SCROLL</span>
-          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
         </div>
       </section>
 
