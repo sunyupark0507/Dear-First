@@ -2044,10 +2044,11 @@ img {
 .ab-pr-card {
   border-radius: 26px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-cream);
+  color: var(--ink-navy);
   display: flex;
   flex-direction: column;
+  box-shadow: 0 18px 42px rgba(8, 14, 28, 0.24);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
@@ -2061,11 +2062,12 @@ img {
 
 .ab-pr-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 48px rgba(8, 14, 28, 0.34);
+  box-shadow: 0 26px 52px rgba(8, 14, 28, 0.34);
 }
 
 .ab-pr-card__media {
-  height: clamp(188px, 24svh, 240px);
+  height: clamp(188px, 24svh, 236px);
+  background: #f2ede2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2077,6 +2079,7 @@ img {
   max-width: 86%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: 14px;
 }
 
 .ab-pr-card__media--app {
@@ -2088,43 +2091,51 @@ img {
   width: 150px;
   max-height: none;
   border-radius: 18px 18px 0 0;
-  box-shadow: 0 12px 28px rgba(24, 38, 68, 0.16);
+  box-shadow: 0 10px 24px rgba(24, 38, 68, 0.14);
 }
 
 .ab-pr-card__body {
   padding: 24px 24px 26px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
+  background: var(--bg-cream);
 }
 
 .ab-pr-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-yellow);
   font-family: var(--font-pill-en);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--accent-yellow);
+  letter-spacing: 0.06em;
+  color: var(--ink-navy);
 }
 
 .ab-pr-card__title {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.35;
-  color: var(--bg-white);
+  color: var(--ink-navy);
 }
 
 .ab-pr-card__kr {
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.68;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(31, 42, 68, 0.84);
 }
 
 .ab-pr-card__en {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.6;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(31, 42, 68, 0.5);
 }
 
 /* 04 / Closing Color-Coded Brand Manifesto */

@@ -766,7 +766,7 @@
 
             <div class="ab-principles__grid">
               <article class="ab-pr-card ab-pr-card--1">
-                <div class="ab-pr-card__media" style="background:#fff099;">
+                <div class="ab-pr-card__media">
                   <img src="assets/product-first-bite.png" alt="퍼스트 바이트 샘플러" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
@@ -778,7 +778,7 @@
               </article>
 
               <article class="ab-pr-card ab-pr-card--2">
-                <div class="ab-pr-card__media" style="background:#a8d0f0;">
+                <div class="ab-pr-card__media">
                   <img src="assets/product-chicken-20g.png" alt="단일 원료 간식" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
@@ -790,7 +790,7 @@
               </article>
 
               <article class="ab-pr-card ab-pr-card--3">
-                <div class="ab-pr-card__media ab-pr-card__media--app" style="background:#faf7f0;">
+                <div class="ab-pr-card__media ab-pr-card__media--app">
                   <img src="assets/app-screens/app-09-archive.png?v=2" alt="BITE ARCHIVE 취향 리포트 앱 화면" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
