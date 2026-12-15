@@ -650,130 +650,221 @@
   }
 
   /* ------------------------------------------------------------------------
-     WEB 03: ABOUT US PAGE
+     WEB 03: ABOUT US PAGE (Pethroom Editorial Navy Storytelling Edition)
      ------------------------------------------------------------------------ */
   function renderAbout() {
+    const waliParade = [
+      { name: '구마왈이', ing: '고구마 100%', img: 'assets/walis/wali-sweetpotato.png', bg: '#fff099' },
+      { name: '오리왈이', ing: '오리안심 100%', img: 'assets/walis/wali-duck.png', bg: '#a8d0f0' },
+      { name: '꼬꼬왈이', ing: '닭가슴살 100%', img: 'assets/walis/wali-chicken.png', bg: '#faf7f0' },
+      { name: '연어왈이', ing: '연어 100%', img: 'assets/walis/wali-salmon.png', bg: '#ffe6c7' },
+      { name: '음메왈이', ing: '소고기 100%', img: 'assets/walis/wali-beef.png', bg: '#dcebfb' },
+      { name: '황태왈이', ing: '황태 100%', img: 'assets/walis/wali-pollack.png', bg: '#f3ebd8' },
+    ];
+
     return `
-      <!-- About Hero -->
-      <section class="about-hero">
-        <div class="about-hero__bg">
-          <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
-        </div>
-        <div class="container about-hero__content">
-          <h1 class="about-hero__title">ABOUT US.</h1>
-          <p class="about-hero__sub">서로가 처음인 반려견과 보호자가 한 입씩 알아가며 진짜 가족이 되는 여정</p>
-        </div>
-      </section>
-
-      <!-- 01 / BRAND STORY -->
-      <section class="about-section">
-        <div class="container">
-          <div class="about-section-head">
-            <span class="pill pill--cream about-pill-nunito" style="padding:6px 14px;">BRAND STORY · 한 입마다, 새로운 발견.</span>
-            <h2 class="about-h2">브랜드 스토리</h2>
-            <p class="about-sub">Discover Together — 함께 알아가고, 새롭게 발견하는 즐거움</p>
+      <div class="ab-page">
+        <!-- 00 / Full-Bleed Editorial Hero -->
+        <section class="ab-hero ab-snap">
+          <div class="ab-hero__bg">
+            <img src="assets/hero-about.png" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
           </div>
+          <div class="ab-hero__scrim"></div>
+          <div class="container ab-hero__inner">
+            <span class="ab-hero__eyebrow">DEAR FIRST · BRAND STORY</span>
+            <h1 class="ab-hero__title">ABOUT US.</h1>
+            <p class="ab-hero__sub">서로가 처음인 반려견과 보호자가 한 입씩 알아가며 진짜 가족이 되는 여정</p>
+            <p class="ab-hero__en">DISCOVER TOGETHER — EVERY FIRST BITE BECOMES A TASTE ARCHIVE</p>
+          </div>
+          <div class="ab-scroll-cue" aria-hidden="true">
+            <span>SCROLL</span>
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </section>
 
-          <div class="brand-story-grid">
-            <div class="story-box story-box--cream">
-              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
-                <span class="pill pill--white about-pill-nunito" style="padding:5px 12px;">01 · 매번 새로운 처음</span>
-                <div class="story-box__text">
-                  <p>
-                    반려견과의 일상은 늘 새로운 ‘처음’으로 이어집니다. 처음 집에 온 날의 낯선 공간과 냄새부터,
-                    처음 맛보는 재료, 처음 만나는 취향까지 - 강아지에게 세상은 매번 새로운 경험으로 채워집니다.
-                  </p>
-                  <p>
-                    이는 보호자에게도 마찬가지입니다. 처음 반려견을 맞이한 보호자도, 이미 오랜 시간을 함께한 보호자도
-                    “이 간식을 좋아할까?”, “우리 아이에게 잘 맞을까?” 늘 같은 마음으로 고민합니다.
-                    함께하는 시간이 쌓여도, 강아지의 취향은 자라고 변하기 때문입니다.
-                  </p>
+        <!-- 01 / Brand Philosophy Manifesto (Deep Navy 2-Col Bilingual) + 6-Wali Parade -->
+        <section class="ab-manifesto ab-snap">
+          <div class="container ab-manifesto__inner">
+            <div class="ab-section-head">
+              <span class="ab-eyebrow-yellow">DISCOVER TOGETHER</span>
+              <h2 class="ab-title-white">브랜드 스토리</h2>
+            </div>
+
+            <div class="ab-bilingual-grid">
+              <div class="ab-bilingual-kr">
+                <p>
+                  반려견과의 일상은 늘 새로운 ‘처음’으로 이어집니다. 처음 집에 온 날의 낯선 공간과 냄새부터,
+                  처음 맛보는 재료, 처음 만나는 취향까지 — 강아지에게 세상은 매번 새로운 경험으로 채워집니다.
+                </p>
+                <p>
+                  이는 보호자에게도 마찬가지입니다. “이 간식을 좋아할까?”, “우리 아이에게 잘 맞을까?”
+                  함께하는 시간이 쌓여도 강아지의 취향은 자라고 변하기 때문에 보호자는 늘 같은 마음으로 고민합니다.
+                </p>
+                <p>
+                  보호자는 작은 한 입으로 마음을 건네고, 강아지는 꼬리와 표정으로 자신의 취향을 들려줍니다.
+                  <strong>DEAR FIRST</strong>는 그 소중한 첫 입의 순간을 <strong>BITE ARCHIVE</strong>로 기록해
+                  서로의 취향을 발견하는 모든 순간을 위한 브랜드입니다.
+                </p>
+              </div>
+
+              <div class="ab-bilingual-en">
+                <p>
+                  LIFE WITH A COMPANION DOG IS A CONTINUOUS JOURNEY OF FIRSTS — FROM THE FIRST DAY HOME
+                  TO THE FIRST SINGLE-INGREDIENT BITE AND EVERY NEW PREFERENCE DISCOVERED ALONG THE WAY.
+                </p>
+                <p>
+                  GUARDIANS OFFER CARE THROUGH A SMALL BITE, AND DOGS ANSWER WITH A WAG AND A BRIGHT EXPRESSION.
+                  AS THOSE SMALL MOMENTS ACCUMULATE IN BITE ARCHIVE, WE COME TO UNDERSTAND EACH OTHER MORE DEEPLY.
+                </p>
+                <div class="ab-essence-pills">
+                  <span>FIRST · 처음</span>
+                  <span>DISCOVER · 발견</span>
+                  <span>ARCHIVE · 기록</span>
+                  <span>TOGETHER · 함께</span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="story-box story-box--blue">
-              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
-                <span class="pill pill--white about-pill-nunito" style="padding:5px 12px;">02 · 한 입으로 건네는 마음</span>
-                <div class="story-box__text">
-                  <p>
-                    보호자는 작은 한 입으로 마음을 건네고, 강아지는 꼬리와 표정으로 자신의 취향을 들려줍니다.
-                    그 작은 경험과 반응이 차곡차곡 쌓이며 우리는 서로를 조금 더 깊이 알게 됩니다.
-                  </p>
-                  <p>
-                    DEAR FIRST는 반려견과 보호자가 서로의 취향을 처음 발견하는 모든 순간을 위한 브랜드입니다.
-                  </p>
+          <!-- Full-Bleed 6-Wali Transformation Parade Strip -->
+          <div class="ab-parade" aria-label="변신하는 왈이 캐릭터 6종">
+            ${waliParade
+              .map(
+                (w) => `
+              <div class="ab-parade__tile" style="background:${w.bg};">
+                <img src="${w.img}" alt="${w.name}" loading="lazy" decoding="async" />
+                <div class="ab-parade__label">
+                  <strong>${w.name}</strong>
+                  <span>${w.ing}</span>
                 </div>
               </div>
-              <div class="essence-bar">
-                FIRST(처음) · DISCOVER(발견) · ARCHIVE(기록) · TOGETHER(함께)
-              </div>
-            </div>
+            `
+              )
+              .join('')}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 02 / WAL-I STORY -->
-      <section class="about-section about-section--cream">
-        <div class="container">
-          <div class="about-section-head">
-            <span class="pill pill--yellow about-pill-nunito" style="padding:6px 14px;">CHARACTER &amp; ORIGIN STORY</span>
-            <h2 class="about-h2--wali">첫 한 입 탐험가 “왈이”</h2>
-            <p class="wali-quote">"서툴렀던 우리의 첫 만남, 한 입씩 알아가며 취향이 되다."</p>
-          </div>
-
-          <div class="wali-card">
-            <div class="wali-visual">
-              <span class="pill pill--white wali-visual__name">왈이</span>
-              <div class="wali-visual__sprite">
+        <!-- 02 / Wali Origin Story — Overlapping 50/50 Editorial Split -->
+        <section class="ab-wali ab-snap">
+          <div class="container ab-wali__grid">
+            <div class="ab-wali__visual">
+              <span class="ab-wali__pill">CHARACTER &amp; ORIGIN STORY</span>
+              <div class="ab-wali__art">
                 <img src="assets/wali-about.png?v=15" alt="디어퍼스트 캐릭터 왈이" loading="lazy" decoding="async" />
               </div>
-              <p class="wali-visual__caption">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
+              <p class="ab-wali__hand">"오늘은 어떤 새로운 맛을 만나게 될까?"</p>
             </div>
 
-            <div class="wali-origin">
-              <h3>왈이의 브랜드 스토리 (Origin Story)</h3>
-              <p>
-                왈이와 보호자가 처음 가족이 된 날, 둘 앞에는 모르는 것 투성이였습니다. 보호자는 왈이가 어떤 맛을 좋아하는지,
-                어떤 식감을 편하게 먹는지 몰라 매번 간식 코너 앞에서 망설였고, 왈이 역시 처음 보는 간식들이 낯설기만 했죠.
-              </p>
-              <p>
-                그러다 보호자가 작은 소분 간식 중 고구마를 하나 꺼내어 건넸습니다. 왈이는 길쭉한 코로 킁킁대며 용기 내어
-                첫 한 입(First Bite)을 맛보았습니다. 바삭한 소리에 귀가 쫑긋 서고 고소한 향에 꼬리가 흔들렸습니다.
-                그때 왈이의 몸이 변하기 시작했습니다. 고구마를 경험한 왈이는 구마왈이가 된 것입니다!
-              </p>
-              <p>
-                보호자는 그 소소한 순간들을 놓치지 않고 하나씩 기록(BITE ARCHIVE)했고, 어느새 왈이의 '처음'들은
-                둘만 아는 특별한 취향 지도가 되었습니다. 오늘도 왈이는 길쭉한 코를 킁킁대며 다음 발견을 기다립니다.
-              </p>
+            <div class="ab-wali__content">
+              <p class="ab-wali__kicker">FIRST BITE EXPLORER</p>
+              <h2 class="ab-wali__title">첫 한 입 탐험가<br />“왈이”</h2>
+              <p class="ab-wali__quote">"서툴렀던 우리의 첫 만남, 한 입씩 알아가며 취향이 되다."</p>
+              <div class="ab-wali__body">
+                <p>
+                  왈이와 보호자가 처음 가족이 된 날, 둘 앞에는 모르는 것 투성이였습니다. 보호자는 왈이가 어떤 맛을 좋아하는지,
+                  어떤 식감을 편하게 먹는지 몰라 매번 간식 코너 앞에서 망설였고, 왈이 역시 처음 보는 간식들이 낯설기만 했죠.
+                </p>
+                <p>
+                  그러다 보호자가 작은 소분 간식 중 고구마를 하나 꺼내어 건넸습니다. 왈이는 길쭉한 코로 킁킁대며 용기 내어
+                  첫 한 입(First Bite)을 맛보았습니다. 바삭한 소리에 귀가 쫑긋 서고 고소한 향에 꼬리가 흔들렸습니다.
+                  그때 왈이의 몸이 변하기 시작했습니다. 고구마를 경험한 왈이는 <strong>구마왈이</strong>가 된 것입니다!
+                </p>
+                <p>
+                  보호자는 그 소소한 순간들을 놓치지 않고 하나씩 <strong>BITE ARCHIVE</strong>에 기록했고, 어느새 왈이의
+                  ‘처음’들은 둘만 아는 특별한 취향 지도가 되었습니다. 오늘도 왈이는 길쭉한 코를 킁킁대며 다음 발견을 기다립니다.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 03 / OUR PRINCIPLES -->
-      <section class="about-section about-section--principles">
-        <div class="container">
-          <h2 class="about-principles-title">OUR PRINCIPLES</h2>
-          <div class="principles-grid">
-            <div class="principle-card principle-card--yellow">
-              <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">01 · FIRST BITE EMPATHY</span>
-              <h3>초보 보호자의 첫 입양 중심 설계</h3>
-              <p>안 먹을까 봐 망설여지는 대용량 대신 20g 소분으로 실패 부담을 덜었습니다.</p>
+        <!-- 03 / OUR PRINCIPLES — Staggered 3-Column Visual Cards -->
+        <section class="ab-principles ab-snap">
+          <div class="container">
+            <div class="ab-section-head">
+              <span class="ab-eyebrow-yellow">OUR PRINCIPLES</span>
+              <h2 class="ab-title-white">운영 철칙</h2>
             </div>
-            <div class="principle-card principle-card--blue">
-              <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">02 · 100% CLEAN SINGLE</span>
-              <h3>휴먼그레이드 단일 원료 &amp; 무첨가 원칙</h3>
-              <p>알러지 원인을 정확히 파악할 수 있도록 오직 한 가지 원물만 정직하게 담습니다.</p>
-            </div>
-            <div class="principle-card principle-card--cream">
-              <span class="pill pill--white" style="padding:5px 12px;font-size:11px;">03 · CONNECTED ARCHIVE</span>
-              <h3>구매에서 끝나지 않는 기록의 순환</h3>
-              <p>패키지 QR과 앱 캘린더·왈이 도감을 연결해 다음 간식 선택까지 돕습니다.</p>
+
+            <div class="ab-principles__grid">
+              <article class="ab-pr-card ab-pr-card--1">
+                <div class="ab-pr-card__media" style="background:#fff099;">
+                  <img src="assets/product-first-bite.png" alt="퍼스트 바이트 샘플러" loading="lazy" decoding="async" />
+                </div>
+                <div class="ab-pr-card__body">
+                  <span class="ab-pr-card__tag">01 · FIRST BITE EMPATHY</span>
+                  <h3 class="ab-pr-card__title">초보 보호자의 첫 입양 중심 설계</h3>
+                  <p class="ab-pr-card__kr">안 먹을까 봐 망설여지는 대용량 대신 부담 없는 첫 시식으로 실패의 걱정을 덜었습니다.</p>
+                  <p class="ab-pr-card__en">DESIGNED FOR FIRST-TIME GUARDIANS TO DISCOVER TASTE WITHOUT WASTE.</p>
+                </div>
+              </article>
+
+              <article class="ab-pr-card ab-pr-card--2">
+                <div class="ab-pr-card__media" style="background:#a8d0f0;">
+                  <img src="assets/product-chicken-20g.png" alt="단일 원료 간식" loading="lazy" decoding="async" />
+                </div>
+                <div class="ab-pr-card__body">
+                  <span class="ab-pr-card__tag">02 · 100% CLEAN SINGLE</span>
+                  <h3 class="ab-pr-card__title">휴먼그레이드 단일 원료 &amp; 무첨가</h3>
+                  <p class="ab-pr-card__kr">알러지 원인을 정확히 파악할 수 있도록 오직 한 가지 원물만 정직하게 담습니다.</p>
+                  <p class="ab-pr-card__en">ONE HONEST HUMAN-GRADE INGREDIENT WITH ZERO UNNECESSARY ADDITIVES.</p>
+                </div>
+              </article>
+
+              <article class="ab-pr-card ab-pr-card--3">
+                <div class="ab-pr-card__media ab-pr-card__media--app" style="background:#faf7f0;">
+                  <img src="assets/app-screens/app-09-archive.png?v=2" alt="BITE ARCHIVE 취향 리포트 앱 화면" loading="lazy" decoding="async" />
+                </div>
+                <div class="ab-pr-card__body">
+                  <span class="ab-pr-card__tag">03 · CONNECTED ARCHIVE</span>
+                  <h3 class="ab-pr-card__title">구매에서 끝나지 않는 기록의 순환</h3>
+                  <p class="ab-pr-card__kr">패키지 QR과 BITE ARCHIVE 앱을 연결해 캘린더·왈이 도감·취향 리포트로 다음 선택까지 돕습니다.</p>
+                  <p class="ab-pr-card__en">CONNECTING PACKAGE QR WITH CALENDAR, WALI DEX, AND TASTE REPORTS.</p>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- 04 / Closing Color-Coded Brand Manifesto -->
+        <section class="ab-closing ab-snap">
+          <div class="ab-closing__bg">
+            <img src="assets/hero-main.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="ab-closing__scrim"></div>
+          <div class="container ab-closing__inner">
+            <h2 class="ab-closing__giant">
+              <span class="is-white">EVERY FIRST BITE</span>
+              <span class="is-yellow">BECOMES A</span>
+              <span class="is-blue">TASTE ARCHIVE</span>
+            </h2>
+
+            <div class="ab-closing__rows">
+              <div class="ab-closing__row">
+                <div class="ab-closing__kr">
+                  <h3>실패 없는 첫 한 입의 경험</h3>
+                  <p>어떤 간식을 좋아할지 모르는 막막함을 단일 원료 시식과 직관적인 반응 기록으로 해결합니다.</p>
+                </div>
+                <p class="ab-closing__en">SOLVING FIRST-BITE UNCERTAINTY THROUGH SINGLE-INGREDIENT TASTING AND SIMPLE REACTION LOGGING.</p>
+              </div>
+              <div class="ab-closing__row">
+                <div class="ab-closing__kr">
+                  <h3>데이터로 쌓이는 취향 아카이브</h3>
+                  <p>한 입의 기호도, 식감 선호도, 알러지 안심 원료를 BITE ARCHIVE 앱에 차곡차곡 축적합니다.</p>
+                </div>
+                <p class="ab-closing__en">ACCUMULATING PREFERENCE SCORES, TEXTURE BALANCE, AND SAFE INGREDIENTS IN BITE ARCHIVE.</p>
+              </div>
+              <div class="ab-closing__row">
+                <div class="ab-closing__kr">
+                  <h3>보호자와 반려견이 함께 크는 일상</h3>
+                  <p>변신하는 왈이 도감과 함께 매번 새로운 취향을 발견하는 즐거운 루틴을 만들어갑니다.</p>
+                </div>
+                <p class="ab-closing__en">BUILDING A JOYFUL ROUTINE OF DISCOVERING TOGETHER WITH THE TRANSFORMING WALI DEX.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     `;
   }
 
@@ -1610,7 +1701,7 @@
       $app.innerHTML = renderProductDetail(state.activeProductId);
     } else if (state.route === 'about') {
       $app.innerHTML = renderAbout();
-      initSectionWheelSnap('about', '.about-hero, .about-section, .site-footer');
+      initSectionWheelSnap('about', '.ab-snap, .site-footer');
     } else {
       $app.innerHTML = renderHome();
       initCarousels();
