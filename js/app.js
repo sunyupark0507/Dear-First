@@ -1096,19 +1096,77 @@
       }
     };
 
+    // Precise desktop section-by-section wheel snapping
+    let isSectionSnapping = false;
+    let snapUnlockTimer = null;
+
+    const getSnapTargets = () => {
+      const headerH = $header ? $header.offsetHeight : 68;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const els = Array.from(document.querySelectorAll('.ba-hero, .ba-showcase, .ba-pillars-section, .ba-cta-band'));
+      return els.map((el, i) => {
+        if (i === 0) return 0;
+        if (i === els.length - 1) return maxScroll;
+        const rectTop = el.getBoundingClientRect().top + window.scrollY;
+        return Math.max(0, Math.min(maxScroll, Math.round(rectTop - headerH)));
+      });
+    };
+
+    const getCurrentSectionIdx = (targets) => {
+      const y = window.scrollY;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      targets.forEach((t, idx) => {
+        const d = Math.abs(t - y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    };
+
+    const onWheelSnap = (e) => {
+      if (state.route !== 'bite-archive') return;
+      if (window.innerWidth <= 820) return;
+      if ($modal.classList.contains('is-open') || $cartDrawer.classList.contains('is-open')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      e.preventDefault();
+      if (isSectionSnapping || Math.abs(e.deltaY) < 8) return;
+
+      const targets = getSnapTargets();
+      if (!targets.length) return;
+      const curIdx = getCurrentSectionIdx(targets);
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(targets.length - 1, curIdx + dir));
+
+      if (nextIdx === curIdx && Math.abs(window.scrollY - targets[curIdx]) < 4) return;
+
+      isSectionSnapping = true;
+      window.scrollTo({ top: targets[nextIdx], behavior: 'smooth' });
+      clearTimeout(snapUnlockTimer);
+      snapUnlockTimer = setTimeout(() => {
+        isSectionSnapping = false;
+      }, 650);
+    };
+
     stage.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('wheel', onWheelSnap, { passive: false });
 
     renderPositions();
     startAuto();
 
     biteShowcaseCleanup = () => {
       stopAuto();
+      clearTimeout(snapUnlockTimer);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('wheel', onWheelSnap);
     };
   }
 

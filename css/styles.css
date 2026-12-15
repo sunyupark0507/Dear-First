@@ -2263,15 +2263,6 @@ img {
 /* ==========================================================================
    WEB 04: BITE ARCHIVE APP PAGE (Pethroom Robot Lab Inspired Showcase)
    ========================================================================== */
-html.is-bite-archive {
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: var(--header-h);
-}
-
-html.is-bite-archive .site-footer {
-  scroll-snap-align: end;
-}
-
 .nav-pill.is-active {
   box-shadow: 0 0 0 2px var(--ink-navy) inset;
 }
@@ -2286,8 +2277,6 @@ html.is-bite-archive .site-footer {
   background: linear-gradient(180deg, #faf7f0 0%, #ffffff 100%);
   padding: clamp(44px, 5vw, 72px) 0 clamp(64px, 7vw, 92px);
   overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .ba-scroll-cue {
@@ -2402,8 +2391,6 @@ html.is-bite-archive .site-footer {
   background: linear-gradient(180deg, #f6f7fa 0%, #eff2f7 68%, #e8ecf3 100%);
   overflow: hidden;
   user-select: none;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 /* Subtle perspective grid top & bottom (Pethroom Robot Lab .sec5 vibe) */
@@ -2858,8 +2845,6 @@ html.is-bite-archive .site-footer {
   justify-content: center;
   padding: clamp(56px, 6vw, 88px) 0;
   background: var(--bg-white);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .ba-pillars-head {
