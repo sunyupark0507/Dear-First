@@ -960,25 +960,6 @@
           </div>
         </div>
       </section>
-
-      <!-- 04 / Bottom Live App CTA Band -->
-      <section class="ba-cta-band">
-        <div class="container ba-cta-inner">
-          <div class="ba-cta-copy">
-            <p class="ba-cta-eyebrow">TRY BITE ARCHIVE NOW</p>
-            <h2 class="ba-cta-title">지금 바로 BITE ARCHIVE 웹앱을 직접 조작해보세요</h2>
-            <p class="ba-cta-desc">별도 설치 없이 브라우저에서 캘린더 기록, QR 스캔 테스트, 왈이 도감 카드까지 그대로 체험할 수 있어요.</p>
-          </div>
-          <div class="ba-cta-actions">
-            <a href="${LIVE_APP_URL}" target="_blank" rel="noopener noreferrer" class="pill pill--yellow ba-hero__cta">
-              실제 앱 열어보기 ↗
-            </a>
-            <a href="#product/first-bite" class="pill pill--blue ba-hero__cta">
-              퍼스트 바이트 샘플러 보기 →
-            </a>
-          </div>
-        </div>
-      </section>
     `;
   }
 
@@ -1103,7 +1084,7 @@
     const getSnapTargets = () => {
       const headerH = $header ? $header.offsetHeight : 68;
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const els = Array.from(document.querySelectorAll('.ba-hero, .ba-showcase, .ba-pillars-section, .ba-cta-band'));
+      const els = Array.from(document.querySelectorAll('.ba-hero, .ba-showcase, .ba-pillars-section, .site-footer'));
       return els.map((el, i) => {
         if (i === 0) return 0;
         if (i === els.length - 1) return maxScroll;

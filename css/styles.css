@@ -2843,7 +2843,7 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(56px, 6vw, 88px) 0;
+  padding: clamp(20px, 2.5vw, 36px) 0 clamp(84px, 10vw, 128px);
   background: var(--bg-white);
 }
 
