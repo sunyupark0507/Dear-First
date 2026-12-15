@@ -4535,27 +4535,20 @@ img {
   flex-direction: column;
   gap: 10px;
   box-shadow: 0 10px 26px rgba(27, 42, 67, 0.06);
-  transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.ba-pillar-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.ba-pillar-card--yellow {
-  background: var(--accent-yellow);
-}
-
+.ba-pillar-card--yellow,
 .ba-pillar-card--blue {
-  background: var(--accent-blue);
+  background: var(--bg-white);
 }
 
 .ba-pillar-card__num {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--ink-65);
+  font-family: var(--font-en);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
 }
 
 .ba-pillar-card__en {
