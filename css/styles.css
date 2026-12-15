@@ -32,6 +32,40 @@
   unicode-range: U+0026;
 }
 
+/* Pretendard scoped strictly to Latin/Numbers so Korean stays KoPub Dotum */
+@font-face {
+  font-family: 'PretendardEN';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+@font-face {
+  font-family: 'PretendardEN';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+@font-face {
+  font-family: 'PretendardEN';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+@font-face {
+  font-family: 'PretendardEN';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
 :root {
   --bg-white: #ffffff;
   --bg-cream: #faf7f0;
@@ -60,9 +94,9 @@
 
   --font-display: 'Vitro_core', 'OkMallangB', 'KoPub Dotum', sans-serif;
   --font-display-kr: 'OkDandan', 'KoPub Dotum', sans-serif;
-  --font-sans: 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'PretendardEN', 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-en: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-num: 'Pretendard', 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'PretendardEN', 'KoPub Dotum', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hand: 'Gaegu', 'KoPub Dotum', sans-serif;
   --font-pill-en: 'Pretendard', 'KoPub Dotum', sans-serif;
 

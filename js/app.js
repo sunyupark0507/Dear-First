@@ -1007,7 +1007,7 @@
           <span class="ba-hero__eyebrow">DEAR FIRST · BITE ARCHIVE APP</span>
           <h1 class="ba-hero__title">우리 아이의 첫 한 입,<br /><span>데이터로 기록하는 취향 도감</span></h1>
           <p class="ba-hero__desc">
-            20g 소분 파우치 뒷면의 QR을 스캔하는 순간 시작되는 BITE ARCHIVE.
+            파우치 뒷면의 QR을 스캔하는 순간 시작되는 BITE ARCHIVE.
             캘린더 기록부터 변신하는 왈이 도감, 원료별 선호도 리포트까지 실제 앱 화면을 한눈에 둘러보세요.
           </p>
         </div>
