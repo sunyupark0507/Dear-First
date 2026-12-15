@@ -577,46 +577,6 @@
                     </p>
                   </div>
                 </div>
-
-                <!-- Cut 04: Pethroom "tip! 다양한 급여 방법" Staggered Circular Photo Cut -->
-                <div class="pdp-pg pdp-pg--tips">
-                  <span class="pdp-pg-script">tip!</span>
-                  <h3 class="pdp-pg-h3">다양한 급여 방법</h3>
-
-                  <div class="pdp-pg-tip-row pdp-pg-tip-row--left">
-                    <div class="pdp-pg-tip-circle">
-                      <img src="${product.image}" alt="${product.name} 그대로 급여" loading="lazy" decoding="async" />
-                    </div>
-                    <div class="pdp-pg-tip-copy">
-                      <span class="pdp-pg-tip-pill">원물 그대로 급여</span>
-                      <p>
-                        ${product.texture || '부드럽고 바삭한'} 식감 그대로<br />
-                        급여하면 스낵처럼<br />
-                        아이들이 맛있게 즐겨요!
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="pdp-pg-tip-row pdp-pg-tip-row--right">
-                    <div class="pdp-pg-tip-copy">
-                      <span class="pdp-pg-tip-pill">급여 후 QR 3초 기록</span>
-                      <p>
-                        파우치 뒷면 QR을 찍어<br />
-                        기호도와 반응을 남기면<br />
-                        우리 아이 취향 도감이 쌓여요.
-                      </p>
-                    </div>
-                    <div class="pdp-pg-tip-circle">
-                      <img src="assets/hero-main.png?v=hd" alt="보호자와 반려견의 기록 시간" loading="lazy" decoding="async" />
-                    </div>
-                  </div>
-
-                  <div class="pdp-pg-feed-strip">
-                    <div><span>소형견 (~5kg)</span><strong>1 ~ 3개 / 일</strong></div>
-                    <div><span>중형견 (5~10kg)</span><strong>3 ~ 6개 / 일</strong></div>
-                    <div><span>대형견 (10kg+)</span><strong>6 ~ 10개 / 일</strong></div>
-                  </div>
-                </div>
               </section>
 
               <!-- 02 / Product Specifications & Highlights (Image 1 Structure) -->
@@ -693,10 +653,10 @@
                 </div>
               </section>
 
-              <!-- 03 / BITE ARCHIVE Scrollable 4-Step App Story (No Tabs — Continuous Vertical Scroll) -->
+              <!-- 03 / BITE ARCHIVE Scrollable 4-Step App Story (Centered #FFF099 Yellow Box) -->
               <section class="pdp-archive-story" id="pdp-archive">
                 <div class="pdp-archive-story__head">
-                  <span class="pdp-archive-eyebrow">BITE ARCHIVE APP</span>
+                  <span class="pdp-archive-display">BITE ARCHIVE</span>
                   <h3 class="pdp-archive-headline">
                     먹어본 한 입을 기록하면<br />
                     우리 아이만의 취향 도감이 완성돼요
