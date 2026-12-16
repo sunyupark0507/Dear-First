@@ -2272,9 +2272,9 @@
           { label: '판 스티커 1매 (기본+변신 7종)', shortLabel: '판 스티커 1매', extra: 0, image: item.image, bg: item.bg },
         ],
         material: '유포지 (생활 방수 · 칼선 컷팅)',
-        size: '105 × 150 mm (판형)',
-        sizeW: '105mm',
-        sizeH: '150mm',
+        size: '80 × 145 mm (판형)',
+        sizeW: '80mm',
+        sizeH: '145mm',
         composition: '기본 왈이 + 변신 왈이 6종 (총 7종 캐릭터 구성)',
         cautions: [
           '모니터 해상도 및 설정에 따라 실제 인쇄 색상과 다소 차이가 있을 수 있습니다.',

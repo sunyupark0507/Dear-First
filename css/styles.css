@@ -7066,7 +7066,7 @@ img {
 }
 
 .gpdp-size-figure.is-portrait-sheet {
-  width: 148px;
+  width: 132px;
   height: 240px;
 }
 
@@ -7079,5 +7079,5 @@ img {
 }
 
 .gpdp-size-diagram.is-portrait .gpdp-size-h-ruler {
-  width: 148px;
+  width: 132px;
 }
