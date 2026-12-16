@@ -7043,3 +7043,41 @@ img {
   color: var(--ink-navy);
   white-space: nowrap;
 }
+
+/* Flat Portrait Sticker Sheet (105x150mm) in Detail Banner & Size Diagram */
+.gpdp-kv-visual.is-flat-sheet {
+  max-width: 360px;
+  aspect-ratio: auto;
+  padding: 24px;
+  background: #FAF7F0 !important;
+}
+
+.gpdp-kv-visual.is-flat-sheet > img {
+  width: 100%;
+  max-width: 260px;
+  max-height: none;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(27, 42, 67, 0.16);
+}
+
+.gpdp-size-diagram.is-portrait .gpdp-size-v-ruler {
+  height: 240px;
+}
+
+.gpdp-size-figure.is-portrait-sheet {
+  width: 148px;
+  height: 240px;
+}
+
+.gpdp-size-figure.is-portrait-sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(27, 42, 67, 0.1);
+}
+
+.gpdp-size-diagram.is-portrait .gpdp-size-h-ruler {
+  width: 148px;
+}

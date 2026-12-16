@@ -2104,6 +2104,8 @@
       isPhoto: true,
       bg: '#EEF1F4',
       image: 'assets/goods-sticker-sheet.jpg',
+      detailImage: 'assets/goods-sticker-flat.jpg',
+      isPortraitSheet: true,
       tags: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
     },
     {
@@ -2460,13 +2462,13 @@
                       <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
                       <h2 class="gpdp-kv-title">${item.name}</h2>
                       <p class="gpdp-kv-desc">${item.desc}</p>
-                      <div class="gpdp-kv-visual ${item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
+                      <div class="gpdp-kv-visual ${item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
                         ${
                           item.isStickerSet
                             ? `<div class="gpdp-kv-grid">
                                 ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
                               </div>`
-                            : `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
+                            : `<img src="${item.detailImage || item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
                         }
                       </div>
                     </div>
@@ -2495,14 +2497,14 @@
                 <!-- PRODUCT SIZE Visual Dimension Diagram (Reference Style) -->
                 <div class="gpdp-size-section">
                   <h3 class="gpdp-size-title">PRODUCT SIZE</h3>
-                  <div class="gpdp-size-diagram">
+                  <div class="gpdp-size-diagram ${item.isPortraitSheet ? 'is-portrait' : ''}">
                     <div class="gpdp-size-v-ruler">
                       <span class="gpdp-size-val">${spec.sizeH}</span>
                       <span class="gpdp-size-v-line" aria-hidden="true"></span>
                     </div>
                     <div class="gpdp-size-center">
-                      <div class="gpdp-size-figure ${item.isPhoto ? 'is-photo' : ''}">
-                        <img src="${item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />
+                      <div class="gpdp-size-figure ${item.isPortraitSheet ? 'is-portrait-sheet' : item.isPhoto ? 'is-photo' : ''}">
+                        <img src="${item.detailImage || item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />
                       </div>
                       <div class="gpdp-size-h-ruler">
                         <span class="gpdp-size-h-line" aria-hidden="true"></span>
