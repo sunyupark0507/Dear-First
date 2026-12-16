@@ -753,7 +753,7 @@
         <!-- 00 / Full-Bleed Editorial Hero -->
         <section class="ab-hero ab-snap">
           <div class="ab-hero__bg">
-            <img src="assets/hero-about.png?v=hd" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+            <img src="assets/hero-about-v2.jpg" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
           </div>
           <div class="ab-hero__scrim"></div>
           <div class="container ab-hero__inner">
@@ -2252,7 +2252,8 @@
               <h1 class="goods-hero__title">DAILY WITH WALI</h1>
               <p class="goods-hero__desc">
                 새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
-                간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는 왈이의 다정한 일상을 함께해 보세요.
+                간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는<br />
+                왈이의 다정한 일상을 함께해 보세요.
               </p>
             </div>
             <div class="goods-hero__visual" aria-hidden="true">
