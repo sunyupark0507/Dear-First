@@ -2078,15 +2078,15 @@
       statusTag: 'BEST',
       badge: 'LIVING · 7종 옵션',
       featured: false,
-      sub: 'WALI HAND TOWEL · 35×35cm',
+      sub: 'WALI HAND TOWEL · 205×205mm',
       reviews: '리뷰 128 / 평점 4.9',
       name: '왈이 핸드타올',
-      desc: '기본 왈이와 변신 왈이 6종 패턴으로 만나는 도톰한 고중량 코마사 100% 핸드타올 (35×35cm)',
+      desc: '기본 왈이와 변신 왈이 6종 패턴으로 만나는 도톰한 고중량 코마사 100% 핸드타올 (205×205mm)',
       price: 6000,
       hasWaliVariants: true,
       bg: '#FFF099',
       image: 'assets/wali-about.png',
-      tags: ['기본 왈이 6,000원', '변신 6종 +1,000원', '코마사 100%'],
+      tags: ['기본 왈이 6,000원', '변신 6종 +1,000원', '205×205mm'],
     },
     {
       id: 'goods-sticker-pack',
@@ -2251,7 +2251,9 @@
           bg: v.bg,
         })),
         material: '코마사 순면 100% (고중량)',
-        size: '350 × 350 mm',
+        size: '205 × 205 mm',
+        sizeW: '205mm',
+        sizeH: '205mm',
         composition: '왈이 핸드타올 1매 (기본 왈이 / 변신 왈이 6종 중 택 1)',
         cautions: [
           '모니터 해상도 및 설정에 따라 실제 제품 색상과 다소 차이가 있을 수 있습니다.',
@@ -2269,6 +2271,8 @@
         ],
         material: '유포지 (생활 방수 · 칼선 컷팅)',
         size: '105 × 150 mm (판형)',
+        sizeW: '105mm',
+        sizeH: '150mm',
         composition: '기본 왈이 + 변신 왈이 6종 (총 7종 캐릭터 구성)',
         cautions: [
           '모니터 해상도 및 설정에 따라 실제 인쇄 색상과 다소 차이가 있을 수 있습니다.',
@@ -2288,6 +2292,8 @@
         ],
         material: '오가닉 코튼 100%',
         size: 'S 420×190 / M 520×230 / L 620×270 mm',
+        sizeW: '420~620mm',
+        sizeH: '190~270mm',
         composition: '왈이 반려동물 스카프 1매',
         cautions: [
           '모니터 해상도 및 설정에 따라 실제 원단 색상과 다소 차이가 있을 수 있습니다.',
@@ -2308,6 +2314,8 @@
       })),
       material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
       size: '약 55 × 55 mm (두께 3mm)',
+      sizeW: '55mm',
+      sizeH: '55mm',
       composition: '아크릴 키링 1개 + D링 고리 (기본 왈이 / 변신 왈이 6종 중 택 1)',
       cautions: [
         '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
@@ -2483,6 +2491,27 @@
                       </div>`
                     : ''
                 }
+
+                <!-- PRODUCT SIZE Visual Dimension Diagram (Reference Style) -->
+                <div class="gpdp-size-section">
+                  <h3 class="gpdp-size-title">PRODUCT SIZE</h3>
+                  <div class="gpdp-size-diagram">
+                    <div class="gpdp-size-v-ruler">
+                      <span class="gpdp-size-val">${spec.sizeH}</span>
+                      <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                    </div>
+                    <div class="gpdp-size-center">
+                      <div class="gpdp-size-figure ${item.isPhoto ? 'is-photo' : ''}">
+                        <img src="${item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />
+                      </div>
+                      <div class="gpdp-size-h-ruler">
+                        <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                        <span class="gpdp-size-val">${spec.sizeW}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="gpdp-spec-note">※ 측정하는 방법에 따라 오차가 있을 수 있습니다.</p>
+                </div>
 
                 <!-- PRODUCT INFO Table (PixelStore Minimalist Horizontal-Rule Style) -->
                 <div class="gpdp-spec-section">
