@@ -2446,8 +2446,14 @@
           <section class="gpdp-detail-area">
             <!-- Left Square Gallery -->
             <div class="gpdp-img-area">
-              <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:${item.bg};">
+              <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:#FFFFFF;">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
+                ${
+                  item.hasWaliVariants
+                    ? `<button type="button" class="gpdp-slide-btn gpdp-slide-btn--prev" id="gpdpPrevBtn" aria-label="이전 옵션 이미지">‹</button>
+                       <button type="button" class="gpdp-slide-btn gpdp-slide-btn--next" id="gpdpNextBtn" aria-label="다음 옵션 이미지">›</button>`
+                    : ''
+                }
                 ${
                   item.isKeyringMockup
                     ? renderKeyringMockup(item.image, item.name, 'acrylic-mockup--hero', 'gpdpMainImg')
@@ -2463,29 +2469,17 @@
                       </div>`
                     : `<img class="${item.isPortraitSheet ? 'gpdp-main-sheet' : item.isPhoto ? 'gpdp-main-photo' : 'gpdp-main-img'}" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
                 }
-                ${item.isPhoto ? '' : `<span class="gpdp-main-caption" id="gpdpMainCaption">${item.sub}</span>`}
+                ${
+                  item.isPhoto
+                    ? ''
+                    : `<span class="gpdp-main-caption" id="gpdpMainCaption">${item.hasWaliVariants ? `${item.sub} · ${variantList[0].label}` : item.sub}</span>`
+                }
+                ${
+                  item.hasWaliVariants
+                    ? `<span class="gpdp-slide-counter" id="gpdpSlideCounter">1 / ${variantList.length}</span>`
+                    : ''
+                }
               </div>
-
-              ${
-                item.hasWaliVariants
-                  ? `<div class="gpdp-thumbs ${variantList.length === 5 ? 'is-5' : ''}" aria-label="캐릭터 옵션 미리보기">
-                      ${variantList.map(
-                        (v, i) => `
-                        <button
-                          type="button"
-                          class="gpdp-thumb-btn ${i === 0 ? 'is-active' : ''}"
-                          data-gpdp-variant-idx="${i}"
-                          style="background:${v.bg};"
-                          title="${v.label}${v.extra > 0 ? ` (+${won(v.extra)}원)` : ''}"
-                        >
-                          <img src="${v.image}" alt="${v.label}" class="${item.isTowelMockup ? 'is-towel-thumb' : ''}" loading="lazy" decoding="async" />
-                          <span>${v.short}</span>
-                        </button>
-                      `
-                      ).join('')}
-                    </div>`
-                  : ''
-              }
             </div>
 
             <!-- Right Buy Box -->
@@ -2917,26 +2911,26 @@
     const $totalQty = document.getElementById('gpdpTotalQty');
     const $wishCircle = document.getElementById('gpdpWishCircle');
     const $wishBtn = document.getElementById('gpdpWishBtn');
-    const $mainBox = document.getElementById('gpdpMainBox');
     const $mainImg = document.getElementById('gpdpMainImg');
     const $mainCaption = document.getElementById('gpdpMainCaption');
-    const thumbBtns = Array.from(document.querySelectorAll('[data-gpdp-variant-idx]'));
+    const $slideCounter = document.getElementById('gpdpSlideCounter');
+    const $prevBtn = document.getElementById('gpdpPrevBtn');
+    const $nextBtn = document.getElementById('gpdpNextBtn');
+    let currentVariantIdx = 0;
 
     const previewVariant = (idx) => {
-      const opt = spec.options[idx];
+      const total = spec.options.length;
+      if (!total) return;
+      currentVariantIdx = ((idx % total) + total) % total;
+      const opt = spec.options[currentVariantIdx];
       if (!opt) return;
-      if ($mainBox && opt.bg) $mainBox.style.background = opt.bg;
       if ($mainImg && opt.image) $mainImg.src = opt.image;
       if ($mainCaption) $mainCaption.textContent = `${item.sub} · ${opt.shortLabel}`;
-      thumbBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      if ($slideCounter) $slideCounter.textContent = `${currentVariantIdx + 1} / ${total}`;
     };
 
-    thumbBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.gpdpVariantIdx);
-        previewVariant(idx);
-      });
-    });
+    if ($prevBtn) $prevBtn.addEventListener('click', () => previewVariant(currentVariantIdx - 1));
+    if ($nextBtn) $nextBtn.addEventListener('click', () => previewVariant(currentVariantIdx + 1));
 
     const renderSelected = () => {
       if (!$list) return;

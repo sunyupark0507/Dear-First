@@ -5591,7 +5591,8 @@ img {
   justify-content: center;
   padding: 28px 24px 36px;
   margin-bottom: 14px;
-  border: 1px solid rgba(27, 42, 67, 0.07);
+  background: #FFFFFF !important;
+  border: 1px solid #eceef2;
 }
 
 .goods-card__badge {
@@ -6528,7 +6529,8 @@ img {
 .gpdp-more-thumb {
   height: 240px;
   border-radius: 14px;
-  background: #FAF7F0 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #eceef2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6781,6 +6783,8 @@ img {
   width: 100%;
   aspect-ratio: 1 / 0.92;
   border-radius: 14px;
+  background: #FFFFFF !important;
+  border: 1px solid #eceef2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7365,6 +7369,53 @@ img {
 .acrylic-photo-wrap.acrylic-mockup--size .acrylic-photo-img {
   width: 196px;
   height: 196px;
+}
+
+/* Single-Thumbnail Left / Right Slide Arrows & Counter */
+.gpdp-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e6ec;
+  color: var(--ink-navy);
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(27, 42, 67, 0.08);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.gpdp-slide-btn:hover {
+  background: #ffffff;
+  border-color: var(--ink-navy);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gpdp-slide-btn--prev {
+  left: 16px;
+}
+
+.gpdp-slide-btn--next {
+  right: 16px;
+}
+
+.gpdp-slide-counter {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(27, 42, 67, 0.06);
+  color: var(--ink-navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 /* All 7 Keyrings Individual Size Diagrams Grid */
