@@ -2041,180 +2041,99 @@
   }
 
   /* ------------------------------------------------------------------------
-     WEB 05: OFFICIAL GOODS PAGE (왈이 아크릴 키링 7종 · 핸드타올 · 스티커 · 스카프)
+     WEB 05: OFFICIAL GOODS PAGE (4종 굿즈 · 키링/핸드타올 7종 왈이 옵션 선택)
      ------------------------------------------------------------------------ */
-  const OFFICIAL_GOODS_KEYRINGS = [
-    {
-      id: 'goods-keyring-basic',
-      badge: 'BEST · #00',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 184 / 평점 4.9',
-      name: '기본 왈이 아크릴 키링',
-      desc: '파란 스카프를 두른 오리지널 기본 왈이',
-      price: 4000,
-      bg: '#F5F2EA',
-      image: 'assets/wali-about.png',
-    },
-    {
-      id: 'goods-keyring-sweetpotato',
-      badge: '고구마 · #01',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 142 / 평점 5.0',
-      name: '구마왈이 아크릴 키링',
-      desc: '첫 고구마 한 입에 변신한 구마왈이',
-      price: 4000,
-      bg: '#FFF099',
-      image: 'assets/walis/wali-sweetpotato.png',
-    },
-    {
-      id: 'goods-keyring-duck',
-      badge: '오리안심 · #02',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 96 / 평점 4.9',
-      name: '오리왈이 아크릴 키링',
-      desc: '말랑 오리안심을 품은 귀염 오리왈이',
-      price: 4000,
-      bg: '#A8D4F8',
-      image: 'assets/walis/wali-duck.png',
-    },
-    {
-      id: 'goods-keyring-chicken',
-      badge: '닭가슴살 · #03',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 118 / 평점 4.9',
-      name: '꼬꼬왈이 아크릴 키링',
-      desc: '바삭 닭가슴살 에너지 꼬꼬왈이',
-      price: 4000,
-      bg: '#EFECE4',
-      image: 'assets/walis/wali-chicken.png',
-    },
-    {
-      id: 'goods-keyring-salmon',
-      badge: '연어 · #04',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 89 / 평점 4.8',
-      name: '연어왈이 아크릴 키링',
-      desc: '오메가3 윤기 뿜뿜 연어왈이',
-      price: 4000,
-      bg: '#FDE4C8',
-      image: 'assets/walis/wali-salmon.png',
-    },
-    {
-      id: 'goods-keyring-beef',
-      badge: '소고기 · #05',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 74 / 평점 4.9',
-      name: '음메왈이 아크릴 키링',
-      desc: '든든한 소고기 저키 음메왈이',
-      price: 4000,
-      bg: '#D7E7FA',
-      image: 'assets/walis/wali-beef.png',
-    },
-    {
-      id: 'goods-keyring-pollack',
-      badge: '황태 · #06',
-      featured: false,
-      sub: 'ACRYLIC KEYRING · 55mm',
-      reviews: '리뷰 63 / 평점 4.9',
-      name: '황태왈이 아크릴 키링',
-      desc: '구수한 보양 간식 황태왈이',
-      price: 4000,
-      bg: '#F2F4F8',
-      image: 'assets/walis/wali-pollack.png',
-    },
-    {
-      id: 'goods-keyring-fullset',
-      badge: '20% SET 할인',
-      featured: true,
-      isFullSet: true,
-      isDark: true,
-      sub: '7 KEYRINGS GIFT BOX',
-      reviews: '정가 28,000원 · 무료배송',
-      name: '왈이 아크릴 키링 7종 풀세트',
-      desc: '기본 + 변신 왈이 7종 올인원 컬렉션 박스',
-      price: 22400,
-      bg: '#1B2A43',
-      image: 'assets/wali-about.png',
-      setImages: [
-        'assets/wali-about.png',
-        'assets/walis/wali-sweetpotato.png',
-        'assets/walis/wali-duck.png',
-        'assets/walis/wali-chicken.png',
-        'assets/walis/wali-salmon.png',
-        'assets/walis/wali-beef.png',
-        'assets/walis/wali-pollack.png',
-      ],
-    },
+  const WALI_CHARACTER_VARIANTS = [
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F5F2EA', image: 'assets/wali-about.png' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFF099', image: 'assets/walis/wali-sweetpotato.png' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#A8D4F8', image: 'assets/walis/wali-duck.png' },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#EFECE4', image: 'assets/walis/wali-chicken.png' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FDE4C8', image: 'assets/walis/wali-salmon.png' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#D7E7FA', image: 'assets/walis/wali-beef.png' },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#F2F4F8', image: 'assets/walis/wali-pollack.png' },
   ];
 
-  const OFFICIAL_GOODS_LIVING = [
+  const OFFICIAL_GOODS_ITEMS = [
+    {
+      id: 'goods-keyring',
+      cat: 'keyring',
+      categoryLabel: '아크릴 키링',
+      statusTag: 'BEST',
+      badge: 'KEYRING · 7종 옵션',
+      featured: true,
+      sub: 'ACRYLIC KEYRING · 55mm',
+      reviews: '리뷰 766 / 평점 4.9',
+      name: '왈이 아크릴 키링',
+      desc: '기본 왈이부터 변신 왈이 6종까지 옵션으로 골라 담는 양면 투명 아크릴 키링 (D링 고리 포함)',
+      price: 4000,
+      hasWaliVariants: true,
+      bg: '#F5F2EA',
+      image: 'assets/wali-about.png',
+      tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '양면 투명 아크릴'],
+    },
     {
       id: 'goods-hand-towel',
       cat: 'fabric',
-      badge: 'LIVING · 코마사 100%',
+      categoryLabel: '패브릭 · 리빙',
+      statusTag: 'BEST',
+      badge: 'LIVING · 7종 옵션',
+      featured: false,
       sub: 'WALI HAND TOWEL · 35×35cm',
       reviews: '리뷰 128 / 평점 4.9',
-      name: '왈이 핸드타올 (Hand Towel)',
-      desc: '산책 후 발 닦기부터 일상 손 닦기까지 부드럽게 감싸주는 도톰한 고중량 왈이 핸드타올 (35×35cm)',
-      options: ['크림', '버터옐로우', '스카이블루'],
+      name: '왈이 핸드타올',
+      desc: '기본 왈이와 변신 왈이 6종 패턴으로 만나는 도톰한 고중량 코마사 100% 핸드타올 (35×35cm)',
       price: 6000,
+      hasWaliVariants: true,
       bg: '#FFF099',
       image: 'assets/wali-about.png',
+      tags: ['기본 왈이 6,000원', '변신 6종 +1,000원', '코마사 100%'],
     },
     {
       id: 'goods-sticker-pack',
       cat: 'stationery',
+      categoryLabel: '문구 · 스티커',
+      statusTag: 'NEW',
       badge: 'STATIONERY · 판 스티커',
+      featured: false,
       sub: 'WALI SHEET STICKER · 7 CHARACTERS',
       reviews: '리뷰 214 / 평점 5.0',
-      name: '왈이 도감 판 스티커 (Sticker Sheet)',
+      name: '왈이 도감 판 스티커',
       desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
-      options: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
-      isStaticTags: true,
       price: 1500,
+      hasWaliVariants: false,
+      isStickerSet: true,
       bg: '#A8D4F8',
       image: 'assets/walis/wali-sweetpotato.png',
-      isStickerSet: true,
+      tags: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
     },
     {
       id: 'goods-dog-bandana',
       cat: 'fabric',
+      categoryLabel: '패브릭 · 리빙',
+      statusTag: 'NEW',
       badge: 'PET WEAR · 오가닉 코튼',
-      sub: 'ORGANIC COTTON DOG BANDANA · S/M/L',
+      featured: false,
+      sub: 'ORGANIC COTTON PET SCARF · S/M/L',
       reviews: '리뷰 162 / 평점 4.9',
-      name: '왈이 반려동물 스카프 (Pet Scarf)',
+      name: '왈이 반려동물 스카프',
       desc: '강아지 목에 가볍게 둘러 산책 포인트를 더해주는 통기성 좋은 오가닉 코튼 반려동물 스카프',
-      options: ['S (소형견)', 'M (중형견)', 'L (대형견)'],
       price: 15000,
+      hasWaliVariants: false,
       bg: '#EFEBE2',
       image: 'assets/wali-about.png',
+      tags: ['S (소형견)', 'M (중형견)', 'L (대형견)'],
     },
   ];
 
-  function renderGoodsLivingVisual(item) {
+  function renderGoodsCardVisual(item) {
     if (item.isStickerSet) {
-      const stickers = [
-        'assets/wali-about.png',
-        'assets/walis/wali-sweetpotato.png',
-        'assets/walis/wali-chicken.png',
-        'assets/walis/wali-duck.png',
-        'assets/walis/wali-salmon.png',
-        'assets/walis/wali-beef.png',
-        'assets/walis/wali-pollack.png',
-      ];
       return `
         <div class="goods-fullset-grid">
-          ${stickers.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
+          ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
         </div>
       `;
     }
-    return `<img class="goods-living-wali" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
+    return `<img class="goods-keyring-img" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
   }
 
   function renderGoods() {
@@ -2227,12 +2146,12 @@
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
               <h1 class="goods-hero__title">DAILY WITH WALI</h1>
               <p class="goods-hero__desc">
-                기본 왈이와 변신 왈이 6종 아크릴 키링(총 7종)부터 도톰한 왈이 핸드타올,<br />
+                기본 왈이와 변신 왈이 6종을 옵션으로 고르는 아크릴 키링과 핸드타올부터,<br />
                 기본·변신 왈이 판 스티커, 강아지 목에 두르는 반려동물 스카프까지 만나보세요.
               </p>
               <div class="goods-tabs" role="tablist" aria-label="굿즈 카테고리">
-                <button type="button" class="goods-tab is-active" data-goods-cat="all" role="tab" aria-selected="true">전체 굿즈 (10)</button>
-                <button type="button" class="goods-tab" data-goods-cat="keyring" role="tab" aria-selected="false">아크릴 키링 (7종)</button>
+                <button type="button" class="goods-tab is-active" data-goods-cat="all" role="tab" aria-selected="true">전체 굿즈 (4)</button>
+                <button type="button" class="goods-tab" data-goods-cat="keyring" role="tab" aria-selected="false">아크릴 키링 (1)</button>
                 <button type="button" class="goods-tab" data-goods-cat="fabric" role="tab" aria-selected="false">패브릭 · 리빙 (2)</button>
                 <button type="button" class="goods-tab" data-goods-cat="stationery" role="tab" aria-selected="false">문구 · 스티커 (1)</button>
               </div>
@@ -2243,22 +2162,22 @@
           </div>
         </section>
 
-        <!-- 02 / WALI ACRYLIC KEYRING COLLECTION (총 7종 + 풀세트) -->
-        <section class="goods-section" id="goodsKeyringSection" data-goods-section="keyring">
+        <!-- 02 / OFFICIAL GOODS 4-COL COLLECTION -->
+        <section class="goods-section goods-section--store">
           <div class="container">
             <div class="goods-sec-head">
               <div>
-                <span class="goods-sec-eyebrow">ACRYLIC KEYRING COLLECTION</span>
-                <h2 class="goods-sec-title">왈이 아크릴 키링 컬렉션</h2>
+                <span class="goods-sec-eyebrow">OFFICIAL GOODS COLLECTION</span>
+                <h2 class="goods-sec-title">디어퍼스트 왈이 공식 굿즈</h2>
               </div>
-              <p class="goods-sec-note">기본 왈이 + 변신 왈이 6종 · 양면 투명 아크릴 · D링 고리 포함</p>
+              <p class="goods-sec-note">상품을 클릭해 기본 왈이 · 변신 왈이 6종 옵션과 상세 스펙을 확인해 보세요</p>
             </div>
 
             <div class="goods-keyring-grid">
-              ${OFFICIAL_GOODS_KEYRINGS.map(
+              ${OFFICIAL_GOODS_ITEMS.map(
                 (item) => `
-                <article class="goods-card" data-goods-id="${item.id}">
-                  <div class="goods-card__stage ${item.isDark ? 'is-dark' : ''}" style="background:${item.bg};">
+                <article class="goods-card" data-goods-id="${item.id}" data-goods-item-cat="${item.cat}">
+                  <div class="goods-card__stage" style="background:${item.bg};">
                     <span class="goods-card__badge ${item.featured ? 'is-featured' : ''}">${item.badge}</span>
                     <button
                       type="button"
@@ -2266,65 +2185,17 @@
                       data-goods-add="${item.id}"
                       aria-label="${item.name} 장바구니에 담기"
                     >+</button>
-                    ${
-                      item.isFullSet
-                        ? `<div class="goods-fullset-grid">
-                            ${item.setImages.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
-                          </div>`
-                        : `<img class="goods-keyring-img" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
-                    }
+                    ${renderGoodsCardVisual(item)}
                     <span class="goods-card__stage-sub">${item.sub}</span>
                   </div>
                   <div class="goods-card__meta">
                     <p class="goods-card__review">${item.reviews}</p>
                     <h3 class="goods-card__name">${item.name}</h3>
                     <p class="goods-card__desc">${item.desc}</p>
-                    <div class="goods-card__price">${won(item.price)}원</div>
-                  </div>
-                </article>
-              `
-              ).join('')}
-            </div>
-          </div>
-        </section>
-
-        <!-- 03 / DAILY LIVING & PET ACCESSORIES -->
-        <section class="goods-section goods-section--living" id="goodsLivingSection" data-goods-section="living">
-          <div class="container">
-            <div class="goods-sec-head">
-              <div>
-                <span class="goods-sec-eyebrow">DAILY LIVING &amp; PET ACCESSORIES</span>
-                <h2 class="goods-sec-title">리빙 · 문구 · 반려견 산책 굿즈</h2>
-              </div>
-            </div>
-
-            <div class="goods-living-grid">
-              ${OFFICIAL_GOODS_LIVING.map(
-                (item) => `
-                <article class="goods-living-card" data-goods-living-cat="${item.cat}" data-goods-id="${item.id}">
-                  <div class="goods-living-card__media" style="background:${item.bg};">
-                    <span class="goods-card__badge">${item.badge}</span>
-                    ${renderGoodsLivingVisual(item)}
-                    <span class="goods-card__stage-sub">${item.sub}</span>
-                  </div>
-                  <div class="goods-living-card__body">
-                    <p class="goods-card__review">${item.reviews}</p>
-                    <h3 class="goods-living-card__name">${item.name}</h3>
-                    <p class="goods-living-card__desc">${item.desc}</p>
-                    <div class="goods-option-pills" data-goods-options="${item.id}">
-                      ${item.options
-                        .map(
-                          (opt, i) =>
-                            item.isStaticTags
-                              ? `<span class="goods-opt-tag">${opt}</span>`
-                              : `<button type="button" class="goods-opt-btn ${i === 0 ? 'is-active' : ''}" data-goods-opt="${opt}">${opt}</button>`
-                        )
-                        .join('')}
+                    <div class="goods-card__tags">
+                      ${item.tags.map((tg) => `<span>${tg}</span>`).join('')}
                     </div>
-                    <div class="goods-living-card__foot">
-                      <span class="goods-living-card__price">${won(item.price)}원</span>
-                      <button type="button" class="goods-add-btn" data-goods-add="${item.id}">장바구니 담기</button>
-                    </div>
+                    <div class="goods-card__price">${won(item.price)}원${item.hasWaliVariants ? '~' : ''}</div>
                   </div>
                 </article>
               `
@@ -2336,13 +2207,12 @@
     `;
   }
 
-  function addGoodsToCart(goodsId, selectedOption = '') {
-    const item =
-      OFFICIAL_GOODS_KEYRINGS.find((g) => g.id === goodsId) ||
-      OFFICIAL_GOODS_LIVING.find((g) => g.id === goodsId);
+  function addGoodsToCart(goodsId, selectedOption = '', unitPrice = null, imgSrc = null) {
+    const item = findGoodsItem(goodsId);
     if (!item) return;
 
-    const modeLabel = selectedOption ? `옵션: ${selectedOption}` : 'OFFICIAL GOODS';
+    const finalPrice = unitPrice !== null ? unitPrice : item.price;
+    const modeLabel = selectedOption ? `옵션: ${selectedOption}` : '기본 왈이';
     const existing = state.cart.find((c) => c.id === item.id && c.modeLabel === modeLabel);
     if (existing) {
       existing.qty += 1;
@@ -2350,8 +2220,8 @@
       state.cart.push({
         id: item.id,
         name: item.name,
-        image: item.image,
-        price: item.price,
+        image: imgSrc || item.image,
+        price: finalPrice,
         modeLabel,
         qty: 1,
       });
@@ -2361,22 +2231,25 @@
   }
 
   function findGoodsItem(goodsId) {
-    return (
-      OFFICIAL_GOODS_KEYRINGS.find((g) => g.id === goodsId) ||
-      OFFICIAL_GOODS_LIVING.find((g) => g.id === goodsId) ||
-      OFFICIAL_GOODS_KEYRINGS[0]
-    );
+    if (goodsId && goodsId.startsWith('goods-keyring')) return OFFICIAL_GOODS_ITEMS[0];
+    return OFFICIAL_GOODS_ITEMS.find((g) => g.id === goodsId) || OFFICIAL_GOODS_ITEMS[0];
   }
 
   function getGoodsMetaSpec(item) {
     if (item.id === 'goods-hand-towel') {
       return {
-        categoryLabel: '패브릭 · 리빙',
-        statusTag: 'BEST',
-        options: ['크림', '버터옐로우', '스카이블루'],
+        categoryLabel: item.categoryLabel,
+        statusTag: item.statusTag,
+        options: WALI_CHARACTER_VARIANTS.map((v) => ({
+          label: v.extra > 0 ? `${v.label} (+${won(v.extra)}원)` : v.label,
+          shortLabel: v.label,
+          extra: v.extra,
+          image: v.image,
+          bg: v.bg,
+        })),
         material: '코마사 순면 100% (고중량)',
         size: '350 × 350 mm',
-        composition: '왈이 핸드타올 1매',
+        composition: '왈이 핸드타올 1매 (기본 왈이 / 변신 왈이 6종 중 택 1)',
         cautions: [
           '모니터 해상도 및 설정에 따라 실제 제품 색상과 다소 차이가 있을 수 있습니다.',
           '패브릭 제품 특성상 측정 방법에 따라 10~20mm 오차가 발생할 수 있습니다.',
@@ -2386,9 +2259,11 @@
     }
     if (item.id === 'goods-sticker-pack') {
       return {
-        categoryLabel: '문구 · 스티커',
-        statusTag: 'NEW',
-        options: ['판 스티커 1매 (기본+변신 7종)', '판 스티커 3매 세트'],
+        categoryLabel: item.categoryLabel,
+        statusTag: item.statusTag,
+        options: [
+          { label: '판 스티커 1매 (기본+변신 7종)', shortLabel: '판 스티커 1매', extra: 0, image: item.image, bg: item.bg },
+        ],
         material: '유포지 (생활 방수 · 칼선 컷팅)',
         size: '105 × 150 mm (판형)',
         composition: '기본 왈이 + 변신 왈이 6종 (총 7종 캐릭터 구성)',
@@ -2401,9 +2276,13 @@
     }
     if (item.id === 'goods-dog-bandana') {
       return {
-        categoryLabel: '패브릭 · 리빙',
-        statusTag: 'NEW',
-        options: ['S (소형견 · 목둘레 ~28cm)', 'M (중형견 · 목둘레 ~38cm)', 'L (대형견 · 목둘레 ~48cm)'],
+        categoryLabel: item.categoryLabel,
+        statusTag: item.statusTag,
+        options: [
+          { label: 'S (소형견 · 목둘레 ~28cm)', shortLabel: 'S (소형견)', extra: 0, image: item.image, bg: item.bg },
+          { label: 'M (중형견 · 목둘레 ~38cm)', shortLabel: 'M (중형견)', extra: 0, image: item.image, bg: item.bg },
+          { label: 'L (대형견 · 목둘레 ~48cm)', shortLabel: 'L (대형견)', extra: 0, image: item.image, bg: item.bg },
+        ],
         material: '오가닉 코튼 100%',
         size: 'S 420×190 / M 520×230 / L 620×270 mm',
         composition: '왈이 반려동물 스카프 1매',
@@ -2414,28 +2293,19 @@
         ],
       };
     }
-    if (item.isFullSet) {
-      return {
-        categoryLabel: '아크릴 키링',
-        statusTag: 'SET 20%',
-        options: ['7종 풀세트 (기본 + 변신 왈이 6종)'],
-        material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
-        size: '개당 약 55 × 55 mm (캐릭터별 상이)',
-        composition: '기본 왈이 + 구마·오리·꼬꼬·연어·음메·황태왈이 총 7종 + 기프트 박스',
-        cautions: [
-          '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
-          '아크릴 양면에 스크래치 방지용 투명 보호필름이 부착되어 있으니 제거 후 사용해 주세요.',
-          '아크릴 커팅 및 화이트 인쇄 공정상 1mm 이내의 미세한 밀림·기포는 교환/반품 사유에 해당하지 않습니다.',
-        ],
-      };
-    }
     return {
-      categoryLabel: '아크릴 키링',
-      statusTag: item.id === 'goods-keyring-basic' ? 'BEST' : 'NEW',
-      options: [`${item.name} (D링 고리 포함)`],
+      categoryLabel: item.categoryLabel,
+      statusTag: item.statusTag,
+      options: WALI_CHARACTER_VARIANTS.map((v) => ({
+        label: v.extra > 0 ? `${v.label} (+${won(v.extra)}원)` : v.label,
+        shortLabel: v.label,
+        extra: v.extra,
+        image: v.image,
+        bg: v.bg,
+      })),
       material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
       size: '약 55 × 55 mm (두께 3mm)',
-      composition: `${item.name} 1개 + D링 고리`,
+      composition: '아크릴 키링 1개 + D링 고리 (기본 왈이 / 변신 왈이 6종 중 택 1)',
       cautions: [
         '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
         '아크릴 양면에 스크래치 방지용 투명 보호필름이 부착되어 있으니 제거 후 사용해 주세요.',
@@ -2448,7 +2318,7 @@
     const item = findGoodsItem(goodsId);
     const spec = getGoodsMetaSpec(item);
     const reviewCount = (item.reviews.match(/리뷰\s*(\d+)/) || [])[1] || '0';
-    const relatedKeyrings = OFFICIAL_GOODS_KEYRINGS.filter((g) => g.id !== item.id).slice(0, 4);
+    const relatedGoods = OFFICIAL_GOODS_ITEMS.filter((g) => g.id !== item.id);
 
     return `
       <div class="gpdp-page" data-gpdp-id="${item.id}">
@@ -2466,29 +2336,38 @@
           <section class="gpdp-detail-area">
             <!-- Left Square Gallery -->
             <div class="gpdp-img-area">
-              <div class="gpdp-main-box ${item.isDark ? 'is-dark' : ''}" style="background:${item.bg};">
+              <div class="gpdp-main-box" id="gpdpMainBox" style="background:${item.bg};">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
                 ${
-                  item.isFullSet || item.isStickerSet
+                  item.isStickerSet
                     ? `<div class="gpdp-main-grid">
-                        ${(
-                          item.setImages || [
-                            'assets/wali-about.png',
-                            'assets/walis/wali-sweetpotato.png',
-                            'assets/walis/wali-duck.png',
-                            'assets/walis/wali-chicken.png',
-                            'assets/walis/wali-salmon.png',
-                            'assets/walis/wali-beef.png',
-                            'assets/walis/wali-pollack.png',
-                          ]
-                        )
-                          .map((src) => `<img src="${src}" alt="" decoding="async" />`)
-                          .join('')}
+                        ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" decoding="async" />`).join('')}
                       </div>`
-                    : `<img class="gpdp-main-img" src="${item.image}" alt="${item.name}" decoding="async" />`
+                    : `<img class="gpdp-main-img" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
                 }
-                <span class="gpdp-main-caption">${item.sub}</span>
+                <span class="gpdp-main-caption" id="gpdpMainCaption">${item.sub}</span>
               </div>
+
+              ${
+                item.hasWaliVariants
+                  ? `<div class="gpdp-thumbs" aria-label="캐릭터 옵션 미리보기">
+                      ${WALI_CHARACTER_VARIANTS.map(
+                        (v, i) => `
+                        <button
+                          type="button"
+                          class="gpdp-thumb-btn ${i === 0 ? 'is-active' : ''}"
+                          data-gpdp-variant-idx="${i}"
+                          style="background:${v.bg};"
+                          title="${v.label}${v.extra > 0 ? ` (+${won(v.extra)}원)` : ''}"
+                        >
+                          <img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />
+                          <span>${v.short}</span>
+                        </button>
+                      `
+                      ).join('')}
+                    </div>`
+                  : ''
+              }
             </div>
 
             <!-- Right Buy Box -->
@@ -2509,16 +2388,19 @@
 
               <div class="gpdp-price-block">
                 <span class="gpdp-field-label">판매가</span>
-                <strong class="gpdp-price-val">${won(item.price)}원</strong>
+                <div class="gpdp-price-stack">
+                  <strong class="gpdp-price-val">${won(item.price)}원</strong>
+                  ${item.hasWaliVariants ? `<span class="gpdp-price-hint">변신 왈이 옵션 선택 시 +1,000원</span>` : ''}
+                </div>
               </div>
 
               <div class="gpdp-option-block">
                 <label class="gpdp-field-label" for="gpdpOptionSelect">상품옵션</label>
                 <select id="gpdpOptionSelect" class="gpdp-select">
                   <option value="">- [필수] 상품옵션 선택 -</option>
-                  ${spec.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+                  ${spec.options.map((opt, idx) => `<option value="${idx}">${opt.label}</option>`).join('')}
                 </select>
-                <p class="gpdp-opt-helper">(최소주문수량 1개 이상)</p>
+                <p class="gpdp-opt-helper">(최소주문수량 1개 이상 · 여러 종류를 함께 담을 수 있어요)</p>
               </div>
 
               <!-- Selected Option Rows (PixelStore #totalProducts) -->
@@ -2567,26 +2449,35 @@
                   <p class="gpdp-kv-desc">${item.desc}</p>
                   <div class="gpdp-kv-visual" style="background:${item.bg};">
                     ${
-                      item.isFullSet || item.isStickerSet
+                      item.isStickerSet
                         ? `<div class="gpdp-kv-grid">
-                            ${(
-                              item.setImages || [
-                                'assets/wali-about.png',
-                                'assets/walis/wali-sweetpotato.png',
-                                'assets/walis/wali-duck.png',
-                                'assets/walis/wali-chicken.png',
-                                'assets/walis/wali-salmon.png',
-                                'assets/walis/wali-beef.png',
-                                'assets/walis/wali-pollack.png',
-                              ]
-                            )
-                              .map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`)
-                              .join('')}
+                            ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
                           </div>`
                         : `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
                     }
                   </div>
                 </div>
+
+                ${
+                  item.hasWaliVariants
+                    ? `<div class="gpdp-lineup-section">
+                        <h3 class="gpdp-section-accent">7 CHARACTERS LINEUP</h3>
+                        <div class="gpdp-lineup-grid">
+                          ${WALI_CHARACTER_VARIANTS.map(
+                            (v) => `
+                            <div class="gpdp-lineup-card">
+                              <div class="gpdp-lineup-thumb" style="background:${v.bg};">
+                                <img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />
+                              </div>
+                              <strong>${v.label}</strong>
+                              <span>${won(item.price + v.extra)}원</span>
+                            </div>
+                          `
+                          ).join('')}
+                        </div>
+                      </div>`
+                    : ''
+                }
 
                 <!-- PRODUCT INFO Table (PixelStore Minimalist Horizontal-Rule Style) -->
                 <div class="gpdp-spec-section">
@@ -2648,8 +2539,8 @@
                   <h3>다른 왈이 굿즈 함께 보기</h3>
                   <a href="#goods">전체 굿즈 보기 →</a>
                 </div>
-                <div class="gpdp-more-grid">
-                  ${relatedKeyrings
+                <div class="gpdp-more-grid gpdp-more-grid--3">
+                  ${relatedGoods
                     .map(
                       (r) => `
                     <a href="#goods/${r.id}" class="gpdp-more-card">
@@ -2657,7 +2548,7 @@
                         <img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />
                       </div>
                       <strong>${r.name}</strong>
-                      <span>${won(r.price)}원</span>
+                      <span>${won(r.price)}원${r.hasWaliVariants ? '~' : ''}</span>
                     </a>
                   `
                     )
@@ -2689,7 +2580,7 @@
                   </div>
                   <div class="gpdp-board-row">
                     <span class="gpdp-board-stars">★★★★★</span>
-                    <strong class="gpdp-board-title">보호필름 떼니까 투명하고 선명해서 7종 다 모으고 싶어요</strong>
+                    <strong class="gpdp-board-title">기본 왈이랑 구마왈이 같이 샀는데 너무 만족스러워요</strong>
                     <span class="gpdp-board-meta">이*현 · 2026.12.08</span>
                   </div>
                 </div>
@@ -2746,7 +2637,16 @@
   function initGoodsDetailPage(goodsId) {
     const item = findGoodsItem(goodsId);
     const spec = getGoodsMetaSpec(item);
-    let selectedRows = [{ opt: spec.options[0], qty: 1 }];
+    const firstOpt = spec.options[0];
+    let selectedRows = [
+      {
+        label: firstOpt.label,
+        shortLabel: firstOpt.shortLabel,
+        unitPrice: item.price + (firstOpt.extra || 0),
+        image: firstOpt.image || item.image,
+        qty: 1,
+      },
+    ];
     let wished = false;
 
     const $select = document.getElementById('gpdpOptionSelect');
@@ -2755,6 +2655,26 @@
     const $totalQty = document.getElementById('gpdpTotalQty');
     const $wishCircle = document.getElementById('gpdpWishCircle');
     const $wishBtn = document.getElementById('gpdpWishBtn');
+    const $mainBox = document.getElementById('gpdpMainBox');
+    const $mainImg = document.getElementById('gpdpMainImg');
+    const $mainCaption = document.getElementById('gpdpMainCaption');
+    const thumbBtns = Array.from(document.querySelectorAll('[data-gpdp-variant-idx]'));
+
+    const previewVariant = (idx) => {
+      const opt = spec.options[idx];
+      if (!opt) return;
+      if ($mainBox && opt.bg) $mainBox.style.background = opt.bg;
+      if ($mainImg && opt.image) $mainImg.src = opt.image;
+      if ($mainCaption) $mainCaption.textContent = `${item.sub} · ${opt.shortLabel}`;
+      thumbBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+    };
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.gpdpVariantIdx);
+        previewVariant(idx);
+      });
+    });
 
     const renderSelected = () => {
       if (!$list) return;
@@ -2770,7 +2690,7 @@
           <div class="gpdp-sel-row">
             <div class="gpdp-sel-name">
               <strong>${item.name}</strong>
-              <span>${row.opt}</span>
+              <span>${row.label}</span>
             </div>
             <div class="gpdp-sel-controls">
               <div class="gpdp-stepper">
@@ -2780,14 +2700,15 @@
               </div>
               <button type="button" class="gpdp-sel-remove" data-gpdp-remove="${idx}" aria-label="옵션 삭제">✕</button>
             </div>
-            <strong class="gpdp-sel-sub">${won(item.price * row.qty)}원</strong>
+            <strong class="gpdp-sel-sub">${won(row.unitPrice * row.qty)}원</strong>
           </div>
         `
         )
         .join('');
 
       const totalQty = selectedRows.reduce((s, r) => s + r.qty, 0);
-      if ($totalPrice) $totalPrice.textContent = `${won(item.price * totalQty)}원`;
+      const totalSum = selectedRows.reduce((s, r) => s + r.unitPrice * r.qty, 0);
+      if ($totalPrice) $totalPrice.textContent = `${won(totalSum)}원`;
       if ($totalQty) $totalQty.textContent = `(${totalQty}개)`;
     };
 
@@ -2795,11 +2716,23 @@
 
     if ($select) {
       $select.addEventListener('change', () => {
-        const val = $select.value;
-        if (!val) return;
-        const found = selectedRows.find((r) => r.opt === val);
+        if ($select.value === '') return;
+        const idx = Number($select.value);
+        const opt = spec.options[idx];
+        if (!opt) return;
+        if (item.hasWaliVariants) previewVariant(idx);
+
+        const found = selectedRows.find((r) => r.label === opt.label);
         if (found) found.qty += 1;
-        else selectedRows.push({ opt: val, qty: 1 });
+        else {
+          selectedRows.push({
+            label: opt.label,
+            shortLabel: opt.shortLabel,
+            unitPrice: item.price + (opt.extra || 0),
+            image: opt.image || item.image,
+            qty: 1,
+          });
+        }
         $select.value = '';
         renderSelected();
       });
@@ -2830,15 +2763,15 @@
         return;
       }
       selectedRows.forEach((row) => {
-        const modeLabel = `옵션: ${row.opt}`;
+        const modeLabel = `옵션: ${row.shortLabel}`;
         const existing = state.cart.find((c) => c.id === item.id && c.modeLabel === modeLabel);
         if (existing) existing.qty += row.qty;
         else {
           state.cart.push({
             id: item.id,
             name: item.name,
-            image: item.image,
-            price: item.price,
+            image: row.image,
+            price: row.unitPrice,
             modeLabel,
             qty: row.qty,
           });
@@ -2897,9 +2830,7 @@
 
   function initGoodsPage() {
     const tabs = Array.from(document.querySelectorAll('.goods-tab'));
-    const keyringSec = document.getElementById('goodsKeyringSection');
-    const livingSec = document.getElementById('goodsLivingSection');
-    const livingCards = Array.from(document.querySelectorAll('.goods-living-card'));
+    const cards = Array.from(document.querySelectorAll('[data-goods-item-cat]'));
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -2910,15 +2841,8 @@
           b.setAttribute('aria-selected', String(active));
         });
 
-        if (keyringSec) {
-          keyringSec.hidden = !(cat === 'all' || cat === 'keyring');
-        }
-        if (livingSec) {
-          livingSec.hidden = cat === 'keyring';
-        }
-        livingCards.forEach((card) => {
-          const c = card.dataset.goodsLivingCat;
-          card.hidden = !(cat === 'all' || c === cat);
+        cards.forEach((card) => {
+          card.hidden = !(cat === 'all' || card.dataset.goodsItemCat === cat);
         });
       });
     });
@@ -2933,24 +2857,11 @@
       });
     });
 
-    // Option selector chips
-    document.querySelectorAll('.goods-opt-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const group = btn.closest('.goods-option-pills');
-        if (!group) return;
-        group.querySelectorAll('.goods-opt-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-      });
-    });
-
-    // Add to cart buttons
+    // Quick add to cart button
     document.querySelectorAll('[data-goods-add]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const gid = btn.dataset.goodsAdd;
-        const card = btn.closest('[data-goods-id]');
-        const activeOpt = card ? card.querySelector('.goods-opt-btn.is-active') : null;
-        addGoodsToCart(gid, activeOpt ? activeOpt.dataset.goodsOpt : '');
+        addGoodsToCart(btn.dataset.goodsAdd);
       });
     });
   }

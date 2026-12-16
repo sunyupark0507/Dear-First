@@ -6666,3 +6666,136 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.goods-section--store {
+  padding: 68px 0 96px;
+}
+
+.goods-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.goods-card__tags span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-cream);
+  color: var(--ink-65);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.gpdp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gpdp-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.gpdp-thumb-btn:hover {
+  transform: translateY(-2px);
+}
+
+.gpdp-thumb-btn.is-active {
+  border-color: var(--ink-navy);
+}
+
+.gpdp-thumb-btn img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.gpdp-thumb-btn span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.gpdp-price-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.gpdp-price-hint {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.gpdp-lineup-section {
+  margin-bottom: 60px;
+}
+
+.gpdp-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gpdp-lineup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.gpdp-lineup-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.gpdp-lineup-thumb img {
+  max-width: 76%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+.gpdp-lineup-card strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.gpdp-lineup-card span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.gpdp-more-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .gpdp-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gpdp-lineup-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gpdp-more-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
