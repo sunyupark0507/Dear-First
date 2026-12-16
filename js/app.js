@@ -2175,12 +2175,6 @@
                 새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
                 간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는 왈이의 다정한 일상을 함께해 보세요.
               </p>
-              <div class="goods-tabs" role="tablist" aria-label="굿즈 카테고리">
-                <button type="button" class="goods-tab is-active" data-goods-cat="all" role="tab" aria-selected="true">전체 굿즈 (4)</button>
-                <button type="button" class="goods-tab" data-goods-cat="keyring" role="tab" aria-selected="false">아크릴 키링 (1)</button>
-                <button type="button" class="goods-tab" data-goods-cat="fabric" role="tab" aria-selected="false">패브릭 · 리빙 (2)</button>
-                <button type="button" class="goods-tab" data-goods-cat="stationery" role="tab" aria-selected="false">문구 · 스티커 (1)</button>
-              </div>
             </div>
             <div class="goods-hero__visual" aria-hidden="true">
               <img src="assets/goods-hero-wali.png" alt="" decoding="async" />
