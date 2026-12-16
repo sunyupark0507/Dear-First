@@ -529,7 +529,5 @@ window.DEAR_FIRST_DATA = {
     { id: 'first-bite-set', label: 'FIRST BITE 세트' },
     { id: 'first-bite-20g', label: 'FIRST BITE 20g' },
     { id: 'daily-bite-80g', label: 'DAILY BITE 80g' },
-    { id: 'crispy', label: '바삭 식감' },
-    { id: 'soft', label: '말랑·쫄깃 식감' },
   ],
 };
