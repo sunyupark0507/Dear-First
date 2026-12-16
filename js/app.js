@@ -2044,13 +2044,13 @@
      WEB 05: OFFICIAL GOODS PAGE (4종 굿즈 · 키링/핸드타올 7종 왈이 옵션 선택)
      ------------------------------------------------------------------------ */
   const WALI_CHARACTER_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FAF7F0', image: 'assets/keyrings/mockup-basic.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-sweetpotato.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-duck.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-chicken.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-salmon.jpg', isPhotoMockup: true, sizeW: '57mm', sizeH: '50mm', isWide: true },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/keyring-beef.png', isPhotoMockup: false, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/keyring-pollack.png', isPhotoMockup: false, sizeW: '57mm', sizeH: '50mm', isWide: true },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/keyrings/mockup-basic.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-sweetpotato.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-duck.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-chicken.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-salmon.jpg?v=2', isPhotoMockup: true, sizeW: '57mm', sizeH: '50mm', isWide: true },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-beef.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-pollack.jpg?v=2', isPhotoMockup: true, sizeW: '57mm', sizeH: '50mm', isWide: true },
   ];
 
   const HAND_TOWEL_VARIANTS = [
@@ -2078,8 +2078,8 @@
       isKeyringMockup: true,
       isKeyringDualSize: true,
       variants: WALI_CHARACTER_VARIANTS,
-      bg: '#FAF7F0',
-      image: 'assets/keyrings/mockup-basic.jpg',
+      bg: '#FFFFFF',
+      image: 'assets/keyrings/mockup-basic.jpg?v=2',
       tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '50×50 / 57×50mm'],
     },
     {
