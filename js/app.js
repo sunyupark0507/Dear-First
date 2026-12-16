@@ -2360,6 +2360,541 @@
     showToast(`"${item.name}" 장바구니에 담겼습니다.`);
   }
 
+  function findGoodsItem(goodsId) {
+    return (
+      OFFICIAL_GOODS_KEYRINGS.find((g) => g.id === goodsId) ||
+      OFFICIAL_GOODS_LIVING.find((g) => g.id === goodsId) ||
+      OFFICIAL_GOODS_KEYRINGS[0]
+    );
+  }
+
+  function getGoodsMetaSpec(item) {
+    if (item.id === 'goods-hand-towel') {
+      return {
+        categoryLabel: '패브릭 · 리빙',
+        statusTag: 'BEST',
+        options: ['크림', '버터옐로우', '스카이블루'],
+        material: '코마사 순면 100% (고중량)',
+        size: '350 × 350 mm',
+        composition: '왈이 핸드타올 1매',
+        cautions: [
+          '모니터 해상도 및 설정에 따라 실제 제품 색상과 다소 차이가 있을 수 있습니다.',
+          '패브릭 제품 특성상 측정 방법에 따라 10~20mm 오차가 발생할 수 있습니다.',
+          '첫 세탁 시 단독 찬물 울코스 세탁을 권장하며, 섬유유연제 과다 사용 및 건조기 사용은 피해 주세요.',
+        ],
+      };
+    }
+    if (item.id === 'goods-sticker-pack') {
+      return {
+        categoryLabel: '문구 · 스티커',
+        statusTag: 'NEW',
+        options: ['판 스티커 1매 (기본+변신 7종)', '판 스티커 3매 세트'],
+        material: '유포지 (생활 방수 · 칼선 컷팅)',
+        size: '105 × 150 mm (판형)',
+        composition: '기본 왈이 + 변신 왈이 6종 (총 7종 캐릭터 구성)',
+        cautions: [
+          '모니터 해상도 및 설정에 따라 실제 인쇄 색상과 다소 차이가 있을 수 있습니다.',
+          '칼선 공정 특성상 1mm 이내의 미세한 재단 밀림은 불량에 해당하지 않습니다.',
+          '부착면의 먼지나 유분기를 닦아낸 후 부착하면 더욱 오래 유지됩니다.',
+        ],
+      };
+    }
+    if (item.id === 'goods-dog-bandana') {
+      return {
+        categoryLabel: '패브릭 · 리빙',
+        statusTag: 'NEW',
+        options: ['S (소형견 · 목둘레 ~28cm)', 'M (중형견 · 목둘레 ~38cm)', 'L (대형견 · 목둘레 ~48cm)'],
+        material: '오가닉 코튼 100%',
+        size: 'S 420×190 / M 520×230 / L 620×270 mm',
+        composition: '왈이 반려동물 스카프 1매',
+        cautions: [
+          '모니터 해상도 및 설정에 따라 실제 원단 색상과 다소 차이가 있을 수 있습니다.',
+          '봉제 제품 특성상 측정 방법에 따라 10~20mm 오차가 있을 수 있습니다.',
+          '반려견의 목둘레보다 손가락 2마디 정도 여유 있게 착용해 주시고, 미온수 손세탁을 권장합니다.',
+        ],
+      };
+    }
+    if (item.isFullSet) {
+      return {
+        categoryLabel: '아크릴 키링',
+        statusTag: 'SET 20%',
+        options: ['7종 풀세트 (기본 + 변신 왈이 6종)'],
+        material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
+        size: '개당 약 55 × 55 mm (캐릭터별 상이)',
+        composition: '기본 왈이 + 구마·오리·꼬꼬·연어·음메·황태왈이 총 7종 + 기프트 박스',
+        cautions: [
+          '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
+          '아크릴 양면에 스크래치 방지용 투명 보호필름이 부착되어 있으니 제거 후 사용해 주세요.',
+          '아크릴 커팅 및 화이트 인쇄 공정상 1mm 이내의 미세한 밀림·기포는 교환/반품 사유에 해당하지 않습니다.',
+        ],
+      };
+    }
+    return {
+      categoryLabel: '아크릴 키링',
+      statusTag: item.id === 'goods-keyring-basic' ? 'BEST' : 'NEW',
+      options: [`${item.name} (D링 고리 포함)`],
+      material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
+      size: '약 55 × 55 mm (두께 3mm)',
+      composition: `${item.name} 1개 + D링 고리`,
+      cautions: [
+        '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
+        '아크릴 양면에 스크래치 방지용 투명 보호필름이 부착되어 있으니 제거 후 사용해 주세요.',
+        '아크릴 커팅 및 화이트 인쇄 공정상 1mm 이내의 미세한 밀림·기포는 교환/반품 사유에 해당하지 않습니다.',
+      ],
+    };
+  }
+
+  function renderGoodsDetail(goodsId) {
+    const item = findGoodsItem(goodsId);
+    const spec = getGoodsMetaSpec(item);
+    const reviewCount = (item.reviews.match(/리뷰\s*(\d+)/) || [])[1] || '0';
+    const relatedKeyrings = OFFICIAL_GOODS_KEYRINGS.filter((g) => g.id !== item.id).slice(0, 4);
+
+    return `
+      <div class="gpdp-page" data-gpdp-id="${item.id}">
+        <div class="container gpdp-wrap">
+          <!-- PixelStore-style Right-Aligned Breadcrumb -->
+          <nav class="gpdp-breadcrumb" aria-label="현재 위치">
+            <a href="#home">홈</a>
+            <span>/</span>
+            <a href="#goods">OFFICIAL GOODS</a>
+            <span>/</span>
+            <strong>${spec.categoryLabel}</strong>
+          </nav>
+
+          <!-- Top 2-Column Hero & Buy Box (PixelStore .detailArea) -->
+          <section class="gpdp-detail-area">
+            <!-- Left Square Gallery -->
+            <div class="gpdp-img-area">
+              <div class="gpdp-main-box ${item.isDark ? 'is-dark' : ''}" style="background:${item.bg};">
+                <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
+                ${
+                  item.isFullSet || item.isStickerSet
+                    ? `<div class="gpdp-main-grid">
+                        ${(
+                          item.setImages || [
+                            'assets/wali-about.png',
+                            'assets/walis/wali-sweetpotato.png',
+                            'assets/walis/wali-duck.png',
+                            'assets/walis/wali-chicken.png',
+                            'assets/walis/wali-salmon.png',
+                            'assets/walis/wali-beef.png',
+                            'assets/walis/wali-pollack.png',
+                          ]
+                        )
+                          .map((src) => `<img src="${src}" alt="" decoding="async" />`)
+                          .join('')}
+                      </div>`
+                    : `<img class="gpdp-main-img" src="${item.image}" alt="${item.name}" decoding="async" />`
+                }
+                <span class="gpdp-main-caption">${item.sub}</span>
+              </div>
+            </div>
+
+            <!-- Right Buy Box -->
+            <aside class="gpdp-info-area" aria-label="굿즈 구매 정보">
+              <a href="#support" class="gpdp-kakao-bar">
+                <span class="gpdp-kakao-left">
+                  <span class="gpdp-kakao-badge">Ch</span>
+                  <span>디어퍼스트 카카오채널 문의하기</span>
+                </span>
+                <span class="gpdp-kakao-arrow">›</span>
+              </a>
+
+              <div class="gpdp-head-block">
+                <span class="gpdp-status-tag">${spec.statusTag}</span>
+                <h1 class="gpdp-title">${item.name}</h1>
+                <p class="gpdp-subtitle">${item.desc}</p>
+              </div>
+
+              <div class="gpdp-price-block">
+                <span class="gpdp-field-label">판매가</span>
+                <strong class="gpdp-price-val">${won(item.price)}원</strong>
+              </div>
+
+              <div class="gpdp-option-block">
+                <label class="gpdp-field-label" for="gpdpOptionSelect">상품옵션</label>
+                <select id="gpdpOptionSelect" class="gpdp-select">
+                  <option value="">- [필수] 상품옵션 선택 -</option>
+                  ${spec.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+                </select>
+                <p class="gpdp-opt-helper">(최소주문수량 1개 이상)</p>
+              </div>
+
+              <!-- Selected Option Rows (PixelStore #totalProducts) -->
+              <div class="gpdp-selected-list" id="gpdpSelectedList"></div>
+
+              <!-- TOTAL Row -->
+              <div class="gpdp-total-row">
+                <span class="gpdp-total-label">TOTAL</span>
+                <div class="gpdp-total-right">
+                  <strong id="gpdpTotalPrice">${won(item.price)}원</strong>
+                  <span id="gpdpTotalQty">(1개)</span>
+                </div>
+              </div>
+
+              <!-- 4-Button Horizontal CTA Row (PixelStore style) -->
+              <div class="gpdp-cta-row">
+                <button type="button" class="gpdp-btn gpdp-btn--primary" id="gpdpBuyBtn">구매하기</button>
+                <button type="button" class="gpdp-btn gpdp-btn--outline" id="gpdpCartBtn">장바구니</button>
+                <button type="button" class="gpdp-btn gpdp-btn--outline" id="gpdpWishBtn">찜하기</button>
+                <button type="button" class="gpdp-btn gpdp-btn--outline" id="gpdpCopyBtn">URL 복사</button>
+              </div>
+            </aside>
+          </section>
+
+          <!-- Mid-Page 4-Tab Bar (PixelStore #tabProduct: Detail / Review / Q&A / Return & Delivery) -->
+          <nav class="gpdp-tabs" role="tablist" aria-label="굿즈 상세 탭">
+            <button type="button" class="gpdp-tab is-active" data-gpdp-tab="detail" role="tab" aria-selected="true">Detail</button>
+            <button type="button" class="gpdp-tab" data-gpdp-tab="review" role="tab" aria-selected="false">
+              Review <span class="gpdp-tab-badge">${reviewCount}</span>
+            </button>
+            <button type="button" class="gpdp-tab" data-gpdp-tab="qna" role="tab" aria-selected="false">
+              Q&amp;A <span class="gpdp-tab-badge">0</span>
+            </button>
+            <button type="button" class="gpdp-tab" data-gpdp-tab="delivery" role="tab" aria-selected="false">Return &amp; Delivery</button>
+          </nav>
+
+          <!-- Tab Panels -->
+          <div class="gpdp-panels">
+            <!-- 01 / Detail Panel (Centered 760px Character Goods Detail Stack) -->
+            <section class="gpdp-panel" data-gpdp-panel="detail">
+              <div class="gpdp-detail-canvas">
+                <!-- Key Visual Banner -->
+                <div class="gpdp-kv-banner">
+                  <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
+                  <h2 class="gpdp-kv-title">${item.name}</h2>
+                  <p class="gpdp-kv-desc">${item.desc}</p>
+                  <div class="gpdp-kv-visual" style="background:${item.bg};">
+                    ${
+                      item.isFullSet || item.isStickerSet
+                        ? `<div class="gpdp-kv-grid">
+                            ${(
+                              item.setImages || [
+                                'assets/wali-about.png',
+                                'assets/walis/wali-sweetpotato.png',
+                                'assets/walis/wali-duck.png',
+                                'assets/walis/wali-chicken.png',
+                                'assets/walis/wali-salmon.png',
+                                'assets/walis/wali-beef.png',
+                                'assets/walis/wali-pollack.png',
+                              ]
+                            )
+                              .map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`)
+                              .join('')}
+                          </div>`
+                        : `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
+                    }
+                  </div>
+                </div>
+
+                <!-- PRODUCT INFO Table (PixelStore Minimalist Horizontal-Rule Style) -->
+                <div class="gpdp-spec-section">
+                  <h3 class="gpdp-section-accent">PRODUCT INFO</h3>
+                  <table class="gpdp-spec-table">
+                    <tbody>
+                      <tr>
+                        <th>상품명</th>
+                        <td>${item.name}</td>
+                      </tr>
+                      <tr>
+                        <th>소재</th>
+                        <td>${spec.material}</td>
+                      </tr>
+                      <tr>
+                        <th>사이즈 (가로×세로 mm)</th>
+                        <td>${spec.size}</td>
+                      </tr>
+                      <tr>
+                        <th>구성</th>
+                        <td>${spec.composition}</td>
+                      </tr>
+                      <tr>
+                        <th>원산지</th>
+                        <td>대한민국</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="gpdp-spec-note">※ 측정하는 방법에 따라 1~3mm 오차가 있을 수 있습니다.</p>
+                </div>
+
+                <!-- Caution Notices (제품 구매시 유의사항) -->
+                <div class="gpdp-caution-section">
+                  <h3 class="gpdp-section-accent">제품 구매시 유의사항</h3>
+                  <ul class="gpdp-caution-list">
+                    ${spec.cautions.map((c) => `<li>${c}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <!-- Inline Delivery & Exchange Summary -->
+                <div class="gpdp-inline-policy">
+                  <div class="gpdp-inline-policy-block">
+                    <h4>배송 안내</h4>
+                    <p>※ 평일 오후 2시 이전 결제 완료 건은 당일 출고되며, 평균 1~3일 이내 수령 가능합니다.</p>
+                    <p>※ 기본 배송비는 3,000원이며, 30,000원 이상 구매 시 무료배송 혜택이 적용됩니다.</p>
+                  </div>
+                  <div class="gpdp-inline-policy-block">
+                    <h4>교환 및 환불 규정</h4>
+                    <p>※ 상품 수령일로부터 7일 이내 미개봉·미사용 상태에 한해 교환 및 반품 신청이 가능합니다.</p>
+                    <p>※ 제품 불량 또는 오배송의 경우 수령 후 30일 이내 무료로 교환/환불 처리해 드립니다.</p>
+                  </div>
+                  <div class="gpdp-canvas-foot">DEAR FIRST</div>
+                </div>
+              </div>
+
+              <!-- Other Wali Goods Strip -->
+              <div class="gpdp-more-goods">
+                <div class="gpdp-more-head">
+                  <h3>다른 왈이 굿즈 함께 보기</h3>
+                  <a href="#goods">전체 굿즈 보기 →</a>
+                </div>
+                <div class="gpdp-more-grid">
+                  ${relatedKeyrings
+                    .map(
+                      (r) => `
+                    <a href="#goods/${r.id}" class="gpdp-more-card">
+                      <div class="gpdp-more-thumb" style="background:${r.bg};">
+                        <img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />
+                      </div>
+                      <strong>${r.name}</strong>
+                      <span>${won(r.price)}원</span>
+                    </a>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </section>
+
+            <!-- 02 / Review Panel -->
+            <section class="gpdp-panel" data-gpdp-panel="review" hidden>
+              <div class="gpdp-board-wrap">
+                <div class="gpdp-board-head">
+                  <h3>REVIEW <span>(${reviewCount})</span></h3>
+                  <div class="gpdp-board-btns">
+                    <button type="button" class="gpdp-board-btn" data-toast="전체 리뷰 목록을 보고 있습니다.">LIST</button>
+                    <button type="button" class="gpdp-board-btn gpdp-board-btn--dark" data-toast="리뷰 작성은 구매 확정 후 가능합니다.">WRITE</button>
+                  </div>
+                </div>
+                <div class="gpdp-board-list">
+                  <div class="gpdp-board-row">
+                    <span class="gpdp-board-stars">★★★★★</span>
+                    <strong class="gpdp-board-title">실물이 훨씬 귀엽고 퀄리티가 너무 좋아요!</strong>
+                    <span class="gpdp-board-meta">김*아 · 2026.12.14</span>
+                  </div>
+                  <div class="gpdp-board-row">
+                    <span class="gpdp-board-stars">★★★★★</span>
+                    <strong class="gpdp-board-title">산책 가방에 달고 다니는데 다들 어디서 샀냐고 물어봐요</strong>
+                    <span class="gpdp-board-meta">박*유 · 2026.12.11</span>
+                  </div>
+                  <div class="gpdp-board-row">
+                    <span class="gpdp-board-stars">★★★★★</span>
+                    <strong class="gpdp-board-title">보호필름 떼니까 투명하고 선명해서 7종 다 모으고 싶어요</strong>
+                    <span class="gpdp-board-meta">이*현 · 2026.12.08</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 / Q&A Panel -->
+            <section class="gpdp-panel" data-gpdp-panel="qna" hidden>
+              <div class="gpdp-board-wrap">
+                <div class="gpdp-board-head">
+                  <h3>Q&amp;A <span>(0)</span></h3>
+                  <div class="gpdp-board-btns">
+                    <button type="button" class="gpdp-board-btn" data-toast="전체 Q&A 목록입니다.">LIST</button>
+                    <a href="#support" class="gpdp-board-btn gpdp-board-btn--dark">WRITE</a>
+                  </div>
+                </div>
+                <div class="gpdp-board-empty">게시물이 없습니다.</div>
+              </div>
+            </section>
+
+            <!-- 04 / Return & Delivery Panel (PixelStore #prdInfo Style) -->
+            <section class="gpdp-panel" data-gpdp-panel="delivery" hidden>
+              <div class="gpdp-policy-wrap">
+                <div class="gpdp-policy-box">
+                  <h4>PAYMENT INFO</h4>
+                  <p>고액결제의 경우 안전을 위해 카드사에서 확인전화를 드릴 수 있습니다. 무통장 입금은 주문 시 입력한 입금자명과 실제 입금자명이 일치해야 하며, <mark>7일 이내 미입금 시 주문이 자동 취소</mark>됩니다.</p>
+                </div>
+                <div class="gpdp-policy-box">
+                  <h4>DELIVERY INFO</h4>
+                  <p><strong>배송 방법</strong> : 택배 (CJ대한통운)</p>
+                  <p><strong>배송 지역</strong> : 전국 지역</p>
+                  <p><strong>배송 비용</strong> : 3,000원 (30,000원 이상 구매 시 무료배송)</p>
+                  <p><strong>배송 기간</strong> : 평일 오후 2시 이전 결제 시 당일 출고 (평균 1일 ~ 3일 소요)</p>
+                </div>
+                <div class="gpdp-policy-box">
+                  <h4>EXCHANGE INFO</h4>
+                  <p><strong>교환 및 반품이 가능한 경우</strong> : 상품을 공급받으신 날로부터 7일 이내 미개봉·미사용 상태일 경우</p>
+                  <p><strong>교환 및 반품이 불가능한 경우</strong> : 고객님의 책임 있는 사유로 상품 및 보호필름·포장이 훼손된 경우</p>
+                  <p>※ 단순 변심에 의한 교환·반품 시 왕복 배송비(6,000원)는 고객 부담입니다.</p>
+                </div>
+                <div class="gpdp-policy-box">
+                  <h4>SERVICE INFO</h4>
+                  <p><strong>고객센터</strong> : 1644-0486 (평일 10:00 – 17:00 / 점심 12:30 – 13:30 / 주말·공휴일 휴무)</p>
+                  <p><strong>카카오톡 채널</strong> : @디어퍼스트 · <strong>이메일</strong> : contact@dearfirst.kr</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function initGoodsDetailPage(goodsId) {
+    const item = findGoodsItem(goodsId);
+    const spec = getGoodsMetaSpec(item);
+    let selectedRows = [{ opt: spec.options[0], qty: 1 }];
+    let wished = false;
+
+    const $select = document.getElementById('gpdpOptionSelect');
+    const $list = document.getElementById('gpdpSelectedList');
+    const $totalPrice = document.getElementById('gpdpTotalPrice');
+    const $totalQty = document.getElementById('gpdpTotalQty');
+    const $wishCircle = document.getElementById('gpdpWishCircle');
+    const $wishBtn = document.getElementById('gpdpWishBtn');
+
+    const renderSelected = () => {
+      if (!$list) return;
+      if (selectedRows.length === 0) {
+        $list.innerHTML = '';
+        if ($totalPrice) $totalPrice.textContent = '0원';
+        if ($totalQty) $totalQty.textContent = '(0개)';
+        return;
+      }
+      $list.innerHTML = selectedRows
+        .map(
+          (row, idx) => `
+          <div class="gpdp-sel-row">
+            <div class="gpdp-sel-name">
+              <strong>${item.name}</strong>
+              <span>${row.opt}</span>
+            </div>
+            <div class="gpdp-sel-controls">
+              <div class="gpdp-stepper">
+                <button type="button" data-gpdp-delta="${idx}:-1" aria-label="수량 감소">−</button>
+                <span>${row.qty}</span>
+                <button type="button" data-gpdp-delta="${idx}:1" aria-label="수량 증가">+</button>
+              </div>
+              <button type="button" class="gpdp-sel-remove" data-gpdp-remove="${idx}" aria-label="옵션 삭제">✕</button>
+            </div>
+            <strong class="gpdp-sel-sub">${won(item.price * row.qty)}원</strong>
+          </div>
+        `
+        )
+        .join('');
+
+      const totalQty = selectedRows.reduce((s, r) => s + r.qty, 0);
+      if ($totalPrice) $totalPrice.textContent = `${won(item.price * totalQty)}원`;
+      if ($totalQty) $totalQty.textContent = `(${totalQty}개)`;
+    };
+
+    renderSelected();
+
+    if ($select) {
+      $select.addEventListener('change', () => {
+        const val = $select.value;
+        if (!val) return;
+        const found = selectedRows.find((r) => r.opt === val);
+        if (found) found.qty += 1;
+        else selectedRows.push({ opt: val, qty: 1 });
+        $select.value = '';
+        renderSelected();
+      });
+    }
+
+    if ($list) {
+      $list.addEventListener('click', (e) => {
+        const deltaBtn = e.target.closest('[data-gpdp-delta]');
+        if (deltaBtn) {
+          const [idxStr, dStr] = deltaBtn.dataset.gpdpDelta.split(':');
+          const idx = Number(idxStr);
+          const next = selectedRows[idx].qty + Number(dStr);
+          selectedRows[idx].qty = Math.max(1, next);
+          renderSelected();
+          return;
+        }
+        const rmBtn = e.target.closest('[data-gpdp-remove]');
+        if (rmBtn) {
+          selectedRows.splice(Number(rmBtn.dataset.gpdpRemove), 1);
+          renderSelected();
+        }
+      });
+    }
+
+    const commitToCart = (openDrawer) => {
+      if (selectedRows.length === 0) {
+        showToast('필수 옵션을 먼저 선택해 주세요.');
+        return;
+      }
+      selectedRows.forEach((row) => {
+        const modeLabel = `옵션: ${row.opt}`;
+        const existing = state.cart.find((c) => c.id === item.id && c.modeLabel === modeLabel);
+        if (existing) existing.qty += row.qty;
+        else {
+          state.cart.push({
+            id: item.id,
+            name: item.name,
+            image: item.image,
+            price: item.price,
+            modeLabel,
+            qty: row.qty,
+          });
+        }
+      });
+      renderCart();
+      if (openDrawer) openCartDrawer();
+      else showToast(`"${item.name}" 장바구니에 담겼습니다.`);
+    };
+
+    const $buyBtn = document.getElementById('gpdpBuyBtn');
+    const $cartBtn = document.getElementById('gpdpCartBtn');
+    const $copyBtn = document.getElementById('gpdpCopyBtn');
+    if ($buyBtn) $buyBtn.addEventListener('click', () => commitToCart(true));
+    if ($cartBtn) $cartBtn.addEventListener('click', () => commitToCart(false));
+
+    const toggleWish = () => {
+      wished = !wished;
+      if ($wishCircle) {
+        $wishCircle.textContent = wished ? '♥' : '♡';
+        $wishCircle.classList.toggle('is-wished', wished);
+        $wishCircle.setAttribute('aria-pressed', String(wished));
+      }
+      if ($wishBtn) $wishBtn.classList.toggle('is-wished', wished);
+      showToast(wished ? '관심상품에 등록되었습니다.' : '관심상품에서 해제되었습니다.');
+    };
+    if ($wishCircle) $wishCircle.addEventListener('click', toggleWish);
+    if ($wishBtn) $wishBtn.addEventListener('click', toggleWish);
+
+    if ($copyBtn) {
+      $copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(() => {});
+        }
+        showToast('상품 URL이 복사되었습니다.');
+      });
+    }
+
+    // PixelStore-style Tab Switching (Detail / Review / Q&A / Return & Delivery)
+    const tabBtns = Array.from(document.querySelectorAll('[data-gpdp-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-gpdp-panel]'));
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.gpdpTab;
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.gpdpPanel !== key;
+        });
+      });
+    });
+  }
+
   function initGoodsPage() {
     const tabs = Array.from(document.querySelectorAll('.goods-tab'));
     const keyringSec = document.getElementById('goodsKeyringSection');
@@ -2388,9 +2923,20 @@
       });
     });
 
+    // Clicking any goods card opens its PixelStore-style detail page (#goods/:id)
+    document.querySelectorAll('[data-goods-id]').forEach((card) => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const gid = card.dataset.goodsId;
+        if (gid) window.location.hash = `goods/${encodeURIComponent(gid)}`;
+      });
+    });
+
     // Option selector chips
     document.querySelectorAll('.goods-opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const group = btn.closest('.goods-option-pills');
         if (!group) return;
         group.querySelectorAll('.goods-opt-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
@@ -2418,8 +2964,9 @@
     products: 2,
     product: 3,
     goods: 4,
-    about: 5,
-    support: 6,
+    'goods-detail': 5,
+    about: 6,
+    support: 7,
   };
 
   let transitionTimer = null;
@@ -2429,6 +2976,10 @@
     if (hash === 'bite-archive') return { route: 'bite-archive', productId: null };
     if (hash === 'products') return { route: 'products', productId: null };
     if (hash === 'goods' || hash === 'official-goods') return { route: 'goods', productId: null };
+    if (hash.startsWith('goods/')) {
+      const gid = decodeURIComponent(hash.slice('goods/'.length));
+      return { route: 'goods-detail', productId: gid };
+    }
     if (hash === 'about') return { route: 'about', productId: null };
     if (hash === 'support' || hash === 'faq') return { route: 'support', productId: null };
     if (hash.startsWith('product/')) {
@@ -2465,7 +3016,7 @@
       const isMatch =
         (target === 'bite-archive' && state.route === 'bite-archive') ||
         (target === 'products' && (state.route === 'products' || state.route === 'product')) ||
-        (target === 'goods' && state.route === 'goods') ||
+        (target === 'goods' && (state.route === 'goods' || state.route === 'goods-detail')) ||
         (target === 'about' && state.route === 'about') ||
         (target === 'support' && state.route === 'support');
       link.classList.toggle('is-active', isMatch);
@@ -2483,6 +3034,9 @@
     } else if (state.route === 'goods') {
       $app.innerHTML = renderGoods();
       initGoodsPage();
+    } else if (state.route === 'goods-detail') {
+      $app.innerHTML = renderGoodsDetail(productId);
+      initGoodsDetailPage(productId);
     } else if (state.route === 'support') {
       $app.innerHTML = renderSupport();
       initSupportPage();
