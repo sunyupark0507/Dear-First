@@ -7044,21 +7044,22 @@ img {
   white-space: nowrap;
 }
 
-/* Flat Portrait Sticker Sheet (105x150mm) in Detail Banner & Size Diagram */
+/* Flat Portrait Sticker Sheet (80x145mm) in Detail Banner & Size Diagram */
 .gpdp-kv-visual.is-flat-sheet {
-  max-width: 360px;
+  max-width: 280px;
   aspect-ratio: auto;
-  padding: 24px;
-  background: #FAF7F0 !important;
+  padding: 0;
+  background: transparent !important;
+  border-radius: 0;
 }
 
 .gpdp-kv-visual.is-flat-sheet > img {
   width: 100%;
-  max-width: 260px;
+  max-width: 280px;
   max-height: none;
   height: auto;
-  border-radius: 6px;
-  box-shadow: 0 12px 28px rgba(27, 42, 67, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.36);
 }
 
 .gpdp-size-diagram.is-portrait .gpdp-size-v-ruler {
