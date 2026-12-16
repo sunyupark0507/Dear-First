@@ -2106,18 +2106,18 @@
       statusTag: 'NEW',
       badge: 'STATIONERY · 판 스티커',
       featured: false,
-      sub: 'WALI SHEET STICKER · 7 CHARACTERS',
+      sub: 'WALI SHEET STICKER · 80×145mm',
       reviews: '리뷰 214 / 평점 5.0',
       name: '왈이 도감 판 스티커',
       desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
       price: 1500,
       hasWaliVariants: false,
-      isPhoto: true,
-      bg: '#EEF1F4',
-      image: 'assets/goods-sticker-sheet.jpg',
+      isPhoto: false,
+      bg: '#F4F7FB',
+      image: 'assets/goods-sticker-flat.jpg',
       detailImage: 'assets/goods-sticker-flat.jpg',
       isPortraitSheet: true,
-      tags: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
+      tags: ['판 스티커', '기본+변신 7종', '80×145mm'],
     },
     {
       id: 'goods-dog-bandana',
@@ -2145,6 +2145,9 @@
           <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
         </div>
       `;
+    }
+    if (item.isPortraitSheet) {
+      return `<img class="goods-sheet-card-img" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
     }
     if (item.isPhoto) {
       return `<img class="goods-photo-cover" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
@@ -2380,7 +2383,7 @@
                     ? `<div class="gpdp-main-grid">
                         ${variantList.map((v) => `<img src="${v.image}" alt="" decoding="async" />`).join('')}
                       </div>`
-                    : `<img class="${item.isPhoto ? 'gpdp-main-photo' : 'gpdp-main-img'}" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
+                    : `<img class="${item.isPortraitSheet ? 'gpdp-main-sheet' : item.isPhoto ? 'gpdp-main-photo' : 'gpdp-main-img'}" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
                 }
                 ${item.isPhoto ? '' : `<span class="gpdp-main-caption" id="gpdpMainCaption">${item.sub}</span>`}
               </div>
