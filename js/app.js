@@ -2044,21 +2044,21 @@
      WEB 05: OFFICIAL GOODS PAGE (4종 굿즈 · 키링/핸드타올 7종 왈이 옵션 선택)
      ------------------------------------------------------------------------ */
   const WALI_CHARACTER_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/keyrings/keyring-basic.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-sweetpotato.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-duck.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-chicken.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-salmon.png', sizeW: '57mm', sizeH: '50mm', isWide: true },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-beef.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-pollack.png', sizeW: '57mm', sizeH: '50mm', isWide: true },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FAF7F0', image: 'assets/keyrings/mockup-basic.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-sweetpotato.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-duck.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-chicken.jpg', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/mockup-salmon.jpg', isPhotoMockup: true, sizeW: '57mm', sizeH: '50mm', isWide: true },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/keyring-beef.png', isPhotoMockup: false, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FAF7F0', image: 'assets/keyrings/keyring-pollack.png', isPhotoMockup: false, sizeW: '57mm', sizeH: '50mm', isWide: true },
   ];
 
   const HAND_TOWEL_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/towels/mockup-basic.jpg' },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-sweetpotato.jpg' },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-duck.jpg?v=2' },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-salmon.jpg?v=2' },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-beef.jpg' },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FAF7F0', image: 'assets/towels/mockup-basic.jpg' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-sweetpotato.jpg' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-duck.jpg?v=2' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-salmon.jpg?v=2' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-beef.jpg' },
   ];
 
   const OFFICIAL_GOODS_ITEMS = [
@@ -2078,8 +2078,8 @@
       isKeyringMockup: true,
       isKeyringDualSize: true,
       variants: WALI_CHARACTER_VARIANTS,
-      bg: '#FFFFFF',
-      image: 'assets/keyrings/keyring-basic.png',
+      bg: '#FAF7F0',
+      image: 'assets/keyrings/mockup-basic.jpg',
       tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '50×50 / 57×50mm'],
     },
     {
@@ -2097,7 +2097,7 @@
       hasWaliVariants: true,
       isTowelMockup: true,
       variants: HAND_TOWEL_VARIANTS,
-      bg: '#FFFFFF',
+      bg: '#FAF7F0',
       image: 'assets/towels/mockup-basic.jpg',
       tags: ['기본 왈이 6,000원', '변신 4종 +1,000원', '초극세사 · 205×205mm'],
     },
@@ -2115,7 +2115,7 @@
       price: 1500,
       hasWaliVariants: false,
       isPhoto: false,
-      bg: '#F4F7FB',
+      bg: '#FAF7F0',
       image: 'assets/goods-sticker-flat.jpg',
       detailImage: 'assets/goods-sticker-flat.jpg',
       isPortraitSheet: true,
@@ -2135,13 +2135,20 @@
       price: 15000,
       hasWaliVariants: false,
       isScarfMockup: true,
-      bg: '#FFFFFF',
+      bg: '#FAF7F0',
       image: 'assets/wali-about.png',
       tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
 
-  function renderKeyringMockup(imgSrc, altText = '', sizeClass = 'acrylic-mockup--card', imgId = '') {
+  function renderKeyringMockup(imgSrc, altText = '', sizeClass = 'acrylic-mockup--card', imgId = '', isPhotoMockup = false) {
+    if (isPhotoMockup || String(imgSrc).includes('mockup-')) {
+      return `
+        <div class="acrylic-photo-wrap ${sizeClass}">
+          <img ${imgId ? `id="${imgId}"` : ''} class="acrylic-photo-img" src="${imgSrc}" alt="${altText}" loading="lazy" decoding="async" />
+        </div>
+      `;
+    }
     return `
       <div class="acrylic-mockup ${sizeClass}">
         <svg class="acrylic-mockup__clasp" viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
