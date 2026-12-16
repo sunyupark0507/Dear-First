@@ -2044,13 +2044,13 @@
      WEB 05: OFFICIAL GOODS PAGE (4종 굿즈 · 키링/핸드타올 7종 왈이 옵션 선택)
      ------------------------------------------------------------------------ */
   const WALI_CHARACTER_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F5F2EA', image: 'assets/keyrings/keyring-basic.png', sizeW: '50mm', sizeH: '50mm' },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFF099', image: 'assets/keyrings/keyring-sweetpotato.png', sizeW: '50mm', sizeH: '50mm' },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#A8D4F8', image: 'assets/keyrings/keyring-duck.png', sizeW: '50mm', sizeH: '50mm' },
-    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#EFECE4', image: 'assets/keyrings/keyring-chicken.png', sizeW: '50mm', sizeH: '50mm' },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FDE4C8', image: 'assets/keyrings/keyring-salmon.png', sizeW: '57mm', sizeH: '50mm' },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#D7E7FA', image: 'assets/keyrings/keyring-beef.png', sizeW: '50mm', sizeH: '50mm' },
-    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#F2F4F8', image: 'assets/keyrings/keyring-pollack.png', sizeW: '57mm', sizeH: '50mm' },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/keyrings/keyring-basic.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-sweetpotato.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-duck.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-chicken.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-salmon.png', sizeW: '57mm', sizeH: '50mm', isWide: true },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-beef.png', sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/keyring-pollack.png', sizeW: '57mm', sizeH: '50mm', isWide: true },
   ];
 
   const HAND_TOWEL_VARIANTS = [
@@ -2075,9 +2075,10 @@
       desc: '기본 왈이부터 변신 왈이 6종까지 옵션으로 골라 담는 양면 투명 아크릴 키링 (D링 고리 포함)',
       price: 4000,
       hasWaliVariants: true,
+      isKeyringMockup: true,
       isKeyringDualSize: true,
       variants: WALI_CHARACTER_VARIANTS,
-      bg: '#F5F2EA',
+      bg: '#FFFFFF',
       image: 'assets/keyrings/keyring-basic.png',
       tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '50×50 / 57×50mm'],
     },
@@ -2140,30 +2141,59 @@
     },
   ];
 
+  function renderKeyringMockup(imgSrc, altText = '', sizeClass = 'acrylic-mockup--card', imgId = '') {
+    return `
+      <div class="acrylic-mockup ${sizeClass}">
+        <svg class="acrylic-mockup__clasp" viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="48" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ECEFF4"/>
+              <stop offset="45%" stop-color="#AEB6C2"/>
+              <stop offset="100%" stop-color="#D8DDE6"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 22 C12 10 36 10 36 22 L36 30 C36 35 32 38 24 38 C16 38 12 35 12 30 Z" stroke="url(#metalGrad)" stroke-width="4.5" fill="none"/>
+          <line x1="12" y1="22" x2="36" y2="22" stroke="#8F98A6" stroke-width="2.5"/>
+          <rect x="20" y="37" width="8" height="9" rx="3" fill="url(#metalGrad)" stroke="#8F98A6" stroke-width="1.2"/>
+          <circle cx="24" cy="52" r="7" stroke="url(#metalGrad)" stroke-width="3.2" fill="none"/>
+        </svg>
+        <div class="acrylic-mockup__charm">
+          <span class="acrylic-mockup__hole" aria-hidden="true"></span>
+          <img ${imgId ? `id="${imgId}"` : ''} src="${imgSrc}" alt="${altText}" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    `;
+  }
+
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <svg class="scarf-mockup__svg" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="scarf-mockup__svg" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <filter id="scarfShadow" x="-8%" y="-10%" width="116%" height="130%">
-              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1B2A43" flood-opacity="0.13" />
+            <linearGradient id="scarfFabric" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E6F5FE"/>
+              <stop offset="55%" stop-color="#D7EEFC"/>
+              <stop offset="100%" stop-color="#CBE7FA"/>
+            </linearGradient>
+            <filter id="scarfShadow" x="-8%" y="-10%" width="116%" height="135%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1B2A43" flood-opacity="0.14" />
             </filter>
           </defs>
           <polygon
-            points="18,16 622,16 320,188"
-            fill="#DFF1FC"
+            points="18,18 622,18 320,214"
+            fill="url(#scarfFabric)"
             stroke="#F4D348"
-            stroke-width="7"
+            stroke-width="8"
             stroke-linejoin="round"
             filter="url(#scarfShadow)"
           />
           <polygon
-            points="26,21 614,21 320,181"
+            points="28,24 612,24 320,205"
             fill="none"
-            stroke="#E7C22E"
-            stroke-width="1.4"
+            stroke="#E5BE24"
+            stroke-width="1.5"
             stroke-dasharray="4 3"
-            opacity="0.7"
+            opacity="0.75"
           />
         </svg>
         <div class="scarf-mockup__art">
@@ -2175,6 +2205,9 @@
   }
 
   function renderGoodsCardVisual(item) {
+    if (item.isKeyringMockup) {
+      return renderKeyringMockup(item.image, item.name, 'acrylic-mockup--card');
+    }
     if (item.isScarfMockup) {
       return renderScarfMockup('scarf-mockup--card');
     }
@@ -2409,7 +2442,9 @@
               <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:${item.bg};">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
                 ${
-                  item.isScarfMockup
+                  item.isKeyringMockup
+                    ? renderKeyringMockup(item.image, item.name, 'acrylic-mockup--hero', 'gpdpMainImg')
+                    : item.isScarfMockup
                     ? renderScarfMockup('scarf-mockup--hero')
                     : item.isTowelMockup
                     ? `<div class="towel-mockup towel-mockup--hero">
@@ -2525,9 +2560,11 @@
                       <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
                       <h2 class="gpdp-kv-title">${item.name}</h2>
                       <p class="gpdp-kv-desc">${item.desc}</p>
-                      <div class="gpdp-kv-visual ${item.isScarfMockup ? 'is-scarf-kv' : item.isTowelMockup ? 'is-towel-kv' : item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
+                      <div class="gpdp-kv-visual ${item.isKeyringMockup ? 'is-keyring-kv' : item.isScarfMockup ? 'is-scarf-kv' : item.isTowelMockup ? 'is-towel-kv' : item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
                         ${
-                          item.isScarfMockup
+                          item.isKeyringMockup
+                            ? renderKeyringMockup(item.image, item.name, 'acrylic-mockup--kv')
+                            : item.isScarfMockup
                             ? renderScarfMockup('scarf-mockup--kv')
                             : item.isTowelMockup
                             ? `<div class="towel-mockup towel-mockup--kv">
@@ -2552,7 +2589,9 @@
                             <div class="gpdp-lineup-card">
                               <div class="gpdp-lineup-thumb" style="background:${v.bg};">
                                 ${
-                                  item.isTowelMockup
+                                  item.isKeyringMockup
+                                    ? renderKeyringMockup(v.image, v.label, 'acrylic-mockup--mini')
+                                    : item.isTowelMockup
                                     ? `<div class="towel-mockup towel-mockup--mini"><img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" /></div>`
                                     : `<img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />`
                                 }
@@ -2572,43 +2611,29 @@
                   <h3 class="gpdp-size-title">PRODUCT SIZE</h3>
                   ${
                     item.isKeyringDualSize
-                      ? `<div class="gpdp-size-dual">
-                          <div class="gpdp-size-dual-item">
-                            <span class="gpdp-size-dual-label">기본 · 구마 · 오리 · 꼬꼬 · 음메왈이</span>
-                            <div class="gpdp-size-diagram">
-                              <div class="gpdp-size-v-ruler">
-                                <span class="gpdp-size-val">50mm</span>
-                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
-                              </div>
-                              <div class="gpdp-size-center">
-                                <div class="gpdp-size-figure">
-                                  <img src="assets/keyrings/keyring-basic.png" alt="기본 왈이 키링 50x50mm" loading="lazy" decoding="async" />
+                      ? `<div class="gpdp-size-all-keyrings">
+                          ${WALI_CHARACTER_VARIANTS.map(
+                            (v) => `
+                            <div class="gpdp-size-dual-item">
+                              <span class="gpdp-size-dual-label">${v.label}</span>
+                              <div class="gpdp-size-diagram ${v.isWide ? 'is-wide-keyring' : ''}">
+                                <div class="gpdp-size-v-ruler">
+                                  <span class="gpdp-size-val">${v.sizeH}</span>
+                                  <span class="gpdp-size-v-line" aria-hidden="true"></span>
                                 </div>
-                                <div class="gpdp-size-h-ruler">
-                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
-                                  <span class="gpdp-size-val">50mm</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="gpdp-size-dual-item">
-                            <span class="gpdp-size-dual-label">황태왈이 · 연어왈이</span>
-                            <div class="gpdp-size-diagram is-wide-keyring">
-                              <div class="gpdp-size-v-ruler">
-                                <span class="gpdp-size-val">50mm</span>
-                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
-                              </div>
-                              <div class="gpdp-size-center">
-                                <div class="gpdp-size-figure is-wide-keyring">
-                                  <img src="assets/keyrings/keyring-pollack.png" alt="황태왈이·연어왈이 키링 57x50mm" loading="lazy" decoding="async" />
-                                </div>
-                                <div class="gpdp-size-h-ruler">
-                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
-                                  <span class="gpdp-size-val">57mm</span>
+                                <div class="gpdp-size-center">
+                                  <div class="gpdp-size-figure ${v.isWide ? 'is-wide-keyring' : ''}">
+                                    ${renderKeyringMockup(v.image, `${v.label} 키링 ${v.sizeW}×${v.sizeH}`, 'acrylic-mockup--size')}
+                                  </div>
+                                  <div class="gpdp-size-h-ruler">
+                                    <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                    <span class="gpdp-size-val">${v.sizeW}</span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
+                          `
+                          ).join('')}
                         </div>`
                       : item.isScarfMockup
                       ? `<div class="gpdp-scarf-sizes">
@@ -2768,7 +2793,9 @@
                     <a href="#goods/${r.id}" class="gpdp-more-card">
                       <div class="gpdp-more-thumb ${r.isPhoto ? 'is-photo' : ''}" style="background:${r.bg};">
                         ${
-                          r.isScarfMockup
+                          r.isKeyringMockup
+                            ? renderKeyringMockup(r.image, r.name, 'acrylic-mockup--mini')
+                            : r.isScarfMockup
                             ? renderScarfMockup('scarf-mockup--mini')
                             : r.isTowelMockup
                             ? `<div class="towel-mockup towel-mockup--mini"><img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" /></div>`

@@ -5591,6 +5591,7 @@ img {
   justify-content: center;
   padding: 28px 24px 36px;
   margin-bottom: 14px;
+  border: 1px solid rgba(27, 42, 67, 0.07);
 }
 
 .goods-card__badge {
@@ -5906,6 +5907,7 @@ img {
   justify-content: center;
   padding: 48px;
   overflow: hidden;
+  border: 1px solid rgba(27, 42, 67, 0.08);
 }
 
 .gpdp-wish-circle {
@@ -6716,7 +6718,7 @@ img {
   gap: 4px;
   padding: 8px 4px 6px;
   border-radius: 10px;
-  border: 1.5px solid transparent;
+  border: 1.5px solid rgba(27, 42, 67, 0.08);
   transition: border-color var(--transition), transform var(--transition);
 }
 
@@ -7196,7 +7198,7 @@ img {
 .scarf-mockup {
   position: relative;
   width: 100%;
-  aspect-ratio: 640 / 210;
+  aspect-ratio: 640 / 240;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7216,27 +7218,123 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
   pointer-events: none;
 }
 
 .scarf-mockup__art img {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
 }
 
 .scarf-mockup__word {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   color: var(--ink-navy);
   letter-spacing: 0.02em;
 }
 
 .scarf-mockup--card {
-  max-width: 264px;
+  max-width: 286px;
   transition: transform 0.24s ease;
+}
+
+/* Acrylic Keyring Charm Mockup (Silver D-Ring Clasp + Clear Die-Cut Outline + Shadow) */
+.acrylic-mockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.acrylic-mockup__clasp {
+  width: 26px;
+  height: 34px;
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(27, 42, 67, 0.18));
+}
+
+.acrylic-mockup__charm {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.acrylic-mockup__hole {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(200, 212, 228, 0.9);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95);
+  z-index: 1;
+}
+
+.acrylic-mockup__charm img {
+  display: block;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 1px #ffffff)
+    drop-shadow(0 0 3px #ffffff)
+    drop-shadow(0 0 4px rgba(196, 208, 224, 0.85))
+    drop-shadow(0 10px 16px rgba(27, 42, 67, 0.16));
+  transition: transform 0.24s ease;
+}
+
+.goods-card:hover .acrylic-mockup__charm img {
+  transform: translateY(-4px);
+}
+
+.acrylic-mockup--card .acrylic-mockup__clasp { width: 24px; height: 32px; }
+.acrylic-mockup--card .acrylic-mockup__charm img { max-width: 142px; max-height: 142px; }
+
+.acrylic-mockup--hero .acrylic-mockup__clasp { width: 42px; height: 56px; margin-bottom: -10px; }
+.acrylic-mockup--hero .acrylic-mockup__hole { width: 14px; height: 14px; }
+.acrylic-mockup--hero .acrylic-mockup__charm img { max-width: 300px; max-height: 300px; }
+
+.acrylic-mockup--kv .acrylic-mockup__clasp { width: 34px; height: 46px; margin-bottom: -8px; }
+.acrylic-mockup--kv .acrylic-mockup__charm img { max-width: 220px; max-height: 220px; }
+
+.acrylic-mockup--mini .acrylic-mockup__clasp { width: 18px; height: 24px; margin-bottom: -4px; }
+.acrylic-mockup--mini .acrylic-mockup__hole { width: 7px; height: 7px; }
+.acrylic-mockup--mini .acrylic-mockup__charm img { max-width: 96px; max-height: 96px; }
+
+.acrylic-mockup--size .acrylic-mockup__clasp { width: 22px; height: 28px; margin-bottom: -5px; }
+.acrylic-mockup--size .acrylic-mockup__charm img { max-width: 148px; max-height: 148px; }
+
+.gpdp-kv-visual.is-keyring-kv {
+  background: transparent !important;
+  padding: 8px 0;
+  aspect-ratio: auto;
+}
+
+/* All 7 Keyrings Individual Size Diagrams Grid */
+.gpdp-size-all-keyrings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px 44px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.gpdp-size-all-keyrings .gpdp-size-dual-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  .gpdp-size-all-keyrings {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
 }
 
 .goods-card:hover .scarf-mockup--card {
