@@ -2101,9 +2101,9 @@
       desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
       price: 1500,
       hasWaliVariants: false,
-      isStickerSet: true,
-      bg: '#A8D4F8',
-      image: 'assets/walis/wali-sweetpotato.png',
+      isPhoto: true,
+      bg: '#EEF1F4',
+      image: 'assets/goods-sticker-sheet.jpg',
       tags: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
     },
     {
@@ -2126,6 +2126,9 @@
   ];
 
   function renderGoodsCardVisual(item) {
+    if (item.isPhoto) {
+      return `<img class="goods-photo-cover" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
+    }
     if (item.isStickerSet) {
       return `
         <div class="goods-fullset-grid">
@@ -2336,16 +2339,16 @@
           <section class="gpdp-detail-area">
             <!-- Left Square Gallery -->
             <div class="gpdp-img-area">
-              <div class="gpdp-main-box" id="gpdpMainBox" style="background:${item.bg};">
+              <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:${item.bg};">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
                 ${
                   item.isStickerSet
                     ? `<div class="gpdp-main-grid">
                         ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" decoding="async" />`).join('')}
                       </div>`
-                    : `<img class="gpdp-main-img" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
+                    : `<img class="${item.isPhoto ? 'gpdp-main-photo' : 'gpdp-main-img'}" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
                 }
-                <span class="gpdp-main-caption" id="gpdpMainCaption">${item.sub}</span>
+                ${item.isPhoto ? '' : `<span class="gpdp-main-caption" id="gpdpMainCaption">${item.sub}</span>`}
               </div>
 
               ${
@@ -2439,24 +2442,26 @@
 
           <!-- Tab Panels -->
           <div class="gpdp-panels">
-            <!-- 01 / Detail Panel (Centered 760px Character Goods Detail Stack) -->
+            <!-- 01 / Detail Panel (Centered 760px Character Goods Detail Stack + Olive Young-style Expand/Collapse) -->
             <section class="gpdp-panel" data-gpdp-panel="detail">
-              <div class="gpdp-detail-canvas">
-                <!-- Key Visual Banner -->
-                <div class="gpdp-kv-banner">
-                  <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
-                  <h2 class="gpdp-kv-title">${item.name}</h2>
-                  <p class="gpdp-kv-desc">${item.desc}</p>
-                  <div class="gpdp-kv-visual" style="background:${item.bg};">
-                    ${
-                      item.isStickerSet
-                        ? `<div class="gpdp-kv-grid">
-                            ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
-                          </div>`
-                        : `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
-                    }
-                  </div>
-                </div>
+              <div class="gpdp-collapsible" id="gpdpDetailCollapsible">
+                <div class="gpdp-collapsible__inner">
+                  <div class="gpdp-detail-canvas">
+                    <!-- Key Visual Banner -->
+                    <div class="gpdp-kv-banner">
+                      <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
+                      <h2 class="gpdp-kv-title">${item.name}</h2>
+                      <p class="gpdp-kv-desc">${item.desc}</p>
+                      <div class="gpdp-kv-visual ${item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
+                        ${
+                          item.isStickerSet
+                            ? `<div class="gpdp-kv-grid">
+                                ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
+                              </div>`
+                            : `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
+                        }
+                      </div>
+                    </div>
 
                 ${
                   item.hasWaliVariants
@@ -2532,6 +2537,15 @@
                   <div class="gpdp-canvas-foot">DEAR FIRST</div>
                 </div>
               </div>
+                </div>
+                <div class="gpdp-collapsible__fade" aria-hidden="true"></div>
+              </div>
+              <div class="gpdp-expand-bar">
+                <button type="button" class="gpdp-expand-btn" id="gpdpExpandBtn" aria-expanded="false">
+                  <span>상품설명 더보기</span>
+                  <svg class="gpdp-expand-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
 
               <!-- Other Wali Goods Strip -->
               <div class="gpdp-more-goods">
@@ -2544,7 +2558,7 @@
                     .map(
                       (r) => `
                     <a href="#goods/${r.id}" class="gpdp-more-card">
-                      <div class="gpdp-more-thumb" style="background:${r.bg};">
+                      <div class="gpdp-more-thumb ${r.isPhoto ? 'is-photo' : ''}" style="background:${r.bg};">
                         <img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />
                       </div>
                       <strong>${r.name}</strong>
@@ -2826,6 +2840,25 @@
         });
       });
     });
+
+    // Goods Detail Expand / Collapse ("상품설명 더보기 ∨")
+    const expandBtn = document.getElementById('gpdpExpandBtn');
+    const collapsible = document.getElementById('gpdpDetailCollapsible');
+    if (expandBtn && collapsible) {
+      expandBtn.addEventListener('click', () => {
+        const willExpand = !collapsible.classList.contains('is-expanded');
+        collapsible.classList.toggle('is-expanded', willExpand);
+        expandBtn.classList.toggle('is-expanded', willExpand);
+        expandBtn.setAttribute('aria-expanded', String(willExpand));
+        const lbl = expandBtn.querySelector('span');
+        if (lbl) lbl.textContent = willExpand ? '상품설명 접기' : '상품설명 더보기';
+        if (!willExpand) {
+          const headerH = $header ? $header.offsetHeight : 68;
+          const top = collapsible.getBoundingClientRect().top + window.scrollY - headerH - 20;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+      });
+    }
   }
 
   function initGoodsPage() {

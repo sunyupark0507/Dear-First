@@ -6799,3 +6799,123 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Real Photo Cover for Goods Cards & Detail Gallery */
+.goods-photo-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.goods-card:hover .goods-photo-cover {
+  transform: scale(1.03);
+}
+
+.gpdp-main-box.is-photo {
+  padding: 0;
+}
+
+.gpdp-main-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gpdp-kv-visual.is-photo {
+  padding: 0;
+  overflow: hidden;
+  max-width: 560px;
+  aspect-ratio: 4 / 3;
+}
+
+.gpdp-kv-visual.is-photo > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
+.gpdp-more-thumb.is-photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gpdp-more-thumb.is-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
+/* Goods Detail Expand / Collapse ("상품설명 더보기 ∨") */
+.gpdp-collapsible {
+  position: relative;
+  max-height: 760px;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gpdp-collapsible.is-expanded {
+  max-height: 6000px;
+}
+
+.gpdp-collapsible__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 72%, #ffffff 100%);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.gpdp-collapsible.is-expanded .gpdp-collapsible__fade {
+  opacity: 0;
+}
+
+.gpdp-expand-bar {
+  max-width: 760px;
+  margin: 16px auto 0;
+}
+
+.gpdp-expand-btn {
+  width: 100%;
+  height: 54px;
+  border: 1px solid #d5dbe5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink-navy);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.gpdp-expand-btn:hover {
+  border-color: var(--ink-navy);
+  background: #FAF7F0;
+}
+
+.gpdp-expand-chev {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.gpdp-expand-btn.is-expanded .gpdp-expand-chev {
+  transform: rotate(180deg);
+}
