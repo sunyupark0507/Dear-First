@@ -2146,8 +2146,8 @@
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
               <h1 class="goods-hero__title">DAILY WITH WALI</h1>
               <p class="goods-hero__desc">
-                기본 왈이와 변신 왈이 6종을 옵션으로 고르는 아크릴 키링과 핸드타올부터,<br />
-                기본·변신 왈이 판 스티커, 강아지 목에 두르는 반려동물 스카프까지 만나보세요.
+                새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
+                간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는 왈이의 다정한 일상을 함께해 보세요.
               </p>
               <div class="goods-tabs" role="tablist" aria-label="굿즈 카테고리">
                 <button type="button" class="goods-tab is-active" data-goods-cat="all" role="tab" aria-selected="true">전체 굿즈 (4)</button>
