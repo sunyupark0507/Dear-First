@@ -2053,6 +2053,14 @@
     { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#F2F4F8', image: 'assets/walis/wali-pollack.png' },
   ];
 
+  const HAND_TOWEL_VARIANTS = [
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F3F6FA', image: 'assets/towels/towel-basic.jpg' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FDF9E8', image: 'assets/towels/towel-sweetpotato.jpg' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#F2F7EA', image: 'assets/towels/towel-duck.png' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FCF2EA', image: 'assets/towels/towel-salmon.png' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#EFF2F8', image: 'assets/towels/towel-beef.jpg' },
+  ];
+
   const OFFICIAL_GOODS_ITEMS = [
     {
       id: 'goods-keyring',
@@ -2067,6 +2075,7 @@
       desc: '기본 왈이부터 변신 왈이 6종까지 옵션으로 골라 담는 양면 투명 아크릴 키링 (D링 고리 포함)',
       price: 4000,
       hasWaliVariants: true,
+      variants: WALI_CHARACTER_VARIANTS,
       bg: '#F5F2EA',
       image: 'assets/wali-about.png',
       tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '양면 투명 아크릴'],
@@ -2076,17 +2085,19 @@
       cat: 'fabric',
       categoryLabel: '패브릭 · 리빙',
       statusTag: 'BEST',
-      badge: 'LIVING · 7종 옵션',
+      badge: 'LIVING · 5종 옵션',
       featured: false,
       sub: 'WALI HAND TOWEL · 205×205mm',
       reviews: '리뷰 128 / 평점 4.9',
       name: '왈이 핸드타올',
-      desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 6종 패턴을 담은 데일리 핸드타올 (205×205mm)',
+      desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 5종 패턴을 담은 데일리 핸드타올 (205×205mm)',
       price: 6000,
       hasWaliVariants: true,
-      bg: '#FFF099',
-      image: 'assets/wali-about.png',
-      tags: ['기본 왈이 6,000원', '변신 6종 +1,000원', '초극세사 · 205×205mm'],
+      isTowelMockup: true,
+      variants: HAND_TOWEL_VARIANTS,
+      bg: '#F3F6FA',
+      image: 'assets/towels/towel-basic.jpg',
+      tags: ['기본 왈이 6,000원', '변신 4종 +1,000원', '초극세사 · 205×205mm'],
     },
     {
       id: 'goods-sticker-pack',
@@ -2128,6 +2139,13 @@
   ];
 
   function renderGoodsCardVisual(item) {
+    if (item.isTowelMockup) {
+      return `
+        <div class="towel-mockup towel-mockup--card">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
+        </div>
+      `;
+    }
     if (item.isPhoto) {
       return `<img class="goods-photo-cover" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />`;
     }
@@ -2245,7 +2263,7 @@
       return {
         categoryLabel: item.categoryLabel,
         statusTag: item.statusTag,
-        options: WALI_CHARACTER_VARIANTS.map((v) => ({
+        options: HAND_TOWEL_VARIANTS.map((v) => ({
           label: v.extra > 0 ? `${v.label} (+${won(v.extra)}원)` : v.label,
           shortLabel: v.label,
           extra: v.extra,
@@ -2256,7 +2274,7 @@
         size: '205 × 205 mm (오차 ±1~2mm)',
         sizeW: '205mm',
         sizeH: '205mm',
-        composition: '왈이 극세사 핸드타올 1매 (기본 왈이 / 변신 왈이 6종 중 택 1)',
+        composition: '왈이 극세사 핸드타올 1매 (기본 왈이 / 변신 왈이 4종 중 택 1)',
         cautions: [
           '모니터 해상도 및 전사 인쇄 공정상 실제 제품 색상과 다소 차이가 있을 수 있습니다.',
           '원단 재질 특성상 1~2mm 정도의 사이즈 오차 및 미세한 형태 차이가 있을 수 있습니다.',
@@ -2331,6 +2349,7 @@
   function renderGoodsDetail(goodsId) {
     const item = findGoodsItem(goodsId);
     const spec = getGoodsMetaSpec(item);
+    const variantList = item.variants || WALI_CHARACTER_VARIANTS;
     const reviewCount = (item.reviews.match(/리뷰\s*(\d+)/) || [])[1] || '0';
     const relatedGoods = OFFICIAL_GOODS_ITEMS.filter((g) => g.id !== item.id);
 
@@ -2353,9 +2372,13 @@
               <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:${item.bg};">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
                 ${
-                  item.isStickerSet
+                  item.isTowelMockup
+                    ? `<div class="towel-mockup towel-mockup--hero">
+                        <img id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />
+                      </div>`
+                    : item.isStickerSet
                     ? `<div class="gpdp-main-grid">
-                        ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" decoding="async" />`).join('')}
+                        ${variantList.map((v) => `<img src="${v.image}" alt="" decoding="async" />`).join('')}
                       </div>`
                     : `<img class="${item.isPhoto ? 'gpdp-main-photo' : 'gpdp-main-img'}" id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />`
                 }
@@ -2364,8 +2387,8 @@
 
               ${
                 item.hasWaliVariants
-                  ? `<div class="gpdp-thumbs" aria-label="캐릭터 옵션 미리보기">
-                      ${WALI_CHARACTER_VARIANTS.map(
+                  ? `<div class="gpdp-thumbs ${variantList.length === 5 ? 'is-5' : ''}" aria-label="캐릭터 옵션 미리보기">
+                      ${variantList.map(
                         (v, i) => `
                         <button
                           type="button"
@@ -2374,7 +2397,7 @@
                           style="background:${v.bg};"
                           title="${v.label}${v.extra > 0 ? ` (+${won(v.extra)}원)` : ''}"
                         >
-                          <img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />
+                          <img src="${v.image}" alt="${v.label}" class="${item.isTowelMockup ? 'is-towel-thumb' : ''}" loading="lazy" decoding="async" />
                           <span>${v.short}</span>
                         </button>
                       `
@@ -2463,11 +2486,15 @@
                       <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
                       <h2 class="gpdp-kv-title">${item.name}</h2>
                       <p class="gpdp-kv-desc">${item.desc}</p>
-                      <div class="gpdp-kv-visual ${item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
+                      <div class="gpdp-kv-visual ${item.isTowelMockup ? 'is-towel-kv' : item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
                         ${
-                          item.isStickerSet
+                          item.isTowelMockup
+                            ? `<div class="towel-mockup towel-mockup--kv">
+                                <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
+                              </div>`
+                            : item.isStickerSet
                             ? `<div class="gpdp-kv-grid">
-                                ${WALI_CHARACTER_VARIANTS.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
+                                ${variantList.map((v) => `<img src="${v.image}" alt="" loading="lazy" decoding="async" />`).join('')}
                               </div>`
                             : `<img src="${item.detailImage || item.image}" alt="${item.name}" loading="lazy" decoding="async" />`
                         }
@@ -2477,13 +2504,17 @@
                 ${
                   item.hasWaliVariants
                     ? `<div class="gpdp-lineup-section">
-                        <h3 class="gpdp-section-accent">7 CHARACTERS LINEUP</h3>
-                        <div class="gpdp-lineup-grid">
-                          ${WALI_CHARACTER_VARIANTS.map(
+                        <h3 class="gpdp-section-accent">${variantList.length} CHARACTERS LINEUP</h3>
+                        <div class="gpdp-lineup-grid ${variantList.length === 5 ? 'is-5' : ''}">
+                          ${variantList.map(
                             (v) => `
                             <div class="gpdp-lineup-card">
                               <div class="gpdp-lineup-thumb" style="background:${v.bg};">
-                                <img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />
+                                ${
+                                  item.isTowelMockup
+                                    ? `<div class="towel-mockup towel-mockup--mini"><img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" /></div>`
+                                    : `<img src="${v.image}" alt="${v.label}" loading="lazy" decoding="async" />`
+                                }
                               </div>
                               <strong>${v.label}</strong>
                               <span>${won(item.price + v.extra)}원</span>
@@ -2505,7 +2536,11 @@
                     </div>
                     <div class="gpdp-size-center">
                       <div class="gpdp-size-figure ${item.isPortraitSheet ? 'is-portrait-sheet' : item.isPhoto ? 'is-photo' : ''}">
-                        <img src="${item.detailImage || item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />
+                        ${
+                          item.isTowelMockup
+                            ? `<div class="towel-mockup towel-mockup--size"><img src="${item.image}" alt="기본 왈이 핸드타올 사이즈 안내" loading="lazy" decoding="async" /></div>`
+                            : `<img src="${item.detailImage || item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />`
+                        }
                       </div>
                       <div class="gpdp-size-h-ruler">
                         <span class="gpdp-size-h-line" aria-hidden="true"></span>
@@ -2591,7 +2626,11 @@
                       (r) => `
                     <a href="#goods/${r.id}" class="gpdp-more-card">
                       <div class="gpdp-more-thumb ${r.isPhoto ? 'is-photo' : ''}" style="background:${r.bg};">
-                        <img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />
+                        ${
+                          r.isTowelMockup
+                            ? `<div class="towel-mockup towel-mockup--mini"><img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" /></div>`
+                            : `<img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />`
+                        }
                       </div>
                       <strong>${r.name}</strong>
                       <span>${won(r.price)}원${r.hasWaliVariants ? '~' : ''}</span>
