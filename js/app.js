@@ -2611,18 +2611,61 @@
                           </div>
                         </div>`
                       : item.isScarfMockup
-                      ? `<div class="gpdp-size-diagram is-scarf-size">
-                          <div class="gpdp-size-v-ruler">
-                            <span class="gpdp-size-val gpdp-size-val--multi">S 100mm<br />M 150mm<br />L 190mm</span>
-                            <span class="gpdp-size-v-line" aria-hidden="true"></span>
-                          </div>
-                          <div class="gpdp-size-center">
-                            <div class="gpdp-size-figure is-scarf-figure">
-                              ${renderScarfMockup('scarf-mockup--size')}
+                      ? `<div class="gpdp-scarf-sizes">
+                          <div class="gpdp-size-dual-item">
+                            <span class="gpdp-size-dual-label">S · 소형견</span>
+                            <div class="gpdp-size-diagram is-scarf-s">
+                              <div class="gpdp-size-v-ruler">
+                                <span class="gpdp-size-val">100mm</span>
+                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                              </div>
+                              <div class="gpdp-size-center">
+                                <div class="gpdp-size-figure is-scarf-s-fig">
+                                  ${renderScarfMockup('scarf-mockup--s')}
+                                </div>
+                                <div class="gpdp-size-h-ruler">
+                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                  <span class="gpdp-size-val">550mm</span>
+                                </div>
+                              </div>
                             </div>
-                            <div class="gpdp-size-h-ruler">
-                              <span class="gpdp-size-h-line" aria-hidden="true"></span>
-                              <span class="gpdp-size-val">S 550mm · M 650mm · L 750mm</span>
+                          </div>
+
+                          <div class="gpdp-size-dual-item">
+                            <span class="gpdp-size-dual-label">M · 중형견</span>
+                            <div class="gpdp-size-diagram is-scarf-m">
+                              <div class="gpdp-size-v-ruler">
+                                <span class="gpdp-size-val">150mm</span>
+                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                              </div>
+                              <div class="gpdp-size-center">
+                                <div class="gpdp-size-figure is-scarf-m-fig">
+                                  ${renderScarfMockup('scarf-mockup--m')}
+                                </div>
+                                <div class="gpdp-size-h-ruler">
+                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                  <span class="gpdp-size-val">650mm</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="gpdp-size-dual-item">
+                            <span class="gpdp-size-dual-label">L · 대형견</span>
+                            <div class="gpdp-size-diagram is-scarf-l">
+                              <div class="gpdp-size-v-ruler">
+                                <span class="gpdp-size-val">190mm</span>
+                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                              </div>
+                              <div class="gpdp-size-center">
+                                <div class="gpdp-size-figure is-scarf-l-fig">
+                                  ${renderScarfMockup('scarf-mockup--l')}
+                                </div>
+                                <div class="gpdp-size-h-ruler">
+                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                  <span class="gpdp-size-val">750mm</span>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>`

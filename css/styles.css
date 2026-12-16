@@ -7211,7 +7211,7 @@ img {
 .scarf-mockup__art {
   position: absolute;
   left: 50%;
-  bottom: 18%;
+  bottom: 24%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -7337,34 +7337,42 @@ img {
   width: 224px;
 }
 
-/* Wide Triangular Scarf Size Diagram */
-.gpdp-size-diagram.is-scarf-size .gpdp-size-v-ruler {
-  height: 125px;
+/* Separate Proportional S / M / L Scarf Size Diagrams */
+.gpdp-scarf-sizes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  margin-bottom: 28px;
 }
 
-.gpdp-size-figure.is-scarf-figure {
-  width: 380px;
-  height: 125px;
-}
+.gpdp-size-diagram.is-scarf-s .gpdp-size-v-ruler { height: 92px; }
+.gpdp-size-figure.is-scarf-s-fig { width: 300px; height: 92px; }
+.gpdp-size-diagram.is-scarf-s .gpdp-size-h-ruler { width: 300px; }
+.scarf-mockup--s { width: 300px; }
+.scarf-mockup--s .scarf-mockup__art img { width: 34px; height: 34px; }
+.scarf-mockup--s .scarf-mockup__word { font-size: 13px; }
 
-.gpdp-size-diagram.is-scarf-size .gpdp-size-h-ruler {
-  width: 380px;
-}
+.gpdp-size-diagram.is-scarf-m .gpdp-size-v-ruler { height: 112px; }
+.gpdp-size-figure.is-scarf-m-fig { width: 360px; height: 112px; }
+.gpdp-size-diagram.is-scarf-m .gpdp-size-h-ruler { width: 360px; }
+.scarf-mockup--m { width: 360px; }
+.scarf-mockup--m .scarf-mockup__art img { width: 42px; height: 42px; }
+.scarf-mockup--m .scarf-mockup__word { font-size: 15px; }
 
-.gpdp-size-val--multi {
-  text-align: right;
-  line-height: 1.45;
-  font-size: 12px;
-}
+.gpdp-size-diagram.is-scarf-l .gpdp-size-v-ruler { height: 134px; }
+.gpdp-size-figure.is-scarf-l-fig { width: 420px; height: 134px; }
+.gpdp-size-diagram.is-scarf-l .gpdp-size-h-ruler { width: 420px; }
+.scarf-mockup--l { width: 420px; }
+.scarf-mockup--l .scarf-mockup__art img { width: 48px; height: 48px; }
+.scarf-mockup--l .scarf-mockup__word { font-size: 17px; }
 
 @media (max-width: 720px) {
   .gpdp-size-dual {
     grid-template-columns: 1fr;
     gap: 48px;
   }
-  .scarf-mockup--size,
-  .gpdp-size-figure.is-scarf-figure,
-  .gpdp-size-diagram.is-scarf-size .gpdp-size-h-ruler {
-    width: 260px;
-  }
+  .scarf-mockup--s, .gpdp-size-figure.is-scarf-s-fig, .gpdp-size-diagram.is-scarf-s .gpdp-size-h-ruler { width: 220px; }
+  .scarf-mockup--m, .gpdp-size-figure.is-scarf-m-fig, .gpdp-size-diagram.is-scarf-m .gpdp-size-h-ruler { width: 250px; }
+  .scarf-mockup--l, .gpdp-size-figure.is-scarf-l-fig, .gpdp-size-diagram.is-scarf-l .gpdp-size-h-ruler { width: 280px; }
 }
