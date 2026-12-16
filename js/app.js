@@ -2054,11 +2054,11 @@
   ];
 
   const HAND_TOWEL_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F3F6FA', image: 'assets/towels/towel-basic.jpg' },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FDF9E8', image: 'assets/towels/towel-sweetpotato.jpg' },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#F2F7EA', image: 'assets/towels/towel-duck.png' },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FCF2EA', image: 'assets/towels/towel-salmon.png' },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#EFF2F8', image: 'assets/towels/towel-beef.jpg' },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/towels/mockup-basic.jpg' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-sweetpotato.jpg' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-duck.jpg' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-salmon.jpg' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-beef.jpg' },
   ];
 
   const OFFICIAL_GOODS_ITEMS = [
@@ -2095,8 +2095,8 @@
       hasWaliVariants: true,
       isTowelMockup: true,
       variants: HAND_TOWEL_VARIANTS,
-      bg: '#F3F6FA',
-      image: 'assets/towels/towel-basic.jpg',
+      bg: '#FFFFFF',
+      image: 'assets/towels/mockup-basic.jpg',
       tags: ['기본 왈이 6,000원', '변신 4종 +1,000원', '초극세사 · 205×205mm'],
     },
     {
