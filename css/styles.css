@@ -6296,12 +6296,12 @@ img {
 }
 
 .gpdp-kv-banner {
-  background: var(--bg-navy);
-  color: #ffffff;
-  border-radius: 20px;
-  padding: 56px 40px 44px;
+  background: transparent;
+  color: var(--ink-navy);
+  border-radius: 0;
+  padding: 20px 24px 40px;
   text-align: center;
-  margin-bottom: 64px;
+  margin-bottom: 56px;
 }
 
 .gpdp-kv-brand {
@@ -6309,20 +6309,20 @@ img {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #FFF099;
-  margin-bottom: 12px;
+  color: var(--ink-58);
+  margin-bottom: 10px;
 }
 
 .gpdp-kv-title {
   font-family: var(--font-ko-display);
   font-size: 30px;
   margin: 0 0 10px;
-  color: #ffffff;
+  color: var(--ink-navy);
 }
 
 .gpdp-kv-desc {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ink-65);
   margin: 0 0 32px;
 }
 
@@ -6935,14 +6935,17 @@ img {
 }
 
 .gpdp-size-diagram {
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 24px;
   margin-bottom: 22px;
 }
 
 .gpdp-size-v-ruler {
+  position: absolute;
+  right: calc(100% + 26px);
+  top: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -7059,7 +7062,7 @@ img {
   max-height: none;
   height: auto;
   border-radius: 8px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 16px 36px rgba(27, 42, 67, 0.16);
 }
 
 .gpdp-size-diagram.is-portrait .gpdp-size-v-ruler {
