@@ -7191,3 +7191,180 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Triangular Sky-Blue Pet Scarf Mockup (PDF 1 Design + Yellow Overlock Border) */
+.scarf-mockup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scarf-mockup__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scarf-mockup__art {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.scarf-mockup__art img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.scarf-mockup__word {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-navy);
+  letter-spacing: 0.02em;
+}
+
+.scarf-mockup--card {
+  max-width: 264px;
+  transition: transform 0.24s ease;
+}
+
+.goods-card:hover .scarf-mockup--card {
+  transform: translateY(-4px);
+}
+
+.scarf-mockup--hero {
+  max-width: 480px;
+}
+
+.scarf-mockup--hero .scarf-mockup__art img {
+  width: 58px;
+  height: 58px;
+}
+
+.scarf-mockup--hero .scarf-mockup__word {
+  font-size: 22px;
+}
+
+.scarf-mockup--kv {
+  max-width: 520px;
+}
+
+.scarf-mockup--kv .scarf-mockup__art img {
+  width: 62px;
+  height: 62px;
+}
+
+.scarf-mockup--kv .scarf-mockup__word {
+  font-size: 24px;
+}
+
+.scarf-mockup--mini {
+  max-width: 230px;
+}
+
+.scarf-mockup--mini .scarf-mockup__art img {
+  width: 28px;
+  height: 28px;
+}
+
+.scarf-mockup--mini .scarf-mockup__word {
+  font-size: 11px;
+}
+
+.scarf-mockup--size {
+  width: 380px;
+}
+
+.scarf-mockup--size .scarf-mockup__art img {
+  width: 46px;
+  height: 46px;
+}
+
+.scarf-mockup--size .scarf-mockup__word {
+  font-size: 17px;
+}
+
+.gpdp-kv-visual.is-scarf-kv {
+  background: transparent !important;
+  max-width: 560px;
+  aspect-ratio: auto;
+  padding: 16px 0;
+}
+
+/* Dual Keyring Size Diagrams (50x50mm & 57x50mm) */
+.gpdp-size-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.gpdp-size-dual-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gpdp-size-dual-label {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--bg-cream);
+  color: var(--ink-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gpdp-size-diagram.is-wide-keyring .gpdp-size-figure.is-wide-keyring {
+  width: 224px;
+  height: 196px;
+}
+
+.gpdp-size-diagram.is-wide-keyring .gpdp-size-h-ruler {
+  width: 224px;
+}
+
+/* Wide Triangular Scarf Size Diagram */
+.gpdp-size-diagram.is-scarf-size .gpdp-size-v-ruler {
+  height: 125px;
+}
+
+.gpdp-size-figure.is-scarf-figure {
+  width: 380px;
+  height: 125px;
+}
+
+.gpdp-size-diagram.is-scarf-size .gpdp-size-h-ruler {
+  width: 380px;
+}
+
+.gpdp-size-val--multi {
+  text-align: right;
+  line-height: 1.45;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .gpdp-size-dual {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .scarf-mockup--size,
+  .gpdp-size-figure.is-scarf-figure,
+  .gpdp-size-diagram.is-scarf-size .gpdp-size-h-ruler {
+    width: 260px;
+  }
+}

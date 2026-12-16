@@ -2044,13 +2044,13 @@
      WEB 05: OFFICIAL GOODS PAGE (4종 굿즈 · 키링/핸드타올 7종 왈이 옵션 선택)
      ------------------------------------------------------------------------ */
   const WALI_CHARACTER_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F5F2EA', image: 'assets/wali-about.png' },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFF099', image: 'assets/walis/wali-sweetpotato.png' },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#A8D4F8', image: 'assets/walis/wali-duck.png' },
-    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#EFECE4', image: 'assets/walis/wali-chicken.png' },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FDE4C8', image: 'assets/walis/wali-salmon.png' },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#D7E7FA', image: 'assets/walis/wali-beef.png' },
-    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#F2F4F8', image: 'assets/walis/wali-pollack.png' },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#F5F2EA', image: 'assets/keyrings/keyring-basic.png', sizeW: '50mm', sizeH: '50mm' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFF099', image: 'assets/keyrings/keyring-sweetpotato.png', sizeW: '50mm', sizeH: '50mm' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#A8D4F8', image: 'assets/keyrings/keyring-duck.png', sizeW: '50mm', sizeH: '50mm' },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#EFECE4', image: 'assets/keyrings/keyring-chicken.png', sizeW: '50mm', sizeH: '50mm' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FDE4C8', image: 'assets/keyrings/keyring-salmon.png', sizeW: '57mm', sizeH: '50mm' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#D7E7FA', image: 'assets/keyrings/keyring-beef.png', sizeW: '50mm', sizeH: '50mm' },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#F2F4F8', image: 'assets/keyrings/keyring-pollack.png', sizeW: '57mm', sizeH: '50mm' },
   ];
 
   const HAND_TOWEL_VARIANTS = [
@@ -2069,16 +2069,17 @@
       statusTag: 'BEST',
       badge: 'KEYRING · 7종 옵션',
       featured: true,
-      sub: 'ACRYLIC KEYRING · 55mm',
+      sub: 'ACRYLIC KEYRING · 50×50 / 57×50mm',
       reviews: '리뷰 766 / 평점 4.9',
       name: '왈이 아크릴 키링',
       desc: '기본 왈이부터 변신 왈이 6종까지 옵션으로 골라 담는 양면 투명 아크릴 키링 (D링 고리 포함)',
       price: 4000,
       hasWaliVariants: true,
+      isKeyringDualSize: true,
       variants: WALI_CHARACTER_VARIANTS,
       bg: '#F5F2EA',
-      image: 'assets/wali-about.png',
-      tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '양면 투명 아크릴'],
+      image: 'assets/keyrings/keyring-basic.png',
+      tags: ['기본 왈이 4,000원', '변신 6종 +1,000원', '50×50 / 57×50mm'],
     },
     {
       id: 'goods-hand-towel',
@@ -2124,21 +2125,59 @@
       cat: 'fabric',
       categoryLabel: '패브릭 · 리빙',
       statusTag: 'NEW',
-      badge: 'PET WEAR · 오가닉 코튼',
+      badge: 'PET WEAR · 면 100%',
       featured: false,
-      sub: 'ORGANIC COTTON PET SCARF · S/M/L',
+      sub: 'COTTON PET SCARF · S / M / L',
       reviews: '리뷰 162 / 평점 4.9',
       name: '왈이 반려동물 스카프',
-      desc: '강아지 목에 가볍게 둘러 산책 포인트를 더해주는 통기성 좋은 오가닉 코튼 반려동물 스카프',
+      desc: 'OEKO-TEX® 인증 프리미엄 면 100% 원단에 산뜻한 하늘색과 노랑 오버로크 마감을 더한 왈이 삼각 스카프',
       price: 15000,
       hasWaliVariants: false,
-      bg: '#EFEBE2',
+      isScarfMockup: true,
+      bg: '#FFFFFF',
       image: 'assets/wali-about.png',
-      tags: ['S (소형견)', 'M (중형견)', 'L (대형견)'],
+      tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
 
+  function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
+    return `
+      <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
+        <svg class="scarf-mockup__svg" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="scarfShadow" x="-8%" y="-10%" width="116%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1B2A43" flood-opacity="0.13" />
+            </filter>
+          </defs>
+          <polygon
+            points="18,16 622,16 320,188"
+            fill="#DFF1FC"
+            stroke="#F4D348"
+            stroke-width="7"
+            stroke-linejoin="round"
+            filter="url(#scarfShadow)"
+          />
+          <polygon
+            points="26,21 614,21 320,181"
+            fill="none"
+            stroke="#E7C22E"
+            stroke-width="1.4"
+            stroke-dasharray="4 3"
+            opacity="0.7"
+          />
+        </svg>
+        <div class="scarf-mockup__art">
+          <img src="assets/wali-about.png" alt="" loading="lazy" decoding="async" />
+          <span class="scarf-mockup__word">Wari</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderGoodsCardVisual(item) {
+    if (item.isScarfMockup) {
+      return renderScarfMockup('scarf-mockup--card');
+    }
     if (item.isTowelMockup) {
       return `
         <div class="towel-mockup towel-mockup--card">
@@ -2304,19 +2343,20 @@
         categoryLabel: item.categoryLabel,
         statusTag: item.statusTag,
         options: [
-          { label: 'S (소형견 · 목둘레 ~28cm)', shortLabel: 'S (소형견)', extra: 0, image: item.image, bg: item.bg },
-          { label: 'M (중형견 · 목둘레 ~38cm)', shortLabel: 'M (중형견)', extra: 0, image: item.image, bg: item.bg },
-          { label: 'L (대형견 · 목둘레 ~48cm)', shortLabel: 'L (대형견)', extra: 0, image: item.image, bg: item.bg },
+          { label: 'S (550 × 100 mm · 소형견)', shortLabel: 'S (소형견)', extra: 0, image: item.image, bg: item.bg },
+          { label: 'M (650 × 150 mm · 중형견)', shortLabel: 'M (중형견)', extra: 0, image: item.image, bg: item.bg },
+          { label: 'L (750 × 190 mm · 대형견)', shortLabel: 'L (대형견)', extra: 0, image: item.image, bg: item.bg },
         ],
-        material: '오가닉 코튼 100%',
-        size: 'S 420×190 / M 520×230 / L 620×270 mm',
-        sizeW: '420~620mm',
-        sizeH: '190~270mm',
-        composition: '왈이 반려동물 스카프 1매',
+        material: '프리미엄 면 100% (OEKO-TEX® 인증 원단·잉크 · 단면 디지털 인쇄 · 노랑 오버로크 마감)',
+        size: 'S 550×100 / M 650×150 / L 750×190 mm (오차 ±1~2cm)',
+        sizeW: 'S 550 / M 650 / L 750 mm',
+        sizeH: 'S 100 / M 150 / L 190 mm',
+        composition: '왈이 삼각 반려동물 스카프 1매',
         cautions: [
-          '모니터 해상도 및 설정에 따라 실제 원단 색상과 다소 차이가 있을 수 있습니다.',
-          '봉제 제품 특성상 측정 방법에 따라 10~20mm 오차가 있을 수 있습니다.',
-          '반려견의 목둘레보다 손가락 2마디 정도 여유 있게 착용해 주시고, 미온수 손세탁을 권장합니다.',
+          '원단 및 디지털 인쇄 특성상 모니터 화면과 색상 차이가 있을 수 있으며, 개별 재단·미싱 공정상 1~2cm 오차가 발생할 수 있습니다.',
+          '양 끝이 좁아지는 삼각 형태 특성상 오버로크 마감 시 끝부분에 미세한 꼬임이 생길 수 있습니다.',
+          '중성세제를 사용해 미온수 단독 손세탁 후 그늘에서 자연 건조해 주세요. (산소 표백제·10분 이상 담금·비틀어 짜기 금지)',
+          '잉크 고착 공정으로 초기 뻣뻣함이 느껴질 수 있으나 미온수 세탁 후 부드러워집니다.',
         ],
       };
     }
@@ -2331,9 +2371,9 @@
         bg: v.bg,
       })),
       material: '양면 투명 아크릴 (3mm), 니켈 D링 고리',
-      size: '약 55 × 55 mm (두께 3mm)',
-      sizeW: '55mm',
-      sizeH: '55mm',
+      size: '기본·구마·오리·꼬꼬·음메왈이 50 × 50 mm / 연어·황태왈이 57 × 50 mm (두께 3mm)',
+      sizeW: '50mm',
+      sizeH: '50mm',
       composition: '아크릴 키링 1개 + D링 고리 (기본 왈이 / 변신 왈이 6종 중 택 1)',
       cautions: [
         '모니터 해상도 및 조명 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.',
@@ -2369,7 +2409,9 @@
               <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:${item.bg};">
                 <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
                 ${
-                  item.isTowelMockup
+                  item.isScarfMockup
+                    ? renderScarfMockup('scarf-mockup--hero')
+                    : item.isTowelMockup
                     ? `<div class="towel-mockup towel-mockup--hero">
                         <img id="gpdpMainImg" src="${item.image}" alt="${item.name}" decoding="async" />
                       </div>`
@@ -2483,9 +2525,11 @@
                       <span class="gpdp-kv-brand">DEAR FIRST · OFFICIAL GOODS</span>
                       <h2 class="gpdp-kv-title">${item.name}</h2>
                       <p class="gpdp-kv-desc">${item.desc}</p>
-                      <div class="gpdp-kv-visual ${item.isTowelMockup ? 'is-towel-kv' : item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
+                      <div class="gpdp-kv-visual ${item.isScarfMockup ? 'is-scarf-kv' : item.isTowelMockup ? 'is-towel-kv' : item.isPortraitSheet ? 'is-flat-sheet' : item.isPhoto ? 'is-photo' : ''}" style="background:${item.bg};">
                         ${
-                          item.isTowelMockup
+                          item.isScarfMockup
+                            ? renderScarfMockup('scarf-mockup--kv')
+                            : item.isTowelMockup
                             ? `<div class="towel-mockup towel-mockup--kv">
                                 <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
                               </div>`
@@ -2526,25 +2570,82 @@
                 <!-- PRODUCT SIZE Visual Dimension Diagram (Reference Style) -->
                 <div class="gpdp-size-section">
                   <h3 class="gpdp-size-title">PRODUCT SIZE</h3>
-                  <div class="gpdp-size-diagram ${item.isPortraitSheet ? 'is-portrait' : ''}">
-                    <div class="gpdp-size-v-ruler">
-                      <span class="gpdp-size-val">${spec.sizeH}</span>
-                      <span class="gpdp-size-v-line" aria-hidden="true"></span>
-                    </div>
-                    <div class="gpdp-size-center">
-                      <div class="gpdp-size-figure ${item.isPortraitSheet ? 'is-portrait-sheet' : item.isPhoto ? 'is-photo' : ''}">
-                        ${
-                          item.isTowelMockup
-                            ? `<div class="towel-mockup towel-mockup--size"><img src="${item.image}" alt="기본 왈이 핸드타올 사이즈 안내" loading="lazy" decoding="async" /></div>`
-                            : `<img src="${item.detailImage || item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />`
-                        }
-                      </div>
-                      <div class="gpdp-size-h-ruler">
-                        <span class="gpdp-size-h-line" aria-hidden="true"></span>
-                        <span class="gpdp-size-val">${spec.sizeW}</span>
-                      </div>
-                    </div>
-                  </div>
+                  ${
+                    item.isKeyringDualSize
+                      ? `<div class="gpdp-size-dual">
+                          <div class="gpdp-size-dual-item">
+                            <span class="gpdp-size-dual-label">기본 · 구마 · 오리 · 꼬꼬 · 음메왈이</span>
+                            <div class="gpdp-size-diagram">
+                              <div class="gpdp-size-v-ruler">
+                                <span class="gpdp-size-val">50mm</span>
+                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                              </div>
+                              <div class="gpdp-size-center">
+                                <div class="gpdp-size-figure">
+                                  <img src="assets/keyrings/keyring-basic.png" alt="기본 왈이 키링 50x50mm" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="gpdp-size-h-ruler">
+                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                  <span class="gpdp-size-val">50mm</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="gpdp-size-dual-item">
+                            <span class="gpdp-size-dual-label">황태왈이 · 연어왈이</span>
+                            <div class="gpdp-size-diagram is-wide-keyring">
+                              <div class="gpdp-size-v-ruler">
+                                <span class="gpdp-size-val">50mm</span>
+                                <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                              </div>
+                              <div class="gpdp-size-center">
+                                <div class="gpdp-size-figure is-wide-keyring">
+                                  <img src="assets/keyrings/keyring-pollack.png" alt="황태왈이·연어왈이 키링 57x50mm" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="gpdp-size-h-ruler">
+                                  <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                                  <span class="gpdp-size-val">57mm</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>`
+                      : item.isScarfMockup
+                      ? `<div class="gpdp-size-diagram is-scarf-size">
+                          <div class="gpdp-size-v-ruler">
+                            <span class="gpdp-size-val gpdp-size-val--multi">S 100mm<br />M 150mm<br />L 190mm</span>
+                            <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                          </div>
+                          <div class="gpdp-size-center">
+                            <div class="gpdp-size-figure is-scarf-figure">
+                              ${renderScarfMockup('scarf-mockup--size')}
+                            </div>
+                            <div class="gpdp-size-h-ruler">
+                              <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                              <span class="gpdp-size-val">S 550mm · M 650mm · L 750mm</span>
+                            </div>
+                          </div>
+                        </div>`
+                      : `<div class="gpdp-size-diagram ${item.isPortraitSheet ? 'is-portrait' : ''}">
+                          <div class="gpdp-size-v-ruler">
+                            <span class="gpdp-size-val">${spec.sizeH}</span>
+                            <span class="gpdp-size-v-line" aria-hidden="true"></span>
+                          </div>
+                          <div class="gpdp-size-center">
+                            <div class="gpdp-size-figure ${item.isPortraitSheet ? 'is-portrait-sheet' : item.isPhoto ? 'is-photo' : ''}">
+                              ${
+                                item.isTowelMockup
+                                  ? `<div class="towel-mockup towel-mockup--size"><img src="${item.image}" alt="기본 왈이 핸드타올 사이즈 안내" loading="lazy" decoding="async" /></div>`
+                                  : `<img src="${item.detailImage || item.image}" alt="${item.name} 사이즈 안내" loading="lazy" decoding="async" />`
+                              }
+                            </div>
+                            <div class="gpdp-size-h-ruler">
+                              <span class="gpdp-size-h-line" aria-hidden="true"></span>
+                              <span class="gpdp-size-val">${spec.sizeW}</span>
+                            </div>
+                          </div>
+                        </div>`
+                  }
                   <p class="gpdp-spec-note">※ 측정하는 방법에 따라 오차가 있을 수 있습니다.</p>
                 </div>
 
@@ -2624,7 +2725,9 @@
                     <a href="#goods/${r.id}" class="gpdp-more-card">
                       <div class="gpdp-more-thumb ${r.isPhoto ? 'is-photo' : ''}" style="background:${r.bg};">
                         ${
-                          r.isTowelMockup
+                          r.isScarfMockup
+                            ? renderScarfMockup('scarf-mockup--mini')
+                            : r.isTowelMockup
                             ? `<div class="towel-mockup towel-mockup--mini"><img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" /></div>`
                             : `<img src="${r.image}" alt="${r.name}" loading="lazy" decoding="async" />`
                         }
