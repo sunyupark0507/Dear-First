@@ -753,7 +753,7 @@
         <!-- 00 / Full-Bleed Editorial Hero -->
         <section class="ab-hero ab-snap">
           <div class="ab-hero__bg">
-            <img src="assets/hero-about-v2.jpg" alt="반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
+            <img src="assets/hero-about-v3.jpg" alt="따스한 햇살이 드는 거실에서 반려견에게 첫 간식을 건네는 손" fetchpriority="high" decoding="async" />
           </div>
           <div class="ab-hero__scrim"></div>
           <div class="container ab-hero__inner">
