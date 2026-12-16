@@ -2052,7 +2052,7 @@
       reviews: '리뷰 184 / 평점 4.9',
       name: '기본 왈이 아크릴 키링',
       desc: '파란 스카프를 두른 오리지널 기본 왈이',
-      price: 9800,
+      price: 4000,
       bg: '#F5F2EA',
       image: 'assets/wali-about.png',
     },
@@ -2064,7 +2064,7 @@
       reviews: '리뷰 142 / 평점 5.0',
       name: '구마왈이 아크릴 키링',
       desc: '첫 고구마 한 입에 변신한 구마왈이',
-      price: 9800,
+      price: 4000,
       bg: '#FFF099',
       image: 'assets/walis/wali-sweetpotato.png',
     },
@@ -2076,7 +2076,7 @@
       reviews: '리뷰 96 / 평점 4.9',
       name: '오리왈이 아크릴 키링',
       desc: '말랑 오리안심을 품은 귀염 오리왈이',
-      price: 9800,
+      price: 4000,
       bg: '#A8D4F8',
       image: 'assets/walis/wali-duck.png',
     },
@@ -2088,7 +2088,7 @@
       reviews: '리뷰 118 / 평점 4.9',
       name: '꼬꼬왈이 아크릴 키링',
       desc: '바삭 닭가슴살 에너지 꼬꼬왈이',
-      price: 9800,
+      price: 4000,
       bg: '#EFECE4',
       image: 'assets/walis/wali-chicken.png',
     },
@@ -2100,7 +2100,7 @@
       reviews: '리뷰 89 / 평점 4.8',
       name: '연어왈이 아크릴 키링',
       desc: '오메가3 윤기 뿜뿜 연어왈이',
-      price: 9800,
+      price: 4000,
       bg: '#FDE4C8',
       image: 'assets/walis/wali-salmon.png',
     },
@@ -2112,7 +2112,7 @@
       reviews: '리뷰 74 / 평점 4.9',
       name: '음메왈이 아크릴 키링',
       desc: '든든한 소고기 저키 음메왈이',
-      price: 9800,
+      price: 4000,
       bg: '#D7E7FA',
       image: 'assets/walis/wali-beef.png',
     },
@@ -2124,7 +2124,7 @@
       reviews: '리뷰 63 / 평점 4.9',
       name: '황태왈이 아크릴 키링',
       desc: '구수한 보양 간식 황태왈이',
-      price: 9800,
+      price: 4000,
       bg: '#F2F4F8',
       image: 'assets/walis/wali-pollack.png',
     },
@@ -2135,10 +2135,10 @@
       isFullSet: true,
       isDark: true,
       sub: '7 KEYRINGS GIFT BOX',
-      reviews: '정가 68,600원 · 무료배송',
+      reviews: '정가 28,000원 · 무료배송',
       name: '왈이 아크릴 키링 7종 풀세트',
       desc: '기본 + 변신 왈이 7종 올인원 컬렉션 박스',
-      price: 54900,
+      price: 22400,
       bg: '#1B2A43',
       image: 'assets/wali-about.png',
       setImages: [
@@ -2158,26 +2158,26 @@
       id: 'goods-hand-towel',
       cat: 'fabric',
       badge: 'LIVING · 코마사 100%',
-      sub: 'EMBROIDERED HAND TOWEL · 35×35cm',
+      sub: 'WALI HAND TOWEL · 35×35cm',
       reviews: '리뷰 128 / 평점 4.9',
-      name: '왈이 자수 핸드타올 (Hand Towel)',
-      desc: '산책 후 발 닦기부터 일상 손 닦기까지 부드럽게 감싸주는 도톰한 고중량 왈이 자수 핸드타올 (35×35cm)',
+      name: '왈이 핸드타올 (Hand Towel)',
+      desc: '산책 후 발 닦기부터 일상 손 닦기까지 부드럽게 감싸주는 도톰한 고중량 왈이 핸드타올 (35×35cm)',
       options: ['크림', '버터옐로우', '스카이블루'],
-      price: 14900,
+      price: 6000,
       bg: '#FFF099',
       image: 'assets/wali-about.png',
     },
     {
       id: 'goods-sticker-pack',
       cat: 'stationery',
-      badge: 'STATIONERY · 방수 리무버블',
-      sub: 'REMOVABLE DECO STICKER · 18 PCS',
+      badge: 'STATIONERY · 판 스티커',
+      sub: 'WALI SHEET STICKER · 7 CHARACTERS',
       reviews: '리뷰 214 / 평점 5.0',
-      name: '왈이 도감 리무버블 스티커팩 (Sticker Pack)',
-      desc: '기본 왈이 + 변신 왈이 6종과 간식 아이콘 18조각 구성. 다이어리·폰케이스·간식통 어디든 자국 없이 부착',
-      options: ['18 PCS 구성', '방수 코팅', '리무버블'],
+      name: '왈이 도감 판 스티커 (Sticker Sheet)',
+      desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
+      options: ['판 스티커', '기본+변신 7종', '칼선 컷팅'],
       isStaticTags: true,
-      price: 5900,
+      price: 1500,
       bg: '#A8D4F8',
       image: 'assets/walis/wali-sweetpotato.png',
       isStickerSet: true,
@@ -2188,10 +2188,10 @@
       badge: 'PET WEAR · 오가닉 코튼',
       sub: 'ORGANIC COTTON DOG BANDANA · S/M/L',
       reviews: '리뷰 162 / 평점 4.9',
-      name: '왈이 반려견 스카프 손수건 (Dog Bandana)',
-      desc: '강아지 목에 가볍게 둘러 산책 포인트를 더해주는 통기성 좋은 오가닉 코튼 손수건 스카프',
+      name: '왈이 반려동물 스카프 (Pet Scarf)',
+      desc: '강아지 목에 가볍게 둘러 산책 포인트를 더해주는 통기성 좋은 오가닉 코튼 반려동물 스카프',
       options: ['S (소형견)', 'M (중형견)', 'L (대형견)'],
-      price: 16900,
+      price: 15000,
       bg: '#EFEBE2',
       image: 'assets/wali-about.png',
     },
@@ -2200,6 +2200,7 @@
   function renderGoodsLivingVisual(item) {
     if (item.isStickerSet) {
       const stickers = [
+        'assets/wali-about.png',
         'assets/walis/wali-sweetpotato.png',
         'assets/walis/wali-chicken.png',
         'assets/walis/wali-duck.png',
@@ -2208,7 +2209,7 @@
         'assets/walis/wali-pollack.png',
       ];
       return `
-        <div class="goods-living-stickers">
+        <div class="goods-fullset-grid">
           ${stickers.map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async" />`).join('')}
         </div>
       `;
@@ -2224,10 +2225,10 @@
           <div class="container goods-hero__inner">
             <div class="goods-hero__copy">
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
-              <h1 class="goods-hero__title">DAILY WITH WAL-I</h1>
+              <h1 class="goods-hero__title">DAILY WITH WALI</h1>
               <p class="goods-hero__desc">
-                기본 왈이와 변신 왈이 6종 아크릴 키링(총 7종)부터 도톰한 자수 핸드타올,<br />
-                리무버블 스티커팩, 강아지 목에 두르는 코튼 스카프 손수건까지 만나보세요.
+                기본 왈이와 변신 왈이 6종 아크릴 키링(총 7종)부터 도톰한 왈이 핸드타올,<br />
+                기본·변신 왈이 판 스티커, 강아지 목에 두르는 반려동물 스카프까지 만나보세요.
               </p>
               <div class="goods-tabs" role="tablist" aria-label="굿즈 카테고리">
                 <button type="button" class="goods-tab is-active" data-goods-cat="all" role="tab" aria-selected="true">전체 굿즈 (10)</button>
