@@ -504,22 +504,22 @@ window.DEAR_FIRST_DATA = {
   stories: [
     {
       img: 'assets/product-first-bite.png',
-      quote: '"대용량 사서 버린 적이 많았는데 20g 소분이라 너무 좋아요!"',
+      quote: '"대용량 사서 버린 적이 많았는데 20g 소분이라 신선하고 부담 없이 급여하기 좋아요!"',
       author: '왈이 보호자 · 퍼스트 바이트',
     },
     {
       img: 'assets/product-sweetpotato-stick.png?v=hd',
-      quote: '"고구마 건조 칩 3초 킁킁 하더니 남김없이 다 먹었어요."',
+      quote: '"고구마 건조 칩 3초 킁킁 하더니 입맛 까다로운 우리 아이도 남김없이 먹었어요."',
       author: '보리 보호자 · 고구마 칩',
     },
     {
       img: 'assets/product-pollack-treat.png?v=hd',
-      quote: '"말랑한 식감이라 노령견 아이도 부담 없이 잘 씹어요."',
+      quote: '"말랑하고 촉촉한 식감이라 치아가 약한 노령견 아이도 부담 없이 편하게 잘 씹어요."',
       author: '두부 보호자 · 오리안심 저키',
     },
     {
       img: 'assets/product-sweetpotato-chip.png?v=hd',
-      quote: '"QR 찍고 캘린더에 기록하는 재미가 쏠쏠해요!"',
+      quote: '"간식마다 QR 찍고 캘린더에 반응 기록하는 재미가 쏠쏠해서 매일 챙겨요!"',
       author: '콩이 보호자 · 연어 큐브',
     },
   ],

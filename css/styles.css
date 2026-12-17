@@ -1186,6 +1186,8 @@ img {
   font-weight: 600;
   line-height: 1.55;
   color: var(--ink-navy);
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 .story-card__author {
