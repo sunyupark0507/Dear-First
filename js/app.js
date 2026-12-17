@@ -2054,11 +2054,13 @@
   ];
 
   const HAND_TOWEL_VARIANTS = [
-    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FAF7F0', image: 'assets/towels/mockup-basic.jpg' },
-    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-sweetpotato.jpg' },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-duck.jpg?v=2' },
-    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-salmon.jpg?v=2' },
-    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FAF7F0', image: 'assets/towels/mockup-beef.jpg' },
+    { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/towels/mockup-basic.jpg' },
+    { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-sweetpotato.jpg' },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-duck.jpg?v=2' },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-chicken.jpg' },
+    { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-salmon.jpg?v=2' },
+    { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-beef.jpg' },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-pollack.jpg' },
   ];
 
   const OFFICIAL_GOODS_ITEMS = [
@@ -2087,19 +2089,19 @@
       cat: 'fabric',
       categoryLabel: '패브릭 · 리빙',
       statusTag: 'BEST',
-      badge: 'LIVING · 5종 옵션',
+      badge: 'LIVING · 7종 옵션',
       featured: false,
       sub: 'WALI HAND TOWEL · 205×205mm',
       reviews: '리뷰 128 / 평점 4.9',
       name: '왈이 핸드타올',
-      desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 5종 패턴을 담은 데일리 핸드타올 (205×205mm)',
+      desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 7종 패턴을 담은 데일리 핸드타올 (205×205mm)',
       price: 6000,
       hasWaliVariants: true,
       isTowelMockup: true,
       variants: HAND_TOWEL_VARIANTS,
-      bg: '#FAF7F0',
+      bg: '#FFFFFF',
       image: 'assets/towels/mockup-basic.jpg',
-      tags: ['기본 왈이 6,000원', '변신 4종 +1,000원', '초극세사 · 205×205mm'],
+      tags: ['기본 왈이 6,000원', '변신 6종 +1,000원', '초극세사 · 205×205mm'],
     },
     {
       id: 'goods-sticker-pack',
@@ -2351,7 +2353,7 @@
         size: '205 × 205 mm (오차 ±1~2mm)',
         sizeW: '205mm',
         sizeH: '205mm',
-        composition: '왈이 극세사 핸드타올 1매 (기본 왈이 / 변신 왈이 4종 중 택 1)',
+        composition: '왈이 극세사 핸드타올 1매 (기본 왈이 / 변신 왈이 6종 중 택 1)',
         cautions: [
           '모니터 해상도 및 전사 인쇄 공정상 실제 제품 색상과 다소 차이가 있을 수 있습니다.',
           '원단 재질 특성상 1~2mm 정도의 사이즈 오차 및 미세한 형태 차이가 있을 수 있습니다.',
