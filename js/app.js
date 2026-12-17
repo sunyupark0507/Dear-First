@@ -2057,10 +2057,10 @@
     { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/towels/mockup-basic.jpg' },
     { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-sweetpotato.jpg' },
     { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-duck.jpg?v=2' },
-    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-chicken.jpg' },
+    { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-chicken.jpg?v=2' },
     { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-salmon.jpg?v=2' },
     { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-beef.jpg' },
-    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-pollack.jpg' },
+    { id: 'pollack', label: '황태왈이', short: '황태', extra: 1000, bg: '#FFFFFF', image: 'assets/towels/mockup-pollack.jpg?v=2' },
   ];
 
   const OFFICIAL_GOODS_ITEMS = [
