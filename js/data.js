@@ -509,7 +509,7 @@ window.DEAR_FIRST_DATA = {
     },
     {
       img: 'assets/product-sweetpotato-stick.png?v=hd',
-      quote: '"고구마 건조 칩 3초 킁킁 하더니 입맛 까다로운 우리 아이도 남김없이 먹었어요."',
+      quote: '"입맛 까다로운 보리가 봉지 뜯자마자 달려와서 바삭바삭 한 봉지를 다 비웠어요!"',
       author: '보리 보호자 · 고구마 칩',
     },
     {
