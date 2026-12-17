@@ -2424,11 +2424,127 @@
     };
   }
 
+  const GOODS_REVIEWS = {
+    'goods-keyring': [
+      {
+        stars: '★★★★★',
+        option: '기본 왈이',
+        title: '산책 가방에 달고 다니는데 실물이 훨씬 깔끔해요',
+        body: '투명 아크릴 마감도 매끈하고 고리가 튼튼해서 산책 가방에 달고 다녀도 안심이 돼요. 주변 보호자분들이 어디서 샀냐고 자주 물어보시네요.',
+        author: '박*유',
+        date: '2026.12.14',
+        photo: 'assets/reviews/review-keyring-1.jpg',
+        photoAlt: '산책 캔버스 가방에 건 왈이 아크릴 키링 실사용 사진',
+      },
+      {
+        stars: '★★★★★',
+        option: '구마왈이 (+1,000원)',
+        title: '기본 왈이랑 구마왈이 같이 샀는데 둘 다 만족스러워요',
+        body: '크기가 50mm라 에어팟 케이스나 미니 파우치에 달기에 딱 적당합니다. 보호 필름 떼니까 인쇄 색감이 훨씬 선명해 보여요.',
+        author: '이*현',
+        date: '2026.12.11',
+      },
+      {
+        stars: '★★★★★',
+        option: '연어왈이 (+1,000원)',
+        title: '연어왈이 모양이 독특해서 선물용으로도 좋아요',
+        body: '강아지 키우는 친구 생일 선물로 같이 주문했는데 포장도 깔끔하고 캐릭터가 귀엽다고 좋아하네요.',
+        author: '김*아',
+        date: '2026.12.08',
+      },
+    ],
+    'goods-hand-towel': [
+      {
+        stars: '★★★★★',
+        option: '기본 왈이',
+        title: '산책 후 발 닦아줄 때 쓰려고 샀는데 흡수력이 좋아요',
+        body: '205mm 정사각 크기라 산책 가방에 접어 넣기 딱 편해요. 극세사 원단이라 물기가 금방 닦이고 세탁 후에도 원단이 금방 마릅니다.',
+        author: '정*서',
+        date: '2026.12.15',
+        photo: 'assets/reviews/review-towel-1.jpg',
+        photoAlt: '산책 가방 옆에 접어둔 왈이 핸드타올 실사용 사진',
+      },
+      {
+        stars: '★★★★★',
+        option: '구마왈이 (+1,000원)',
+        title: '색감이 은은해서 욕실에 걸어두기 좋아요',
+        body: '패턴이 과하지 않고 깔끔해서 손 씻고 닦는 용도로 잘 쓰고 있습니다. 테두리 오버로크 마감도 꼼꼼해서 올 풀림이 없어요.',
+        author: '최*윤',
+        date: '2026.12.12',
+      },
+      {
+        stars: '★★★★★',
+        option: '연어왈이 (+1,000원)',
+        title: '원단이 부드러워서 반려견 얼굴 닦아주기도 편해요',
+        body: '자극 없이 부드러운 극세사라 산책하고 돌아와서 발이랑 입 주변 닦아줄 때 매일 꺼내 쓰고 있어요. 다른 색상도 추가 구매할 예정입니다.',
+        author: '한*민',
+        date: '2026.12.07',
+      },
+    ],
+    'goods-sticker-pack': [
+      {
+        stars: '★★★★★',
+        option: '왈이 도감 판 스티커 (1매)',
+        title: '노트북이랑 다이어리에 붙였는데 깔끔하게 잘 떨어져요',
+        body: '칼선이 정확하게 들어가 있어서 떼어낼 때 찢어지지 않고 편해요. 기본 왈이부터 변신한 왈이까지 한 판에 다 들어 있어서 활용도가 높습니다.',
+        author: '윤*지',
+        date: '2026.12.15',
+        photo: 'assets/reviews/review-sticker-1.jpg',
+        photoAlt: '노트북과 다이어리에 붙인 왈이 도감 판 스티커 실사용 사진',
+      },
+      {
+        stars: '★★★★★',
+        option: '왈이 도감 판 스티커 (1매)',
+        title: '투명 폰케이스 뒤에 넣기 좋은 사이즈예요',
+        body: '80×145mm 크기라 휴대폰 케이스나 태블릿에 포인트로 붙이기 적당합니다. 인쇄가 선명하고 유광 코팅이 깔끔해서 만족해요.',
+        author: '강*우',
+        date: '2026.12.10',
+      },
+      {
+        stars: '★★★★★',
+        option: '왈이 도감 판 스티커 (1매)',
+        title: '가격 대비 구성이 알차서 여러 장 쟁여뒀어요',
+        body: '간식 시키면서 장바구니에 같이 담았는데 1,500원에 퀄리티가 정말 괜찮네요. 반려견 간식 보관통에 이름표처럼 붙여뒀습니다.',
+        author: '오*영',
+        date: '2026.12.05',
+      },
+    ],
+    'goods-dog-bandana': [
+      {
+        stars: '★★★★★',
+        option: 'S (550×100mm)',
+        title: '3.5kg 말티즈 S 사이즈 딱 예쁘게 맞아요',
+        body: '면 100%라 가볍고 부드러워서 아이가 목에 둘러도 불편해하지 않아요. 하늘색 바탕에 노란 테두리 조합이 흰 털에 정말 잘 어울립니다.',
+        author: '서*은',
+        date: '2026.12.16',
+        photo: 'assets/reviews/review-scarf-1.jpg',
+        photoAlt: '왈이 반려동물 스카프를 착용한 말티즈 사진',
+      },
+      {
+        stars: '★★★★★',
+        option: 'M (650×150mm)',
+        title: '산책 나갈 때 매어주면 시선을 다 끌어요',
+        body: '오코텍스 인증 원단이라 민감한 피부에도 안심하고 착용시켰어요. 매듭을 살짝 묶어주면 흘러내리지 않고 사진도 잘 나옵니다.',
+        author: '임*호',
+        date: '2026.12.11',
+      },
+      {
+        stars: '★★★★★',
+        option: 'S (550×100mm)',
+        title: '세탁해도 프린팅이 흐려지지 않고 탄탄해요',
+        body: '미온수에 손세탁 한 번 했는데 원단 수축이나 색 빠짐 없이 깔끔해요. 가벼워서 사계절 내내 데일리 산책 아이템으로 쓰기 좋습니다.',
+        author: '조*빈',
+        date: '2026.12.06',
+      },
+    ],
+  };
+
   function renderGoodsDetail(goodsId) {
     const item = findGoodsItem(goodsId);
     const spec = getGoodsMetaSpec(item);
     const variantList = item.variants || WALI_CHARACTER_VARIANTS;
     const reviewCount = (item.reviews.match(/리뷰\s*(\d+)/) || [])[1] || '0';
+    const itemReviews = GOODS_REVIEWS[item.id] || GOODS_REVIEWS['goods-keyring'];
     const relatedGoods = OFFICIAL_GOODS_ITEMS.filter((g) => g.id !== item.id);
 
     return `
@@ -2825,21 +2941,30 @@
                   </div>
                 </div>
                 <div class="gpdp-board-list">
-                  <div class="gpdp-board-row">
-                    <span class="gpdp-board-stars">★★★★★</span>
-                    <strong class="gpdp-board-title">실물이 훨씬 귀엽고 퀄리티가 너무 좋아요!</strong>
-                    <span class="gpdp-board-meta">김*아 · 2026.12.14</span>
-                  </div>
-                  <div class="gpdp-board-row">
-                    <span class="gpdp-board-stars">★★★★★</span>
-                    <strong class="gpdp-board-title">산책 가방에 달고 다니는데 다들 어디서 샀냐고 물어봐요</strong>
-                    <span class="gpdp-board-meta">박*유 · 2026.12.11</span>
-                  </div>
-                  <div class="gpdp-board-row">
-                    <span class="gpdp-board-stars">★★★★★</span>
-                    <strong class="gpdp-board-title">기본 왈이랑 구마왈이 같이 샀는데 너무 만족스러워요</strong>
-                    <span class="gpdp-board-meta">이*현 · 2026.12.08</span>
-                  </div>
+                  ${itemReviews
+                    .map(
+                      (rv) => `
+                    <article class="gpdp-review-card ${rv.photo ? 'has-photo' : ''}">
+                      ${
+                        rv.photo
+                          ? `<div class="gpdp-review-photo">
+                              <img src="${rv.photo}" alt="${rv.photoAlt || item.name}" loading="lazy" decoding="async" />
+                            </div>`
+                          : ''
+                      }
+                      <div class="gpdp-review-body">
+                        <div class="gpdp-review-top">
+                          <span class="gpdp-board-stars">${rv.stars}</span>
+                          <span class="gpdp-review-opt">${rv.option}</span>
+                          <span class="gpdp-board-meta">${rv.author} · ${rv.date}</span>
+                        </div>
+                        <strong class="gpdp-review-title">${rv.title}</strong>
+                        <p class="gpdp-review-text">${rv.body}</p>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
                 </div>
               </div>
             </section>
