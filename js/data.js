@@ -509,17 +509,17 @@ window.DEAR_FIRST_DATA = {
     },
     {
       img: 'assets/product-sweetpotato-stick.png?v=hd',
-      quote: '"입맛 까다로운 보리가 봉지 뜯자마자 달려와서 바삭바삭 한 봉지를 다 비웠어요!"',
+      quote: '"입맛 까다로운 보리가 봉지 뜯자마자 달려와서 남김없이 한 봉지를 다 비웠어요!"',
       author: '보리 보호자 · 고구마 칩',
     },
     {
       img: 'assets/product-pollack-treat.png?v=hd',
-      quote: '"말랑하고 촉촉한 식감이라 치아가 약한 노령견 아이도 부담 없이 편하게 잘 씹어요."',
+      quote: '"부드러운 식감이라 치아가 약한 노령견 아이도 부담 없이 편하게 잘 먹어요."',
       author: '두부 보호자 · 오리안심 저키',
     },
     {
       img: 'assets/product-sweetpotato-chip.png?v=hd',
-      quote: '"간식마다 QR 찍고 캘린더에 반응 기록하는 재미가 쏠쏠해서 매일 챙겨요!"',
+      quote: '"간식마다 QR 찍고 캘린더에 반응 기록하는 재미가 있어서 매일 챙겨주게 돼요!"',
       author: '콩이 보호자 · 연어 큐브',
     },
   ],
