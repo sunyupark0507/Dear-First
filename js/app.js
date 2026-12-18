@@ -549,7 +549,7 @@
                   <h2 class="pdp-pg-display">DEAR FIRST<br />FIRST BITE<br />SINGLE TREAT</h2>
                   <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
                   <div class="pdp-pg-poster-img">
-                    <img src="${isFirstBite ? 'assets/product-first-bite-wide.jpg' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                    <img src="${isFirstBite ? 'assets/product-first-bite-sq.jpg?v=2' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
@@ -874,7 +874,7 @@
             <div class="ab-principles__grid">
               <article class="ab-pr-card ab-pr-card--1">
                 <div class="ab-pr-card__media">
-                  <img src="assets/product-first-bite.png" alt="퍼스트 바이트 샘플러" loading="lazy" decoding="async" />
+                  <img src="assets/product-first-bite-sq.jpg?v=2" alt="퍼스트 바이트 샘플러" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
                   <div class="ab-pr-card__body-inner">

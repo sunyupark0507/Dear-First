@@ -19,13 +19,14 @@ window.DEAR_FIRST_DATA = {
       saleRate: 17,
       vipPrice: 18600,
       vipRate: 38,
-      image: 'assets/product-first-bite-sq.jpg',
+      image: 'assets/product-first-bite-sq.jpg?v=2',
       gallery: [
-        { src: 'assets/product-first-bite-sq.jpg', alt: '퍼스트 바이트 6종 올인원 파우치 구성' },
-        { src: 'assets/product-first-bite.png', alt: '퍼스트 바이트 6종 올인원 박스' },
-        { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
+        { src: 'assets/product-first-bite-sq.jpg?v=2', alt: '퍼스트 바이트 6종 올인원 파우치 구성' },
+        { src: 'assets/snacks/snack-pollack-cube.jpg', alt: '황태 동결건조 큐브' },
         { src: 'assets/snacks/snack-duck-jerky.jpg', alt: '오리안심 소프트 저키' },
-        { src: 'assets/snacks/snack-salmon-cube.jpg', alt: '연어 동결건조 큐브' },
+        { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
+        { src: 'assets/snacks/snack-salmon-stick.jpg', alt: '연어껍질 츄(스틱)' },
+        { src: 'assets/snacks/snack-beef-chew.jpg', alt: '소고기 힘줄(아킬레스) 츄' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
       ],
       categories: ['all', 'first-bite-set', 'first-bite-20g'],
@@ -502,10 +503,10 @@ window.DEAR_FIRST_DATA = {
 
   firstBiteContents: [
     {
-      code: 'DF-CB001 · 닭가슴살',
-      name: '닭가슴살 동결건조 큐브 (20g)',
-      tag: '동결건조 · 바삭 · 고단백 입문',
-      img: 'assets/snacks/snack-chicken-cube.jpg',
+      code: 'DF-PL001 · 황태',
+      name: '황태 동결건조 큐브 (20g)',
+      tag: '동결건조 · 바삭 · 무염 보양 간식',
+      img: 'assets/snacks/snack-pollack-cube.jpg',
     },
     {
       code: 'DF-DM002 · 오리안심',
@@ -514,22 +515,22 @@ window.DEAR_FIRST_DATA = {
       img: 'assets/snacks/snack-duck-jerky.jpg',
     },
     {
-      code: 'DF-BF001 · 소고기',
-      name: '소고기 우둔살 육포 (20g)',
-      tag: '저온 건조 · 쫄깃 · 진한 육향',
-      img: 'assets/snacks/snack-beef-cube.jpg',
+      code: 'DF-CB001 · 닭가슴살',
+      name: '닭가슴살 동결건조 큐브 (20g)',
+      tag: '동결건조 · 바삭 · 고단백 입문',
+      img: 'assets/snacks/snack-chicken-cube.jpg',
     },
     {
-      code: 'DF-SM001 · 연어',
-      name: '연어 동결건조 큐브 (20g)',
-      tag: '동결건조 · 바삭 · 오메가3 피모 케어',
-      img: 'assets/snacks/snack-salmon-cube.jpg',
+      code: 'DF-SM002 · 연어',
+      name: '연어껍질 츄(스틱) (20g)',
+      tag: '저온 건조 · 오독·질깃 · 오메가3 피모 케어',
+      img: 'assets/snacks/snack-salmon-stick.jpg',
     },
     {
-      code: 'DF-PL001 · 황태',
-      name: '황태 동결건조 큐브 (20g)',
-      tag: '동결건조 · 바삭 · 무염 보양 간식',
-      img: 'assets/snacks/snack-pollack-cube.jpg',
+      code: 'DF-BF002 · 소고기',
+      name: '소고기 힘줄(아킬레스) 츄 (20g)',
+      tag: '장시간 저온 건조 · 단단·오래 씹는 · 치석 케어',
+      img: 'assets/snacks/snack-beef-chew.jpg',
     },
     {
       code: 'DF-SP002 · 고구마',
@@ -541,7 +542,7 @@ window.DEAR_FIRST_DATA = {
 
   stories: [
     {
-      img: 'assets/product-first-bite-sq.jpg',
+      img: 'assets/product-first-bite-sq.jpg?v=2',
       quote: '"대용량 사서 버린 적이 많았는데 20g 소분이라 신선하고 부담 없이 급여하기 좋아요!"',
       author: '왈이 보호자 · 퍼스트 바이트',
     },
