@@ -182,12 +182,16 @@ body {
   }
 }
 
-.products-grid-4 .product-card {
+.products-grid-4 .product-card,
+.goods-grid .goods-card {
   animation: cardFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.products-grid-4 .product-card:nth-child(2) { animation-delay: 0.04s; }
-.products-grid-4 .product-card:nth-child(3) { animation-delay: 0.08s; }
-.products-grid-4 .product-card:nth-child(4) { animation-delay: 0.12s; }
+.products-grid-4 .product-card:nth-child(2),
+.goods-grid .goods-card:nth-child(2) { animation-delay: 0.04s; }
+.products-grid-4 .product-card:nth-child(3),
+.goods-grid .goods-card:nth-child(3) { animation-delay: 0.08s; }
+.products-grid-4 .product-card:nth-child(4),
+.goods-grid .goods-card:nth-child(4) { animation-delay: 0.12s; }
 .products-grid-4 .product-card:nth-child(5) { animation-delay: 0.14s; }
 .products-grid-4 .product-card:nth-child(6) { animation-delay: 0.18s; }
 .products-grid-4 .product-card:nth-child(7) { animation-delay: 0.22s; }

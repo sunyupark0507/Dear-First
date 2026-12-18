@@ -2245,7 +2245,7 @@
               </p>
             </div>
             <div class="goods-hero__visual" aria-hidden="true">
-              <img src="assets/goods-hero-wali.png" alt="" decoding="async" />
+              <img src="assets/goods-hero-wali.png?v=1000" alt="" decoding="async" />
             </div>
           </div>
         </section>
