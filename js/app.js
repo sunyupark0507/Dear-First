@@ -2138,7 +2138,7 @@
       hasWaliVariants: false,
       isScarfMockup: true,
       bg: '#FFFFFF',
-      image: 'assets/goods-scarf-mockup.jpg?v=2',
+      image: 'assets/goods-scarf-mockup.jpg?v=3',
       tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
@@ -2177,7 +2177,7 @@
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=2" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
+        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=3" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
       </div>
     `;
   }
