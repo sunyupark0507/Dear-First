@@ -254,7 +254,7 @@
             </div>
             <div class="store-btns">
               <a href="#bite-archive" class="pill pill--yellow store-btn">앱 화면 둘러보기 →</a>
-              <a href="https://sunyupark0507.github.io/dear-first-app/?v=57" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
+              <a href="https://sunyupark0507.github.io/dear-first-app/?v=59" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
             </div>
           </div>
 
@@ -946,7 +946,7 @@
   /* ------------------------------------------------------------------------
      WEB 04: BITE ARCHIVE APP PAGE (Pethroom Robot Lab Inspired Showcase)
      ------------------------------------------------------------------------ */
-  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=57';
+  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=59';
 
   const BITE_ARCHIVE_SCREENS = [
     {
@@ -2046,7 +2046,7 @@
   const WALI_CHARACTER_VARIANTS = [
     { id: 'basic', label: '기본 왈이', short: '기본', extra: 0, bg: '#FFFFFF', image: 'assets/keyrings/mockup-basic.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
     { id: 'sweetpotato', label: '구마왈이', short: '구마', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-sweetpotato.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
-    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-duck.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
+    { id: 'duck', label: '오리왈이', short: '오리', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-duck.jpg?v=3', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
     { id: 'chicken', label: '꼬꼬왈이', short: '꼬꼬', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-chicken.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
     { id: 'salmon', label: '연어왈이', short: '연어', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-salmon.jpg?v=2', isPhotoMockup: true, sizeW: '57mm', sizeH: '50mm', isWide: true },
     { id: 'beef', label: '음메왈이', short: '음메', extra: 1000, bg: '#FFFFFF', image: 'assets/keyrings/mockup-beef.jpg?v=2', isPhotoMockup: true, sizeW: '50mm', sizeH: '50mm', isWide: false },
@@ -2072,7 +2072,7 @@
       badge: 'KEYRING · 7종 옵션',
       featured: true,
       sub: 'ACRYLIC KEYRING · 50×50 / 57×50mm',
-      reviews: '리뷰 766 / 평점 4.9',
+      reviews: '리뷰 3 / 평점 4.9',
       name: '왈이 아크릴 키링',
       desc: '기본 왈이부터 변신 왈이 6종까지 옵션으로 골라 담는 양면 투명 아크릴 키링 (D링 고리 포함)',
       price: 4000,
@@ -2092,7 +2092,7 @@
       badge: 'LIVING · 7종 옵션',
       featured: false,
       sub: 'WALI HAND TOWEL · 205×205mm',
-      reviews: '리뷰 128 / 평점 4.9',
+      reviews: '리뷰 3 / 평점 4.9',
       name: '왈이 핸드타올',
       desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 7종 패턴을 담은 데일리 핸드타올 (205×205mm)',
       price: 6000,
@@ -2111,7 +2111,7 @@
       badge: 'STATIONERY · 판 스티커',
       featured: false,
       sub: 'WALI SHEET STICKER · 80×145mm',
-      reviews: '리뷰 214 / 평점 5.0',
+      reviews: '리뷰 3 / 평점 5.0',
       name: '왈이 도감 판 스티커',
       desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
       price: 1500,
@@ -2131,14 +2131,14 @@
       badge: 'PET WEAR · 면 100%',
       featured: false,
       sub: 'COTTON PET SCARF · S / M / L',
-      reviews: '리뷰 162 / 평점 4.9',
+      reviews: '리뷰 3 / 평점 4.9',
       name: '왈이 반려동물 스카프',
       desc: 'OEKO-TEX® 인증 프리미엄 면 100% 원단에 산뜻한 하늘색과 노랑 오버로크 마감을 더한 왈이 삼각 스카프',
       price: 15000,
       hasWaliVariants: false,
       isScarfMockup: true,
-      bg: '#FAF7F0',
-      image: 'assets/wali-about.png',
+      bg: '#FFFFFF',
+      image: 'assets/goods-scarf-mockup.jpg',
       tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
@@ -2177,38 +2177,7 @@
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <svg class="scarf-mockup__svg" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="scarfFabric" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#E6F5FE"/>
-              <stop offset="55%" stop-color="#D7EEFC"/>
-              <stop offset="100%" stop-color="#CBE7FA"/>
-            </linearGradient>
-            <filter id="scarfShadow" x="-8%" y="-10%" width="116%" height="135%">
-              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1B2A43" flood-opacity="0.14" />
-            </filter>
-          </defs>
-          <polygon
-            points="18,18 622,18 320,214"
-            fill="url(#scarfFabric)"
-            stroke="#F4D348"
-            stroke-width="8"
-            stroke-linejoin="round"
-            filter="url(#scarfShadow)"
-          />
-          <polygon
-            points="28,24 612,24 320,205"
-            fill="none"
-            stroke="#E5BE24"
-            stroke-width="1.5"
-            stroke-dasharray="4 3"
-            opacity="0.75"
-          />
-        </svg>
-        <div class="scarf-mockup__art">
-          <img src="assets/wali-about.png" alt="" loading="lazy" decoding="async" />
-          <span class="scarf-mockup__word">Wari</span>
-        </div>
+        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
       </div>
     `;
   }
@@ -2251,7 +2220,7 @@
           <div class="container goods-hero__inner">
             <div class="goods-hero__copy">
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
-              <h1 class="goods-hero__title">DAILY WITH WALI</h1>
+              <h1 class="goods-hero__title">DA<span class="kern-il">I</span><span class="kern-ly">L</span>Y WITH <span class="kern-wa">W</span>ALI</h1>
               <p class="goods-hero__desc">
                 새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
                 간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는<br />
@@ -2527,7 +2496,7 @@
         body: '면 100%라 가볍고 부드러워서 아이가 목에 둘러도 불편해하지 않아요. 하늘색 바탕에 노란 테두리 조합이 흰 털에 정말 잘 어울립니다.',
         author: '서*은',
         date: '2026.12.11',
-        photo: 'assets/reviews/review-scarf-1.jpg',
+        photo: 'assets/reviews/review-scarf-1.jpg?v=2',
         photoAlt: '왈이 반려동물 스카프를 착용한 말티즈 사진',
       },
       {
@@ -2545,8 +2514,8 @@
     const item = findGoodsItem(goodsId);
     const spec = getGoodsMetaSpec(item);
     const variantList = item.variants || WALI_CHARACTER_VARIANTS;
-    const reviewCount = (item.reviews.match(/리뷰\s*(\d+)/) || [])[1] || '0';
     const itemReviews = GOODS_REVIEWS[item.id] || GOODS_REVIEWS['goods-keyring'];
+    const reviewCount = String(itemReviews.length);
     const relatedGoods = OFFICIAL_GOODS_ITEMS.filter((g) => g.id !== item.id);
 
     return `
@@ -2566,7 +2535,9 @@
             <!-- Left Square Gallery -->
             <div class="gpdp-img-area">
               <div class="gpdp-main-box ${item.isPhoto ? 'is-photo' : ''}" id="gpdpMainBox" style="background:#FFFFFF;">
-                <button type="button" class="gpdp-wish-circle" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">♡</button>
+                <button type="button" class="gpdp-wish-circle is-unliked" id="gpdpWishCircle" aria-label="관심상품 등록" aria-pressed="false">
+                  <img src="assets/icon-heart.png" alt="" class="gpdp-wish-heart-img" />
+                </button>
                 ${
                   item.hasWaliVariants
                     ? `<button type="button" class="gpdp-slide-btn gpdp-slide-btn--prev" id="gpdpPrevBtn" aria-label="이전 옵션 이미지">‹</button>
@@ -3175,8 +3146,9 @@
     const toggleWish = () => {
       wished = !wished;
       if ($wishCircle) {
-        $wishCircle.textContent = wished ? '♥' : '♡';
         $wishCircle.classList.toggle('is-wished', wished);
+        $wishCircle.classList.toggle('is-liked', wished);
+        $wishCircle.classList.toggle('is-unliked', !wished);
         $wishCircle.setAttribute('aria-pressed', String(wished));
       }
       if ($wishBtn) $wishBtn.classList.toggle('is-wished', wished);
@@ -3742,15 +3714,30 @@
     }
   });
 
+  const $scrollTopBtn = document.getElementById('scrollTopBtn');
+  const updateScrollTopBtn = () => {
+    if (!$scrollTopBtn) return;
+    $scrollTopBtn.classList.toggle('is-visible', window.scrollY > 240);
+  };
+  if ($scrollTopBtn) {
+    $scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   window.addEventListener(
     'scroll',
     () => {
       $header.classList.toggle('is-scrolled', window.scrollY > 8);
+      updateScrollTopBtn();
     },
     { passive: true }
   );
 
-  window.addEventListener('hashchange', () => renderApp({ animate: true }));
+  window.addEventListener('hashchange', () => {
+    renderApp({ animate: true });
+    updateScrollTopBtn();
+  });
 
   // Initial render
   renderCart();
