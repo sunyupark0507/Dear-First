@@ -24,7 +24,7 @@
       {
         id: 'first-bite',
         name: '퍼스트 바이트 샘플러 (6종 올인원)',
-        image: 'assets/product-first-bite-v2.jpg',
+        image: 'assets/product-first-bite-sq.jpg',
         price: 18600,
         modeLabel: 'RE:BITE 정기구독 (25% 추가할인)',
         qty: 1,
@@ -475,9 +475,25 @@
                 </div>
               </div>
 
+              ${
+                isFirstBite
+                  ? `
+              <!-- 6-Pack Sampler Composition Option Selector -->
+              <div class="pdp-option-box">
+                <label class="pdp-option-label" for="pdpSamplerOptionSelect">6종 샘플러 구성 선택</label>
+                <select class="pdp-option-select" id="pdpSamplerOptionSelect">
+                  <option value="6종 올인원 기본 구성 (황태·오리·닭·연어·소고기·고구마)">6종 올인원 기본 구성 (황태·오리·닭·연어·소고기·고구마)</option>
+                  <option value="육류 선호 6팩 (닭×2 · 오리×2 · 소고기×2)">육류 선호 6팩 (닭×2 · 오리×2 · 소고기×2)</option>
+                  <option value="저알러지 6팩 (황태×2 · 연어×2 · 고구마×2)">저알러지 6팩 (황태×2 · 연어×2 · 고구마×2)</option>
+                  <option value="부드러운 식감 6팩 (오리×2 · 연어×2 · 고구마×2)">부드러운 식감 6팩 (오리×2 · 연어×2 · 고구마×2)</option>
+                </select>
+              </div>`
+                  : ''
+              }
+
               <!-- Quantity Box -->
               <div class="pdp-qty-box">
-                <div class="pdp-qty-name">${product.name}</div>
+                <div class="pdp-qty-name" id="pdpQtyOptionName">${isFirstBite ? '6종 올인원 기본 구성 (황태·오리·닭·연어·소고기·고구마)' : product.name}</div>
                 <div class="pdp-qty-bottom">
                   <div class="pdp-stepper">
                     <button type="button" class="pdp-step-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
@@ -533,7 +549,7 @@
                   <h2 class="pdp-pg-display">DEAR FIRST<br />FIRST BITE<br />SINGLE TREAT</h2>
                   <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
                   <div class="pdp-pg-poster-img">
-                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                    <img src="${isFirstBite ? 'assets/product-first-bite-wide.jpg' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
@@ -3812,6 +3828,14 @@
     },
     { passive: true }
   );
+
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('#pdpSamplerOptionSelect');
+    if (sel) {
+      const nameEl = document.getElementById('pdpQtyOptionName');
+      if (nameEl) nameEl.textContent = sel.value;
+    }
+  });
 
   window.addEventListener('hashchange', () => {
     renderApp({ animate: true });
