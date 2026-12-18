@@ -2700,18 +2700,12 @@
                 ${
                   item.isScarfMockup
                     ? `<div class="gpdp-lookbook-section">
-                        <h3 class="gpdp-section-accent">WEARING LOOKBOOK</h3>
-                        <p class="gpdp-lookbook-sub">4mm 노란색 오버로크 마감과 가벼운 면 100% 원단으로 산책과 일상 어디에나 산뜻하게 어울립니다.</p>
-                        <div class="gpdp-lookbook-grid">
-                          <figure class="gpdp-lookbook-card">
-                            <img src="assets/scarf-wear-1.jpg" alt="왈이 반려동물 스카프 S 사이즈 착용 말티즈" loading="lazy" decoding="async" />
-                            <figcaption><strong>S 사이즈 착용</strong><span>3.5kg 말티즈 · 실내 데일리 컷</span></figcaption>
-                          </figure>
-                          <figure class="gpdp-lookbook-card">
-                            <img src="assets/scarf-wear-2.jpg" alt="왈이 반려동물 스카프 M 사이즈 착용 토이푸들" loading="lazy" decoding="async" />
-                            <figcaption><strong>M 사이즈 착용</strong><span>5.2kg 토이푸들 · 야외 산책 컷</span></figcaption>
-                          </figure>
-                        </div>
+                        <h3 class="gpdp-section-accent">WEARING CUT</h3>
+                        <p class="gpdp-lookbook-sub">4mm 노란색 오버로크 마감과 가벼운 면 100% 원단으로 산책할 때 부담 없이 가볍게 착용할 수 있습니다.</p>
+                        <figure class="gpdp-lookbook-single">
+                          <img src="assets/scarf-wear-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 산책 착용 비숑" loading="lazy" decoding="async" />
+                          <figcaption><strong>S 사이즈 착용</strong><span>4.2kg 비숑 프리제 · 산책 일상 컷</span></figcaption>
+                        </figure>
                       </div>`
                     : ''
                 }

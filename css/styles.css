@@ -7360,6 +7360,42 @@ img {
   word-break: keep-all;
 }
 
+.gpdp-lookbook-single {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+  background: #faf7f0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #eceef2;
+}
+
+.gpdp-lookbook-single img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gpdp-lookbook-single figcaption {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.gpdp-lookbook-single figcaption strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.gpdp-lookbook-single figcaption span {
+  color: #6b7688;
+  font-size: 12px;
+}
+
 .gpdp-lookbook-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7402,7 +7438,43 @@ img {
 }
 
 @media (max-width: 640px) {
-  .gpdp-lookbook-grid {
+  .gpdp-lookbook-single {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+  background: #faf7f0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #eceef2;
+}
+
+.gpdp-lookbook-single img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gpdp-lookbook-single figcaption {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.gpdp-lookbook-single figcaption strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.gpdp-lookbook-single figcaption span {
+  color: #6b7688;
+  font-size: 12px;
+}
+
+.gpdp-lookbook-grid {
     grid-template-columns: 1fr;
   }
 }
