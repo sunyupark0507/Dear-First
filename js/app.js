@@ -2701,23 +2701,18 @@
                 ${
                   item.isScarfMockup
                     ? `<div class="gpdp-lookbook-section">
-                        <h3 class="gpdp-section-accent">WEARING CUT</h3>
-                        <p class="gpdp-lookbook-sub">4mm 노란색 오버로크 마감과 가벼운 면 100% 원단으로 산책할 때 부담 없이 가볍게 착용할 수 있습니다.</p>
                         <div class="gpdp-wear-carousel" id="gpdpWearCarousel">
                           <div class="gpdp-wear-stage">
                             <div class="gpdp-wear-track" id="gpdpWearTrack">
-                              <figure class="gpdp-wear-slide is-active">
-                                <img src="assets/scarf-wear-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 산책 착용 비숑 프리제" loading="lazy" decoding="async" />
-                                <figcaption><strong>S 사이즈 착용</strong><span>4.2kg 비숑 프리제 · 산책 보도블록 컷</span></figcaption>
-                              </figure>
-                              <figure class="gpdp-wear-slide">
-                                <img src="assets/reviews/review-scarf-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 실내 착용 말티즈" loading="lazy" decoding="async" />
-                                <figcaption><strong>S 사이즈 착용</strong><span>3.5kg 말티즈 · 실내 일상 컷</span></figcaption>
-                              </figure>
-                              <figure class="gpdp-wear-slide">
-                                <img src="assets/scarf-wear-2.jpg" alt="왈이 반려동물 스카프 M 사이즈 공원 산책 착용 토이푸들" loading="lazy" decoding="async" />
-                                <figcaption><strong>M 사이즈 착용</strong><span>5.2kg 토이푸들 · 공원 산책 컷</span></figcaption>
-                              </figure>
+                              <div class="gpdp-wear-slide">
+                                <img src="assets/scarf-wear-1.jpg?v=2" alt="왈이 반려동물 스카프 착용샷 1" loading="lazy" decoding="async" />
+                              </div>
+                              <div class="gpdp-wear-slide">
+                                <img src="assets/reviews/review-scarf-1.jpg?v=2" alt="왈이 반려동물 스카프 착용샷 2" loading="lazy" decoding="async" />
+                              </div>
+                              <div class="gpdp-wear-slide">
+                                <img src="assets/scarf-wear-2.jpg" alt="왈이 반려동물 스카프 착용샷 3" loading="lazy" decoding="async" />
+                              </div>
                             </div>
                             <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--prev" id="gpdpWearPrev" aria-label="이전 착용샷">‹</button>
                             <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--next" id="gpdpWearNext" aria-label="다음 착용샷">›</button>
@@ -3237,9 +3232,10 @@
       });
     }
 
-    // RedPrinting-style Auto-Sliding Wearing Cut Carousel (Scarf PDP)
+    // RedPrinting-style Auto-Sliding Photo-Only Wearing Carousel (Scarf PDP)
     const wearCarousel = document.getElementById('gpdpWearCarousel');
     if (wearCarousel) {
+      const track = document.getElementById('gpdpWearTrack');
       const slides = Array.from(wearCarousel.querySelectorAll('.gpdp-wear-slide'));
       const bars = Array.from(wearCarousel.querySelectorAll('.gpdp-wear-bar'));
       const prevBtn = document.getElementById('gpdpWearPrev');
@@ -3249,7 +3245,7 @@
 
       const setWearSlide = (next) => {
         wearIdx = (next + slides.length) % slides.length;
-        slides.forEach((el, i) => el.classList.toggle('is-active', i === wearIdx));
+        if (track) track.style.transform = `translateX(-${wearIdx * 100}%)`;
         bars.forEach((el, i) => el.classList.toggle('is-active', i === wearIdx));
       };
 
