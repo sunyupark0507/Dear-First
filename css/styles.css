@@ -7346,6 +7346,67 @@ img {
   object-position: center 52%;
 }
 
+/* Scarf Editorial Wearing Lookbook inside Detail Page */
+.gpdp-lookbook-section {
+  padding: 56px 0 40px;
+  border-top: 1px solid #eceef2;
+  text-align: center;
+}
+
+.gpdp-lookbook-sub {
+  font-size: 14px;
+  color: rgba(27, 42, 67, 0.72);
+  margin: 0 0 28px;
+  word-break: keep-all;
+}
+
+.gpdp-lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gpdp-lookbook-card {
+  margin: 0;
+  text-align: left;
+  background: #faf7f0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #eceef2;
+}
+
+.gpdp-lookbook-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gpdp-lookbook-card figcaption {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.gpdp-lookbook-card figcaption strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.gpdp-lookbook-card figcaption span {
+  color: #6b7688;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .gpdp-lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .scarf-mockup__svg {
   width: 100%;
   height: 100%;

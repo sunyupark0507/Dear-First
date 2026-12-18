@@ -2138,7 +2138,7 @@
       hasWaliVariants: false,
       isScarfMockup: true,
       bg: '#FFFFFF',
-      image: 'assets/goods-scarf-mockup.jpg',
+      image: 'assets/goods-scarf-mockup.jpg?v=2',
       tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
@@ -2177,7 +2177,7 @@
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
+        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=2" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
       </div>
     `;
   }
@@ -2692,6 +2692,25 @@
                             </div>
                           `
                           ).join('')}
+                        </div>
+                      </div>`
+                    : ''
+                }
+
+                ${
+                  item.isScarfMockup
+                    ? `<div class="gpdp-lookbook-section">
+                        <h3 class="gpdp-section-accent">WEARING LOOKBOOK</h3>
+                        <p class="gpdp-lookbook-sub">4mm 노란색 오버로크 마감과 가벼운 면 100% 원단으로 산책과 일상 어디에나 산뜻하게 어울립니다.</p>
+                        <div class="gpdp-lookbook-grid">
+                          <figure class="gpdp-lookbook-card">
+                            <img src="assets/scarf-wear-1.jpg" alt="왈이 반려동물 스카프 S 사이즈 착용 말티즈" loading="lazy" decoding="async" />
+                            <figcaption><strong>S 사이즈 착용</strong><span>3.5kg 말티즈 · 실내 데일리 컷</span></figcaption>
+                          </figure>
+                          <figure class="gpdp-lookbook-card">
+                            <img src="assets/scarf-wear-2.jpg" alt="왈이 반려동물 스카프 M 사이즈 착용 토이푸들" loading="lazy" decoding="async" />
+                            <figcaption><strong>M 사이즈 착용</strong><span>5.2kg 토이푸들 · 야외 산책 컷</span></figcaption>
+                          </figure>
                         </div>
                       </div>`
                     : ''
