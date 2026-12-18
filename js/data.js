@@ -7,11 +7,11 @@ window.DEAR_FIRST_DATA = {
   products: [
     {
       id: 'first-bite',
-      badge: 'BEST 01',
+      badge: 'BEST 01 · 120g',
       featured: true,
-      name: '퍼스트 바이트 샘플러 (6종 올인원)',
-      desc: '6가지 단일 원료 20g 소분 파우치 + 24p 첫 취향 가이드북 + QR 도감 스탬프 포함',
-      shortDesc: '6가지 단일 원료 20g 파우치 + 가이드북 + QR 도감 스탬프',
+      name: '퍼스트 바이트 샘플러 (20g×6팩)',
+      desc: '6가지 단일 원료 20g 소분 파우치(총 120g) + 24p 첫 취향 가이드북 + QR 도감 스탬프 포함',
+      shortDesc: '20g×6팩 (총 120g) · 6가지 단일 원료 + 가이드북 + QR 도감 스탬프',
       reviews: '4',
       rating: '4.9',
       originPrice: 29900,
@@ -29,7 +29,7 @@ window.DEAR_FIRST_DATA = {
         { src: 'assets/snacks/snack-beef-chew.jpg', alt: '소고기 힘줄(아킬레스) 츄' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
       ],
-      categories: ['all', 'first-bite-set', 'first-bite-20g'],
+      categories: ['all', 'first-bite-set'],
       sections: ['best', 'shop'],
       hasDetailPage: true,
       code: 'DF-FB001',
@@ -570,3 +570,56 @@ window.DEAR_FIRST_DATA = {
     { id: 'daily-bite-80g', label: 'DAILY BITE 80g' },
   ],
 };
+
+/* Expand the 12 single-ingredient snacks into distinct FIRST BITE 20g & DAILY BITE 80g SKUs */
+(function () {
+  const data = window.DEAR_FIRST_DATA;
+  if (!data || !Array.isArray(data.products)) return;
+
+  const firstBiteSet = data.products.find((p) => p.id === 'first-bite');
+  const singleSnacks = data.products.filter((p) => p.id !== 'first-bite');
+
+  const get20gPricing = (code) => {
+    if (String(code || '').startsWith('DF-BF')) {
+      return { originPrice: 6500, salePrice: 5400, saleRate: 17, vipPrice: 4100, vipRate: 37 };
+    }
+    if (String(code || '').startsWith('DF-SM')) {
+      return { originPrice: 6200, salePrice: 5200, saleRate: 16, vipPrice: 3900, vipRate: 37 };
+    }
+    return { originPrice: 5900, salePrice: 4900, saleRate: 17, vipPrice: 3700, vipRate: 37 };
+  };
+
+  const firstBite20gItems = singleSnacks.map((base) => {
+    const pricing = get20gPricing(base.code);
+    return {
+      ...base,
+      id: base.id,
+      name: `${base.name} 20g`,
+      badge: `20g · ${base.code}`,
+      weight: '20g (FIRST BITE 소분 체험용)',
+      desc: `[FIRST BITE 20g] ${base.desc}`,
+      shortDesc: `20g 소분 체험 · ${base.shortDesc}`,
+      ...pricing,
+      categories: ['all', 'first-bite-20g'],
+      sections: base.sections.includes('best') ? ['best', 'shop'] : ['shop'],
+    };
+  });
+
+  const dailyBite80gItems = singleSnacks.map((base) => ({
+    ...base,
+    id: `${base.id}-80g`,
+    name: `${base.name} 80g`,
+    badge: `80g · ${base.code}`,
+    weight: '80g (DAILY BITE 데일리 본품)',
+    desc: `[DAILY BITE 80g] ${base.desc}`,
+    shortDesc: `80g 데일리 본품 · ${base.shortDesc}`,
+    categories: ['all', 'daily-bite-80g'],
+    sections: base.sections.includes('new') ? ['new', 'shop'] : ['shop'],
+  }));
+
+  data.products = [
+    ...(firstBiteSet ? [firstBiteSet] : []),
+    ...firstBite20gItems,
+    ...dailyBite80gItems,
+  ];
+})();
