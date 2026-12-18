@@ -24,7 +24,7 @@
       {
         id: 'first-bite',
         name: '퍼스트 바이트 샘플러 (6종 올인원)',
-        image: 'assets/product-first-bite.png',
+        image: 'assets/product-first-bite-v2.jpg',
         price: 18600,
         modeLabel: 'RE:BITE 정기구독 (25% 추가할인)',
         qty: 1,

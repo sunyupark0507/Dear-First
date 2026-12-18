@@ -20,8 +20,9 @@ window.DEAR_FIRST_DATA = {
       saleRate: 17,
       vipPrice: 18600,
       vipRate: 38,
-      image: 'assets/product-first-bite.png',
+      image: 'assets/product-first-bite-v2.jpg',
       gallery: [
+        { src: 'assets/product-first-bite-v2.jpg', alt: '퍼스트 바이트 6종 올인원 파우치 구성' },
         { src: 'assets/product-first-bite.png', alt: '퍼스트 바이트 6종 올인원 박스' },
         { src: 'assets/product-chicken-20g.png?v=hd', alt: '닭가슴살 20g 소분' },
         { src: 'assets/product-sweetpotato-stick.png?v=hd', alt: '꿀고구마 건조 칩' },
