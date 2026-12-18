@@ -2497,7 +2497,7 @@
         body: '면 100%라 가볍고 부드러워서 아이가 목에 둘러도 불편해하지 않아요. 하늘색 바탕에 노란 테두리 조합이 흰 털에 정말 잘 어울립니다.',
         author: '서*은',
         date: '2026.12.11',
-        photo: 'assets/reviews/review-scarf-1.jpg?v=3',
+        photo: 'assets/reviews/review-scarf-1.jpg?v=4',
         photoAlt: '왈이 반려동물 스카프를 착용한 말티즈 사진',
       },
       {
@@ -2705,13 +2705,13 @@
                           <div class="gpdp-wear-stage">
                             <div class="gpdp-wear-track" id="gpdpWearTrack">
                               <div class="gpdp-wear-slide">
-                                <img src="assets/scarf-wear-1.jpg?v=3" alt="왈이 반려동물 스카프 착용샷 1" loading="lazy" decoding="async" />
+                                <img src="assets/scarf-wear-1.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 1" loading="lazy" decoding="async" />
                               </div>
                               <div class="gpdp-wear-slide">
-                                <img src="assets/reviews/review-scarf-1.jpg?v=3" alt="왈이 반려동물 스카프 착용샷 2" loading="lazy" decoding="async" />
+                                <img src="assets/reviews/review-scarf-1.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 2" loading="lazy" decoding="async" />
                               </div>
                               <div class="gpdp-wear-slide">
-                                <img src="assets/scarf-wear-2.jpg?v=3" alt="왈이 반려동물 스카프 착용샷 3" loading="lazy" decoding="async" />
+                                <img src="assets/scarf-wear-2.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 3" loading="lazy" decoding="async" />
                               </div>
                             </div>
                             <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--prev" id="gpdpWearPrev" aria-label="이전 착용샷">‹</button>
