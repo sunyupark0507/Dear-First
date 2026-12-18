@@ -7323,6 +7323,7 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7335,15 +7336,35 @@ img {
   display: block;
 }
 
-.gpdp-size-figure .scarf-mockup {
-  aspect-ratio: auto;
-  height: 100%;
+.scarf-mockup__wali-text {
+  position: absolute;
+  top: 52.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 2.55cqw;
+  font-weight: normal;
+  line-height: 1;
+  color: var(--ink-navy);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.gpdp-size-figure.is-scarf-s-fig,
+.gpdp-size-figure.is-scarf-m-fig,
+.gpdp-size-figure.is-scarf-l-fig {
   overflow: hidden;
 }
 
+.gpdp-size-figure .scarf-mockup {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
 .gpdp-size-figure .scarf-mockup__img {
-  object-fit: cover;
-  object-position: center 52%;
+  object-fit: contain;
 }
 
 /* Scarf Editorial Wearing Lookbook inside Detail Page */
@@ -7358,6 +7379,116 @@ img {
   color: rgba(27, 42, 67, 0.72);
   margin: 0 0 28px;
   word-break: keep-all;
+}
+
+.gpdp-wear-carousel {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.gpdp-wear-stage {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #faf7f0;
+  border: 1px solid #eceef2;
+}
+
+.gpdp-wear-track {
+  position: relative;
+  width: 100%;
+}
+
+.gpdp-wear-slide {
+  display: none;
+  margin: 0;
+  text-align: left;
+  animation: wearFadeIn 0.35s ease;
+}
+
+.gpdp-wear-slide.is-active {
+  display: block;
+}
+
+@keyframes wearFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.gpdp-wear-slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gpdp-wear-slide figcaption {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  background: #faf7f0;
+}
+
+.gpdp-wear-slide figcaption strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.gpdp-wear-slide figcaption span {
+  color: #6b7688;
+  font-size: 12px;
+}
+
+.gpdp-wear-arrow {
+  position: absolute;
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-navy);
+  border: 1px solid rgba(27, 42, 67, 0.12);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+  z-index: 3;
+}
+
+.gpdp-wear-arrow:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gpdp-wear-arrow--prev { left: 14px; }
+.gpdp-wear-arrow--next { right: 14px; }
+
+.gpdp-wear-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gpdp-wear-bar {
+  height: 3.5px;
+  border: none;
+  padding: 0;
+  border-radius: 99px;
+  background: #dfe4ec;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.gpdp-wear-bar.is-active {
+  background: var(--bg-navy);
 }
 
 .gpdp-lookbook-single {
@@ -7438,7 +7569,117 @@ img {
 }
 
 @media (max-width: 640px) {
-  .gpdp-lookbook-single {
+  .gpdp-wear-carousel {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.gpdp-wear-stage {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #faf7f0;
+  border: 1px solid #eceef2;
+}
+
+.gpdp-wear-track {
+  position: relative;
+  width: 100%;
+}
+
+.gpdp-wear-slide {
+  display: none;
+  margin: 0;
+  text-align: left;
+  animation: wearFadeIn 0.35s ease;
+}
+
+.gpdp-wear-slide.is-active {
+  display: block;
+}
+
+@keyframes wearFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.gpdp-wear-slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gpdp-wear-slide figcaption {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  background: #faf7f0;
+}
+
+.gpdp-wear-slide figcaption strong {
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.gpdp-wear-slide figcaption span {
+  color: #6b7688;
+  font-size: 12px;
+}
+
+.gpdp-wear-arrow {
+  position: absolute;
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-navy);
+  border: 1px solid rgba(27, 42, 67, 0.12);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+  z-index: 3;
+}
+
+.gpdp-wear-arrow:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gpdp-wear-arrow--prev { left: 14px; }
+.gpdp-wear-arrow--next { right: 14px; }
+
+.gpdp-wear-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gpdp-wear-bar {
+  height: 3.5px;
+  border: none;
+  padding: 0;
+  border-radius: 99px;
+  background: #dfe4ec;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.gpdp-wear-bar.is-active {
+  background: var(--bg-navy);
+}
+
+.gpdp-lookbook-single {
   max-width: 620px;
   margin: 0 auto;
   text-align: left;

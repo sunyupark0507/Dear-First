@@ -2138,7 +2138,7 @@
       hasWaliVariants: false,
       isScarfMockup: true,
       bg: '#FFFFFF',
-      image: 'assets/goods-scarf-mockup.jpg?v=3',
+      image: 'assets/goods-scarf-mockup.jpg?v=4',
       tags: ['S (550×100)', 'M (650×150)', 'L (750×190)'],
     },
   ];
@@ -2177,7 +2177,8 @@
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=3" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
+        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=4" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
+        <span class="scarf-mockup__wali-text" aria-hidden="true">WALI</span>
       </div>
     `;
   }
@@ -2702,10 +2703,31 @@
                     ? `<div class="gpdp-lookbook-section">
                         <h3 class="gpdp-section-accent">WEARING CUT</h3>
                         <p class="gpdp-lookbook-sub">4mm 노란색 오버로크 마감과 가벼운 면 100% 원단으로 산책할 때 부담 없이 가볍게 착용할 수 있습니다.</p>
-                        <figure class="gpdp-lookbook-single">
-                          <img src="assets/scarf-wear-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 산책 착용 비숑" loading="lazy" decoding="async" />
-                          <figcaption><strong>S 사이즈 착용</strong><span>4.2kg 비숑 프리제 · 산책 일상 컷</span></figcaption>
-                        </figure>
+                        <div class="gpdp-wear-carousel" id="gpdpWearCarousel">
+                          <div class="gpdp-wear-stage">
+                            <div class="gpdp-wear-track" id="gpdpWearTrack">
+                              <figure class="gpdp-wear-slide is-active">
+                                <img src="assets/scarf-wear-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 산책 착용 비숑 프리제" loading="lazy" decoding="async" />
+                                <figcaption><strong>S 사이즈 착용</strong><span>4.2kg 비숑 프리제 · 산책 보도블록 컷</span></figcaption>
+                              </figure>
+                              <figure class="gpdp-wear-slide">
+                                <img src="assets/reviews/review-scarf-1.jpg?v=2" alt="왈이 반려동물 스카프 S 사이즈 실내 착용 말티즈" loading="lazy" decoding="async" />
+                                <figcaption><strong>S 사이즈 착용</strong><span>3.5kg 말티즈 · 실내 일상 컷</span></figcaption>
+                              </figure>
+                              <figure class="gpdp-wear-slide">
+                                <img src="assets/scarf-wear-2.jpg" alt="왈이 반려동물 스카프 M 사이즈 공원 산책 착용 토이푸들" loading="lazy" decoding="async" />
+                                <figcaption><strong>M 사이즈 착용</strong><span>5.2kg 토이푸들 · 공원 산책 컷</span></figcaption>
+                              </figure>
+                            </div>
+                            <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--prev" id="gpdpWearPrev" aria-label="이전 착용샷">‹</button>
+                            <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--next" id="gpdpWearNext" aria-label="다음 착용샷">›</button>
+                          </div>
+                          <div class="gpdp-wear-progress" id="gpdpWearProgress" role="tablist" aria-label="착용샷 슬라이드 선택">
+                            <button type="button" class="gpdp-wear-bar is-active" data-wear-idx="0" aria-label="1번 착용샷"></button>
+                            <button type="button" class="gpdp-wear-bar" data-wear-idx="1" aria-label="2번 착용샷"></button>
+                            <button type="button" class="gpdp-wear-bar" data-wear-idx="2" aria-label="3번 착용샷"></button>
+                          </div>
+                        </div>
                       </div>`
                     : ''
                 }
@@ -3213,6 +3235,46 @@
           window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
         }
       });
+    }
+
+    // RedPrinting-style Auto-Sliding Wearing Cut Carousel (Scarf PDP)
+    const wearCarousel = document.getElementById('gpdpWearCarousel');
+    if (wearCarousel) {
+      const slides = Array.from(wearCarousel.querySelectorAll('.gpdp-wear-slide'));
+      const bars = Array.from(wearCarousel.querySelectorAll('.gpdp-wear-bar'));
+      const prevBtn = document.getElementById('gpdpWearPrev');
+      const nextBtn = document.getElementById('gpdpWearNext');
+      let wearIdx = 0;
+      let wearTimer = null;
+
+      const setWearSlide = (next) => {
+        wearIdx = (next + slides.length) % slides.length;
+        slides.forEach((el, i) => el.classList.toggle('is-active', i === wearIdx));
+        bars.forEach((el, i) => el.classList.toggle('is-active', i === wearIdx));
+      };
+
+      const startWearAuto = () => {
+        if (wearTimer) clearInterval(wearTimer);
+        wearTimer = setInterval(() => {
+          if (!document.body.contains(wearCarousel)) {
+            clearInterval(wearTimer);
+            return;
+          }
+          setWearSlide(wearIdx + 1);
+        }, 3800);
+      };
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { setWearSlide(wearIdx - 1); startWearAuto(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { setWearSlide(wearIdx + 1); startWearAuto(); });
+      bars.forEach((bar) => {
+        bar.addEventListener('click', () => {
+          setWearSlide(Number(bar.dataset.wearIdx || 0));
+          startWearAuto();
+        });
+      });
+      wearCarousel.addEventListener('mouseenter', () => { if (wearTimer) clearInterval(wearTimer); });
+      wearCarousel.addEventListener('mouseleave', startWearAuto);
+      startWearAuto();
     }
   }
 
