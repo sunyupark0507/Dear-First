@@ -2705,13 +2705,19 @@
                           <div class="gpdp-wear-stage">
                             <div class="gpdp-wear-track" id="gpdpWearTrack">
                               <div class="gpdp-wear-slide">
-                                <img src="assets/scarf-wear-1.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 1" loading="lazy" decoding="async" />
+                                <img src="assets/scarf-wear-1.jpg?v=5" alt="왈이 반려동물 스카프 착용샷 1" loading="lazy" decoding="async" />
                               </div>
                               <div class="gpdp-wear-slide">
-                                <img src="assets/reviews/review-scarf-1.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 2" loading="lazy" decoding="async" />
+                                <img src="assets/scarf-wear-2.jpg?v=5" alt="왈이 반려동물 스카프 착용샷 2" loading="lazy" decoding="async" />
                               </div>
                               <div class="gpdp-wear-slide">
-                                <img src="assets/scarf-wear-2.jpg?v=4" alt="왈이 반려동물 스카프 착용샷 3" loading="lazy" decoding="async" />
+                                <img src="assets/scarf-wear-3.jpg?v=5" alt="왈이 반려동물 스카프 착용샷 3" loading="lazy" decoding="async" />
+                              </div>
+                              <div class="gpdp-wear-slide">
+                                <img src="assets/scarf-wear-4.jpg?v=5" alt="왈이 반려동물 스카프 착용샷 4" loading="lazy" decoding="async" />
+                              </div>
+                              <div class="gpdp-wear-slide">
+                                <img src="assets/scarf-wear-5.jpg?v=5" alt="왈이 반려동물 스카프 착용샷 5" loading="lazy" decoding="async" />
                               </div>
                             </div>
                             <button type="button" class="gpdp-wear-arrow gpdp-wear-arrow--prev" id="gpdpWearPrev" aria-label="이전 착용샷">‹</button>
@@ -2721,6 +2727,8 @@
                             <button type="button" class="gpdp-wear-bar is-active" data-wear-idx="0" aria-label="1번 착용샷"></button>
                             <button type="button" class="gpdp-wear-bar" data-wear-idx="1" aria-label="2번 착용샷"></button>
                             <button type="button" class="gpdp-wear-bar" data-wear-idx="2" aria-label="3번 착용샷"></button>
+                            <button type="button" class="gpdp-wear-bar" data-wear-idx="3" aria-label="4번 착용샷"></button>
+                            <button type="button" class="gpdp-wear-bar" data-wear-idx="4" aria-label="5번 착용샷"></button>
                           </div>
                         </div>
                       </div>`
