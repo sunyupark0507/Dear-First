@@ -484,7 +484,7 @@
                   <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>GOOD JOB KIT<br />TRAINING SET</h2>
                   <span class="pdp-pg-tag-bar">DF-GJ001 · 큐브형 / 스틱형 + 휴대용 틴케이스</span>
                   <div class="pdp-pg-poster-img">
-                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                    <img src="assets/product-good-job-poster.jpg" alt="${product.name} 훈련 보상 급여 컷" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
