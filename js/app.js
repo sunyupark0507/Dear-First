@@ -209,7 +209,7 @@
             </div>
             <div class="store-btns">
               <a href="#bite-archive" class="pill pill--yellow store-btn">앱 화면 둘러보기 →</a>
-              <a href="https://sunyupark0507.github.io/dear-first-app/?v=69" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
+              <a href="https://sunyupark0507.github.io/dear-first-app/?v=70" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
             </div>
           </div>
 
@@ -1149,7 +1149,7 @@
   /* ------------------------------------------------------------------------
      WEB 04: BITE ARCHIVE APP PAGE (Pethroom Robot Lab Inspired Showcase)
      ------------------------------------------------------------------------ */
-  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=69';
+  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=70';
 
   const BITE_ARCHIVE_SCREENS = [
     {
