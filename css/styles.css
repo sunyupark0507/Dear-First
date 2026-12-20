@@ -5825,6 +5825,10 @@ img {
   margin-right: -0.07em;
 }
 
+.goods-hero__title .kern-ar {
+  margin-right: 0.06em;
+}
+
 .goods-hero__desc {
   font-size: 14px;
   line-height: 1.75;

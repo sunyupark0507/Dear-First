@@ -2415,7 +2415,7 @@
           <div class="container goods-hero__inner">
             <div class="goods-hero__copy">
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
-              <h1 class="goods-hero__title">DA<span class="kern-il">I</span><span class="kern-ly">L</span>Y WITH <span class="kern-wa">W</span>ARI</h1>
+              <h1 class="goods-hero__title">DA<span class="kern-il">I</span><span class="kern-ly">L</span>Y WITH <span class="kern-wa">W</span><span class="kern-ar">A</span>RI</h1>
               <p class="goods-hero__desc">
                 새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
                 간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는<br />
