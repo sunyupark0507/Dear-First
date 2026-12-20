@@ -98,19 +98,21 @@
     const newProducts = DATA.products.filter((p) => p.sections.includes('new'));
 
     return `
-      <!-- 01 / THE REASON WE EXIST -->
+      <!-- 01 / DISCOVER TOGETHER -->
       <section class="hero-main">
         <div class="hero-main__bg">
           <img src="assets/hero-main.png?v=wali-scarf2" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
-            <h1 class="hero-main__title">THE REASON<br />WE EXIST</h1>
-            <p class="hero-main__desc">
-              디어퍼스트는 한 입의 기록으로 우리 아이의 진짜 취향을 발견하는 <strong>BITE ARCHIVE 앱</strong>을 중심으로 설계합니다.
-              단일 원료 간식의 QR을 스캔해 캘린더에 반응을 남기고, 변신하는 왈이 도감과 취향 리포트로
-              실패 없는 다음 한 입을 이어갑니다.
-            </p>
+            <h1 class="hero-main__title">DISCOVER<br />TOGETHER.</h1>
+            <div class="hero-main__copy">
+              <p class="hero-main__sub">한 입마다, 새로운 발견.</p>
+              <p class="hero-main__desc">
+                우리 아이가 어떤 맛을 좋아하는지 알아가는 작은 순간부터, 서로를 더 깊이 이해하는 일상까지.<br />
+                디어퍼스트는 반려견과 보호자가 함께하는 모든 처음을 즐거운 발견으로 만들어갑니다.
+              </p>
+            </div>
             <a href="#products" class="pill pill--yellow hero-main__cta">ALL PRODUCTS &nbsp;→</a>
           </div>
         </div>
