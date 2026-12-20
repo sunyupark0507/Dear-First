@@ -333,6 +333,274 @@
   /* ------------------------------------------------------------------------
      WEB 02-1: PRODUCT DETAIL PAGE (Clean D2C Hero + Akiii-Style Full-Width Tabs)
      ------------------------------------------------------------------------ */
+  function renderPdpEditorialCuts(product, isFirstBite) {
+    if (product.id === 'welcome-kit') {
+      return `
+                <div class="pdp-pg pdp-pg--poster">
+                  <p class="pdp-pg-kicker">처음 만나는 한 입에<br /><strong>초보 반려인을 위한 가이드북을 더했습니다.</strong></p>
+                  <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>WELCOME KIT<br />FIRST GUIDE</h2>
+                  <span class="pdp-pg-tag-bar">DF-WK001 · 20g×6팩 + 초보 반려인을 위한 가이드북</span>
+                  <div class="pdp-pg-poster-img">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--white">
+                  <span class="pdp-kit-pill pdp-kit-pill--yellow">GUIDEBOOK · 24 PAGES</span>
+                  <h3 class="pdp-kit-h3">초보 보호자를 위한 24p 첫 취향 가이드북</h3>
+                  <p class="pdp-kit-sub">간식만 덜렁 보내드리지 않아요. 처음 입양한 보호자도 시행착오 없이 급여할 수 있도록<br />원료별 특징, 알러지 체크표, QR 도감 활용법까지 한 권에 담았습니다.</p>
+                  <div class="pdp-kit-chapters">
+                    <div class="pdp-kit-chapter">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CH.01</span>
+                      <div>
+                        <h4>첫 간식 알러지 &amp; 반응 체크리스트</h4>
+                        <p>급여 전후 귀·피부·배변 상태를 3단계로 기록해 안전하게 원료를 검증하는 방법</p>
+                      </div>
+                    </div>
+                    <div class="pdp-kit-chapter">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CH.02</span>
+                      <div>
+                        <h4>6가지 단일 원료 &amp; 식감별 급여 가이드</h4>
+                        <p>바삭·말랑·쫄깃·단단 식감별 추천 견종, 치아 상태별 적정 급여량과 불려먹기 팁</p>
+                      </div>
+                    </div>
+                    <div class="pdp-kit-chapter">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CH.03</span>
+                      <div>
+                        <h4>BITE ARCHIVE QR 취향 도감 활용법</h4>
+                        <p>파우치 뒷면 QR을 스캔해 6종 변신 왈이 도감을 수집하고 최애 간식을 찾는 루틴</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--cream">
+                  <span class="pdp-kit-pill pdp-kit-pill--navy">WELCOME ROUTINE</span>
+                  <h3 class="pdp-kit-h3">Welcome kit로 시작하는 첫 취향 3단계</h3>
+                  <div class="pdp-kit-steps-3">
+                    <div class="pdp-kit-step-card is-yellow">
+                      <span class="pdp-kit-step-kicker">STEP 01</span>
+                      <h4>20g×6팩<br />부담 없는 시식</h4>
+                      <p>대용량 버릴 걱정 없이 6가지 원료와 식감을 소량씩 먼저 경험해요.</p>
+                    </div>
+                    <div class="pdp-kit-step-card is-blue">
+                      <span class="pdp-kit-step-kicker">STEP 02</span>
+                      <h4>24p 가이드북<br />알러지 체크</h4>
+                      <p>원료별 급여 팁과 체크리스트로 안전하게 첫 반응을 살펴요.</p>
+                    </div>
+                    <div class="pdp-kit-step-card is-navy">
+                      <span class="pdp-kit-step-kicker">STEP 03</span>
+                      <h4>QR 스캔<br />왈이 도감 수집</h4>
+                      <p>파우치 QR로 3초 만에 기록하고 최애 간식 리포트를 완성해요.</p>
+                    </div>
+                  </div>
+                </div>
+      `;
+    }
+
+    if (product.id === 'discovery-box') {
+      return `
+                <div class="pdp-pg pdp-pg--poster pdp-pg--poster-navy">
+                  <p class="pdp-pg-kicker">특별한 날 강아지와<br /><strong>특별한 경험과 추억을!</strong></p>
+                  <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>DISCOVERY BOX<br />THEME PACK</h2>
+                  <span class="pdp-pg-tag-bar">DF-DB001 · 4가지 시즌 테마 팩 선택</span>
+                  <div class="pdp-pg-poster-img">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--white">
+                  <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">4 SEASONAL THEME PACKS</span>
+                  <h3 class="pdp-kit-h3">기념일마다 골라 담는 4가지 테마 팩</h3>
+                  <p class="pdp-kit-sub">특별한 날 강아지와 특별한 경험과 추억을 만들 수 있는 테마별 체험용 소분 간식입니다.</p>
+                  <div class="pdp-kit-theme-grid">
+                    <div class="pdp-kit-theme-card is-cream">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy">WINTER EDITION</span>
+                      <h4>크리스마스 팩</h4>
+                      <ul>
+                        <li>소고기 우둔살 육포(저키)</li>
+                        <li>소고기 힘줄(아킬레스) 츄</li>
+                        <li>강아지용 단호박 케이크 키트</li>
+                      </ul>
+                    </div>
+                    <div class="pdp-kit-theme-card is-yellow">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">BIRTHDAY EDITION</span>
+                      <h4>생일축하해 팩</h4>
+                      <ul>
+                        <li>닭고기 미역국 키트</li>
+                        <li>강아지용 단호박 케이크 키트</li>
+                        <li>고구마 건조 칩</li>
+                      </ul>
+                    </div>
+                    <div class="pdp-kit-theme-card is-blue">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy">NEW YEAR EDITION</span>
+                      <h4>해피뉴이어 팩</h4>
+                      <ul>
+                        <li>소고기 떡국 키트</li>
+                        <li>고구마 말랭이 스틱</li>
+                        <li>소고기 우둔살 육포(저키)</li>
+                      </ul>
+                    </div>
+                    <div class="pdp-kit-theme-card is-oat">
+                      <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CHUSEOK EDITION</span>
+                      <h4>즐거운 한가위 팩</h4>
+                      <ul>
+                        <li>고구마 송편 키트</li>
+                        <li>전모양 쿠키</li>
+                        <li>황태채 / 황태 스틱</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--cream">
+                  <span class="pdp-kit-pill pdp-kit-pill--yellow">HOW TO CELEBRATE</span>
+                  <h3 class="pdp-kit-h3">3분 만에 완성하는 우리 아이 기념일 테이블</h3>
+                  <div class="pdp-kit-steps-3">
+                    <div class="pdp-kit-step-card is-white">
+                      <span class="pdp-kit-step-kicker">01 · UNBOX</span>
+                      <h4>테마 박스 오픈</h4>
+                      <p>리본과 메시지 카드가 담긴 기프트 박스를 열어요.</p>
+                    </div>
+                    <div class="pdp-kit-step-card is-white">
+                      <span class="pdp-kit-step-kicker">02 · PREPARE</span>
+                      <h4>스페셜 키트 준비</h4>
+                      <p>단호박 케이크·미역국·떡국·송편 키트를 간편하게 완성해요.</p>
+                    </div>
+                    <div class="pdp-kit-step-card is-white">
+                      <span class="pdp-kit-step-kicker">03 · ARCHIVE</span>
+                      <h4>추억 한 입 기록</h4>
+                      <p>기념일 급여 사진과 반응을 BITE ARCHIVE 캘린더에 남겨요.</p>
+                    </div>
+                  </div>
+                </div>
+      `;
+    }
+
+    if (product.id === 'good-job-kit') {
+      return `
+                <div class="pdp-pg pdp-pg--poster pdp-pg--poster-blue">
+                  <p class="pdp-pg-kicker">일상적인 칭찬과 훈련을 위한<br /><strong>간편 휴대 간식 세트!</strong></p>
+                  <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>GOOD JOB KIT<br />TRAINING SET</h2>
+                  <span class="pdp-pg-tag-bar">DF-GJ001 · 큐브형 / 스틱형 + 휴대용 틴케이스</span>
+                  <div class="pdp-pg-poster-img">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--white">
+                  <span class="pdp-kit-pill pdp-kit-pill--navy">2 TRAINING TYPES</span>
+                  <h3 class="pdp-kit-h3">훈련 스타일에 맞춰 고르는 큐브형 · 스틱형</h3>
+                  <p class="pdp-kit-sub">즉각적인 칭찬 보상에는 한 입 큐브형 팩을, 오래 집중하는 노즈워크·산책 훈련에는 스틱형 팩을 추천해요.</p>
+                  <div class="pdp-kit-compare-2">
+                    <div class="pdp-kit-compare-card">
+                      <div class="pdp-kit-compare-head is-yellow">
+                        <span>OPTION A · 큐브형 팩</span>
+                        <h4>바삭한 한 입 즉각 보상</h4>
+                      </div>
+                      <div class="pdp-kit-compare-body">
+                        <ul>
+                          <li>닭가슴살 동결건조 큐브</li>
+                          <li>오리안심 동결건조 큐브</li>
+                          <li>황태 동결건조 큐브</li>
+                          <li>연어 동결건조 큐브</li>
+                        </ul>
+                        <p class="pdp-kit-compare-rec">추천: 앉아·기다려 기본 예절 · 빠른 연속 칭찬</p>
+                      </div>
+                    </div>
+                    <div class="pdp-kit-compare-card">
+                      <div class="pdp-kit-compare-head is-blue">
+                        <span>OPTION B · 스틱형 팩</span>
+                        <h4>쪼개 주는 집중·노즈워크 보상</h4>
+                      </div>
+                      <div class="pdp-kit-compare-body">
+                        <ul>
+                          <li>연어껍질 츄(스틱)</li>
+                          <li>황태채 / 황태 스틱</li>
+                          <li>고구마 말랭이 스틱</li>
+                          <li>(각 20g 소분 파우치 구성)</li>
+                        </ul>
+                        <p class="pdp-kit-compare-rec">추천: 산책 집중 훈련 · 노즈워크 · 리워드 쪼개기</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pdp-kit-sec pdp-kit-sec--navy">
+                  <span class="pdp-kit-pill pdp-kit-pill--yellow">BONUS INCLUDED · 기본 증정</span>
+                  <h3 class="pdp-kit-h3 is-white">전용 휴대용 틴케이스가 함께 제공됩니다</h3>
+                  <p class="pdp-kit-sub is-light">파우치를 통째로 들고 다닐 필요 없이 오늘 산책할 만큼만 소분해 가볍게 챙기세요.</p>
+                  <div class="pdp-kit-tin-grid">
+                    <div class="pdp-kit-tin-card">
+                      <h4>한 손 슬라이드 오픈</h4>
+                      <p>산책 줄을 잡은 채 간편 급여</p>
+                    </div>
+                    <div class="pdp-kit-tin-card">
+                      <h4>기름기 · 부스러기 차단</h4>
+                      <p>주머니·가방 속 깔끔한 보관</p>
+                    </div>
+                    <div class="pdp-kit-tin-card">
+                      <h4>포켓 컴팩트 사이즈</h4>
+                      <p>산책 파우치에 쏙 들어가는 크기</p>
+                    </div>
+                  </div>
+                </div>
+      `;
+    }
+
+    return `
+                <!-- Cut 01: Pethroom Poster Hero (Warm Oat-Cream + Bold Display Type) -->
+                <div class="pdp-pg pdp-pg--poster">
+                  <p class="pdp-pg-kicker">자연에서 온 첫 한 입<br /><strong>통 원물 그대로!</strong></p>
+                  <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>FIRST BITE<br />SINGLE TREAT</h2>
+                  <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
+                  <div class="pdp-pg-poster-img">
+                    <img src="${isFirstBite ? 'assets/product-first-bite-sq.jpg?v=2' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <!-- Cut 02: Pethroom POINT 1 Cut (Navy-Backed Rounded Cream Sheet) -->
+                <div class="pdp-pg-navy-cap">
+                  <div class="pdp-pg pdp-pg--point">
+                    <span class="pdp-pg-pill">POINT 1</span>
+                    <h3 class="pdp-pg-h3">100% 원재료 그대로!</h3>
+                    <p class="pdp-pg-sub">${product.storyTitle || '원물의 결, 영양, 풍미를 그대로 담았습니다.'}</p>
+                    <div class="pdp-pg-bleed-photo">
+                      <img src="assets/hero-about.png?v=hd" alt="반려견 첫 한 입 시식" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cut 03: Pethroom Why Special + 3-Circle Additive-Free Infographic -->
+                <div class="pdp-pg pdp-pg--diagram-wrap">
+                  <h3 class="pdp-pg-h3 pdp-pg-h3--sm">${product.method || '저온 건조 공법'}<br /><span>왜 특별한가요?</span></h3>
+                  <p class="pdp-pg-sub-rich">
+                    ${product.ingredients || '100% 휴먼그레이드 단일 원료'}만을 사용해<br />
+                    <strong>원물 본연의 풍미를 살리고,</strong><br />
+                    <strong>알러지 걱정 없이 첫 시식을 시작할 수 있습니다.</strong>
+                  </p>
+
+                  <div class="pdp-pg-diagram-card">
+                    <h4 class="pdp-pg-diag-title">100% 원재료 그대로</h4>
+                    <div class="pdp-pg-circles">
+                      <div class="pdp-pg-circle">無색소</div>
+                      <div class="pdp-pg-circle">無방부제</div>
+                      <div class="pdp-pg-circle">無첨가제</div>
+                    </div>
+                    <div class="pdp-pg-connector" aria-hidden="true">
+                      <span class="pdp-pg-conn-legs"></span>
+                      <span class="pdp-pg-conn-stem"></span>
+                    </div>
+                    <div class="pdp-pg-zero-bar">인공첨가물 無</div>
+                    <p class="pdp-pg-diag-foot">
+                      우리 아이가 먹는 거니까<br />
+                      <strong>원재료 그대로의 건강만 담았습니다.</strong>
+                    </p>
+                  </div>
+                </div>
+    `;
+  }
+
   function renderProductDetail(productId = state.activeProductId) {
     const product = DATA.products.find((p) => p.id === productId) || DATA.products[0];
     const isFirstBite = product.id === 'first-bite';
@@ -503,55 +771,7 @@
             <div class="pdp-collapsible__inner">
               <!-- 01 / Pethroom-Grade Vertical Graphic Detail Cuts (780px Seamless Editorial Stack) -->
               <section class="pdp-cardnews" id="pdp-detail">
-                <!-- Cut 01: Pethroom Poster Hero (Warm Oat-Cream + Bold Display Type) -->
-                <div class="pdp-pg pdp-pg--poster">
-                  <p class="pdp-pg-kicker">자연에서 온 첫 한 입<br /><strong>통 원물 그대로!</strong></p>
-                  <h2 class="pdp-pg-display">DEAR FIRST<br />FIRST BITE<br />SINGLE TREAT</h2>
-                  <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
-                  <div class="pdp-pg-poster-img">
-                    <img src="${isFirstBite ? 'assets/product-first-bite-sq.jpg?v=2' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
-                  </div>
-                </div>
-
-                <!-- Cut 02: Pethroom POINT 1 Cut (Navy-Backed Rounded Cream Sheet) -->
-                <div class="pdp-pg-navy-cap">
-                  <div class="pdp-pg pdp-pg--point">
-                    <span class="pdp-pg-pill">POINT 1</span>
-                    <h3 class="pdp-pg-h3">100% 원재료 그대로!</h3>
-                    <p class="pdp-pg-sub">${product.storyTitle || '원물의 결, 영양, 풍미를 그대로 담았습니다.'}</p>
-                    <div class="pdp-pg-bleed-photo">
-                      <img src="assets/hero-about.png?v=hd" alt="반려견 첫 한 입 시식" loading="lazy" decoding="async" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Cut 03: Pethroom Why Special + 3-Circle Additive-Free Infographic -->
-                <div class="pdp-pg pdp-pg--diagram-wrap">
-                  <h3 class="pdp-pg-h3 pdp-pg-h3--sm">${product.method || '저온 건조 공법'}<br /><span>왜 특별한가요?</span></h3>
-                  <p class="pdp-pg-sub-rich">
-                    ${product.ingredients || '100% 휴먼그레이드 단일 원료'}만을 사용해<br />
-                    <strong>원물 본연의 풍미를 살리고,</strong><br />
-                    <strong>알러지 걱정 없이 첫 시식을 시작할 수 있습니다.</strong>
-                  </p>
-
-                  <div class="pdp-pg-diagram-card">
-                    <h4 class="pdp-pg-diag-title">100% 원재료 그대로</h4>
-                    <div class="pdp-pg-circles">
-                      <div class="pdp-pg-circle">無색소</div>
-                      <div class="pdp-pg-circle">無방부제</div>
-                      <div class="pdp-pg-circle">無첨가제</div>
-                    </div>
-                    <div class="pdp-pg-connector" aria-hidden="true">
-                      <span class="pdp-pg-conn-legs"></span>
-                      <span class="pdp-pg-conn-stem"></span>
-                    </div>
-                    <div class="pdp-pg-zero-bar">인공첨가물 無</div>
-                    <p class="pdp-pg-diag-foot">
-                      우리 아이가 먹는 거니까<br />
-                      <strong>원재료 그대로의 건강만 담았습니다.</strong>
-                    </p>
-                  </div>
-                </div>
+                ${renderPdpEditorialCuts(product, isFirstBite)}
               </section>
 
               <!-- 02 / Product Specifications & Highlights (Image 1 Structure) -->
