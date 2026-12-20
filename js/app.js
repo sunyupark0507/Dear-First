@@ -531,7 +531,7 @@
                   <h3 class="pdp-kit-h3 is-white">전용 휴대용 틴케이스가 함께 제공됩니다</h3>
                   <p class="pdp-kit-sub is-light">파우치를 통째로 들고 다닐 필요 없이 오늘 산책할 만큼만 소분해 가볍게 챙기세요.</p>
                   <div class="pdp-kit-tin-photo">
-                    <img src="assets/product-tin-case.jpg?v=3" alt="DEAR FIRST 엠보싱 일체형 힌지 틴케이스" loading="lazy" decoding="async" />
+                    <img src="assets/product-tin-case.jpg?v=4" alt="DEAR FIRST 엠보싱 일체형 힌지 틴케이스" loading="lazy" decoding="async" />
                   </div>
                   <div class="pdp-kit-tin-grid">
                     <div class="pdp-kit-tin-card">
