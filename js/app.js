@@ -972,7 +972,7 @@
       step: '07 / 08 · SINGLE INGREDIENT SHOP',
       title: '단일 원료 간식 큐레이션',
       desc: '원료 필터로 20g 소분 샘플러부터 80g 데일리 본품까지 우리 아이에게 꼭 맞는 간식을 골라요.',
-      img: 'assets/app-screens/app-07-snacks.png?v=66',
+      img: 'assets/app-screens/app-07-snacks.png?v=66b',
     },
     {
       id: 'snack-detail',
@@ -980,7 +980,7 @@
       step: '08 / 08 · SNACK DETAIL & GUIDE',
       title: '간식 상세 & 연결된 왈이 도감',
       desc: '간식별 선호도 점수, 연결된 왈이 캐릭터, 이전 반응 기록을 보고 바로 재구매할 수 있어요.',
-      img: 'assets/app-screens/app-08-snack-detail.png?v=66',
+      img: 'assets/app-screens/app-08-snack-detail.png?v=66b',
     },
   ];
 
@@ -1164,7 +1164,7 @@
                 badge: 'STEP 01 · BITE',
                 title: '부담 없는 단일 원료 첫 시식',
                 desc: '육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 20g 소분 파우치로 하나씩 경험하고, 앱에서 간식별 상세 원재료와 식감 정보를 바로 확인해요.',
-                img: 'assets/app-screens/app-07-snacks.png?v=66',
+                img: 'assets/app-screens/app-07-snacks.png?v=66b',
                 alt: 'BITE ARCHIVE 간식 목록 화면',
                 reverse: false,
               },
