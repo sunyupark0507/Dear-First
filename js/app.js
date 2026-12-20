@@ -101,7 +101,7 @@
       <!-- 01 / THE REASON WE EXIST -->
       <section class="hero-main">
         <div class="hero-main__bg">
-          <img src="assets/hero-main.png?v=hd" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-main.png?v=wali-scarf" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
@@ -865,7 +865,7 @@
         <!-- 04 / Closing Color-Coded Brand Manifesto -->
         <section class="ab-closing ab-snap">
           <div class="ab-closing__bg">
-            <img src="assets/hero-main.png?v=hd" alt="" loading="lazy" decoding="async" />
+            <img src="assets/hero-main.png?v=wali-scarf" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="ab-closing__scrim"></div>
           <div class="container ab-closing__inner">
