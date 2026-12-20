@@ -209,7 +209,7 @@
             </div>
             <div class="store-btns">
               <a href="#bite-archive" class="pill pill--yellow store-btn">앱 화면 둘러보기 →</a>
-              <a href="https://sunyupark0507.github.io/dear-first-app/?v=70" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
+              <a href="https://sunyupark0507.github.io/dear-first-app/?v=71" target="_blank" rel="noopener noreferrer" class="pill pill--blue store-btn">BITE ARCHIVE 앱 체험하기 ↗</a>
             </div>
           </div>
 
@@ -337,8 +337,8 @@
     if (product.id === 'welcome-kit') {
       return `
                 <div class="pdp-pg pdp-pg--poster">
-                  <p class="pdp-pg-kicker">처음 만나는 한 입에<br /><strong>초보 반려인을 위한 가이드북을 더했습니다.</strong></p>
                   <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>WELCOME KIT<br />FIRST GUIDE</h2>
+                  <p class="pdp-pg-kicker">처음 만나는 한 입에<br /><strong>초보 반려인을 위한 가이드북을 더했습니다.</strong></p>
                   <span class="pdp-pg-tag-bar">DF-WK001 · 20g×6팩 + 초보 반려인을 위한 가이드북</span>
                   <div class="pdp-pg-poster-img">
                     <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
@@ -401,8 +401,8 @@
     if (product.id === 'discovery-box') {
       return `
                 <div class="pdp-pg pdp-pg--poster pdp-pg--poster-navy">
-                  <p class="pdp-pg-kicker">특별한 날 강아지와<br /><strong>특별한 경험과 추억을!</strong></p>
                   <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>DISCOVERY BOX<br />THEME PACK</h2>
+                  <p class="pdp-pg-kicker">특별한 날 강아지와<br /><strong>특별한 경험과 추억을!</strong></p>
                   <span class="pdp-pg-tag-bar">DF-DB001 · 4가지 시즌 테마 팩 선택</span>
                   <div class="pdp-pg-poster-img">
                     <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
@@ -484,8 +484,8 @@
     if (product.id === 'good-job-kit') {
       return `
                 <div class="pdp-pg pdp-pg--poster pdp-pg--poster-blue">
-                  <p class="pdp-pg-kicker">일상적인 칭찬과 훈련을 위한<br /><strong>간편 휴대 간식 세트!</strong></p>
                   <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>GOOD JOB KIT<br />TRAINING SET</h2>
+                  <p class="pdp-pg-kicker">일상적인 칭찬과 훈련을 위한<br /><strong>간편 휴대 간식 세트!</strong></p>
                   <span class="pdp-pg-tag-bar">DF-GJ001 · 큐브형 / 스틱형 + 휴대용 틴케이스</span>
                   <div class="pdp-pg-poster-img">
                     <img src="assets/product-good-job-poster.jpg?v=2" alt="${product.name} 훈련 보상 급여 컷" loading="lazy" decoding="async" />
@@ -558,8 +558,8 @@
     return `
                 <!-- Cut 01: Pethroom Poster Hero (Warm Oat-Cream + Bold Display Type) -->
                 <div class="pdp-pg pdp-pg--poster">
-                  <p class="pdp-pg-kicker">자연에서 온 첫 한 입<br /><strong>통 원물 그대로!</strong></p>
                   <h2 class="pdp-pg-display"><span class="pdp-pg-display-brand">DEAR FIRST</span>FIRST BITE<br />SINGLE TREAT</h2>
+                  <p class="pdp-pg-kicker">자연에서 온 첫 한 입<br /><strong>통 원물 그대로!</strong></p>
                   <span class="pdp-pg-tag-bar">${product.code || 'DF-STD'} · 100% SINGLE INGREDIENT</span>
                   <div class="pdp-pg-poster-img">
                     <img src="${isFirstBite ? 'assets/product-first-bite-sq.jpg?v=2' : product.image}" alt="${product.name}" loading="lazy" decoding="async" />
@@ -1149,7 +1149,7 @@
   /* ------------------------------------------------------------------------
      WEB 04: BITE ARCHIVE APP PAGE (Pethroom Robot Lab Inspired Showcase)
      ------------------------------------------------------------------------ */
-  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=70';
+  const LIVE_APP_URL = 'https://sunyupark0507.github.io/dear-first-app/?v=71';
 
   const BITE_ARCHIVE_SCREENS = [
     {
