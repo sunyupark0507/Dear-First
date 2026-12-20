@@ -2009,8 +2009,18 @@ img {
   text-align: left;
 }
 .pdp-kit-theme-card {
+  position: relative;
   padding: 26px 24px;
   border-radius: 18px;
+}
+.pdp-kit-theme-icon {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  pointer-events: none;
 }
 .pdp-kit-theme-card.is-cream { background: #faf7f0; }
 .pdp-kit-theme-card.is-yellow { background: #fff099; }

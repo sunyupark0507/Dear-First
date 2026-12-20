@@ -101,7 +101,7 @@
       <!-- 01 / THE REASON WE EXIST -->
       <section class="hero-main">
         <div class="hero-main__bg">
-          <img src="assets/hero-main.png?v=wali-scarf" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-main.png?v=wali-scarf2" alt="반려견과 보호자의 첫 한 입 순간" fetchpriority="high" decoding="async" />
         </div>
         <div class="container">
           <div class="hero-main__content">
@@ -415,6 +415,7 @@
                   <p class="pdp-kit-sub">특별한 날 강아지와 특별한 경험과 추억을 만들 수 있는 테마별 체험용 소분 간식입니다.</p>
                   <div class="pdp-kit-theme-grid">
                     <div class="pdp-kit-theme-card is-cream">
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-christmas.png" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy">WINTER EDITION</span>
                       <h4>크리스마스 팩</h4>
                       <ul>
@@ -424,6 +425,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-yellow">
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-birthday.png" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">BIRTHDAY EDITION</span>
                       <h4>생일축하해 팩</h4>
                       <ul>
@@ -433,6 +435,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-blue">
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-newyear.png" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy">NEW YEAR EDITION</span>
                       <h4>해피뉴이어 팩</h4>
                       <ul>
@@ -442,6 +445,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-oat">
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-chuseok.png" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CHUSEOK EDITION</span>
                       <h4>즐거운 한가위 팩</h4>
                       <ul>
@@ -491,7 +495,7 @@
                 <div class="pdp-kit-sec pdp-kit-sec--white">
                   <span class="pdp-kit-pill pdp-kit-pill--navy">2 TRAINING TYPES</span>
                   <h3 class="pdp-kit-h3">훈련 스타일에 맞춰 고르는 큐브형 · 스틱형</h3>
-                  <p class="pdp-kit-sub">즉각적인 칭찬 보상에는 한 입 큐브형 팩을, 오래 집중하는 노즈워크·산책 훈련에는 스틱형 팩을 추천해요.</p>
+                  <p class="pdp-kit-sub">즉각적인 칭찬 보상에는 한 입 큐브형 팩을,<br />오래 집중하는 노즈워크·산책 훈련에는 스틱형 팩을 추천해요.</p>
                   <div class="pdp-kit-compare-2">
                     <div class="pdp-kit-compare-card">
                       <div class="pdp-kit-compare-head is-yellow">
@@ -1103,7 +1107,7 @@
         <!-- 04 / Closing Color-Coded Brand Manifesto -->
         <section class="ab-closing ab-snap">
           <div class="ab-closing__bg">
-            <img src="assets/hero-main.png?v=wali-scarf" alt="" loading="lazy" decoding="async" />
+            <img src="assets/hero-main.png?v=wali-scarf2" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="ab-closing__scrim"></div>
           <div class="container ab-closing__inner">
@@ -2623,28 +2627,32 @@
       {
         stars: '★★★★★',
         option: '구마왈이 (+1,000원)',
-        title: '색감이 은은해서 욕실에 걸어두기 좋아요',
-        body: '패턴이 과하지 않고 깔끔해서 손 씻고 닦는 용도로 잘 쓰고 있습니다. 테두리 오버로크 마감도 꼼꼼해서 올 풀림이 없어요.',
+        title: '목욕 후 털 물기 닦아주기 딱 좋은 부드러운 극세사예요',
+        body: '자극 없이 보들보들해서 목욕이나 산책 후에 몸 닦아줄 때 아이가 편안해해요. 테두리 오버로크 마감도 꼼꼼해서 올 풀림이 없습니다.',
         author: '최*윤',
         date: '2026.12.15',
+        photo: 'assets/review-towel-1.jpg',
+        photoAlt: '구마왈이 핸드타올로 푸들 털을 닦아주는 실사용 사진',
       },
       {
         stars: '★★★★★',
         option: '기본 왈이',
         title: '산책 후 발 닦아줄 때 쓰려고 샀는데 흡수력이 좋아요',
-        body: '205mm 정사각 크기라 산책 가방에 접어 넣기 딱 편해요. 극세사 원단이라 물기가 금방 닦이고 세탁 후에도 원단이 금방 마릅니다.',
+        body: '205mm 정사각 크기라 현관에 두고 산책 돌아오자마자 발 닦아주기 딱 편해요. 극세사 원단이라 물기가 금방 닦이고 세탁 후에도 금방 마릅니다.',
         author: '정*서',
         date: '2026.12.12',
-        photo: 'assets/reviews/review-towel-1.jpg',
-        photoAlt: '산책 가방 옆에 접어둔 왈이 핸드타올 실사용 사진',
+        photo: 'assets/review-towel-2.jpg',
+        photoAlt: '기본 왈이 핸드타올로 산책 후 강아지 발을 닦아주는 실사용 사진',
       },
       {
         stars: '★★★★★',
-        option: '연어왈이 (+1,000원)',
+        option: '구마왈이 (+1,000원)',
         title: '원단이 부드러워서 반려견 얼굴 닦아주기도 편해요',
-        body: '자극 없이 부드러운 극세사라 산책하고 돌아와서 발이랑 입 주변 닦아줄 때 매일 꺼내 쓰고 있어요. 다른 색상도 추가 구매할 예정입니다.',
+        body: '자극 없이 부드러운 극세사라 물 마시고 나서 입 주변이나 얼굴 닦아줄 때 매일 꺼내 쓰고 있어요. 다른 색상도 추가 구매할 예정입니다.',
         author: '한*민',
         date: '2026.12.07',
+        photo: 'assets/review-towel-3.jpg',
+        photoAlt: '구마왈이 핸드타올로 리트리버 얼굴을 닦아주는 실사용 사진',
       },
     ],
     'goods-sticker-pack': [
@@ -2678,29 +2686,33 @@
     'goods-dog-bandana': [
       {
         stars: '★★★★★',
+        option: 'S (550×100mm)',
+        title: '하늘색에 노란 테두리가 흰 털에 정말 잘 어울려요',
+        body: '면 100%라 가볍고 부드러워서 아이가 목에 둘러도 불편해하지 않아요. 카페 나들이 갈 때 매어줬는데 사진이 너무 귀엽게 잘 나옵니다.',
+        author: '서*은',
+        date: '2026.12.16',
+        photo: 'assets/review-scarf-1.jpg',
+        photoAlt: '왈이 반려동물 스카프 S 사이즈를 착용한 포메라니안 사진',
+      },
+      {
+        stars: '★★★★★',
         option: 'M (650×150mm)',
         title: '산책 나갈 때 매어주면 시선을 다 끌어요',
-        body: '오코텍스 인증 원단이라 민감한 피부에도 안심하고 착용시켰어요. 매듭을 살짝 묶어주면 흘러내리지 않고 사진도 잘 나옵니다.',
+        body: '오코텍스 인증 원단이라 민감한 피부에도 안심하고 착용시켰어요. 매듭을 살짝 묶어주면 공원에서 뛰어놀아도 흘러내리지 않고 탄탄합니다.',
         author: '임*호',
-        date: '2026.12.16',
-      },
-      {
-        stars: '★★★★★',
-        option: 'S (550×100mm)',
-        title: '3.5kg 말티즈 S 사이즈 딱 예쁘게 맞아요',
-        body: '면 100%라 가볍고 부드러워서 아이가 목에 둘러도 불편해하지 않아요. 하늘색 바탕에 노란 테두리 조합이 흰 털에 정말 잘 어울립니다.',
-        author: '서*은',
         date: '2026.12.11',
-        photo: 'assets/reviews/review-scarf-1.jpg?v=4',
-        photoAlt: '왈이 반려동물 스카프를 착용한 말티즈 사진',
+        photo: 'assets/review-scarf-2.jpg',
+        photoAlt: '산책길에서 왈이 반려동물 스카프 M 사이즈를 착용한 강아지 사진',
       },
       {
         stars: '★★★★★',
-        option: 'S (550×100mm)',
-        title: '세탁해도 프린팅이 흐려지지 않고 탄탄해요',
-        body: '미온수에 손세탁 한 번 했는데 원단 수축이나 색 빠짐 없이 깔끔해요. 가벼워서 사계절 내내 데일리 산책 아이템으로 쓰기 좋습니다.',
+        option: 'L (750×190mm)',
+        title: '대형견 L 사이즈도 넉넉하고 프린팅이 선명해요',
+        body: '리트리버 목둘레에도 여유롭게 잘 맞고 미온수에 손세탁했는데 원단 수축이나 색 빠짐 없이 깔끔해요. 사계절 내내 데일리로 쓰기 좋습니다.',
         author: '조*빈',
         date: '2026.12.06',
+        photo: 'assets/review-scarf-3.jpg',
+        photoAlt: '왈이 반려동물 스카프 L 사이즈를 착용한 리트리버 사진',
       },
     ],
   };
