@@ -84,11 +84,6 @@
               <span class="price-rate">${p.saleRate}%</span>
               <span class="price-label">일반할인가</span>
             </div>
-            <div class="price-row price-row--vip">
-              <span class="price-val">${won(p.vipPrice)}</span>
-              <span class="price-rate">${p.vipRate}%</span>
-              <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
-            </div>
           </div>
         </div>
       </article>
@@ -148,46 +143,6 @@
             </div>
           </div>
           <div class="carousel-progress"><div class="carousel-progress__bar" data-progress-for="newTrack"></div></div>
-        </div>
-      </section>
-
-      <!-- 05 / RE:BITE Subscription & Benefits -->
-      <section class="rebite-band" id="rebite-section">
-        <div class="container rebite-inner">
-          <div class="rebite-header">
-            <span class="pill pill--yellow rebite-eyebrow">DEAR FIRST RE:BITE MEMBERSHIP</span>
-            <h2 class="rebite-title">대용량으로 버리지 말고, 디어퍼스트 하세요.</h2>
-            <p class="rebite-sub">
-              소분 샘플러로 찾은 우리 아이 최애 간식, 매달 가장 신선한 DAILY BITE 리필로 25% 추가 할인받아 구독하세요.
-            </p>
-          </div>
-
-          <div class="benefits-grid">
-            <div class="benefit-card benefit-card--yellow">
-              <span class="pill benefit-card__pill">BENEFIT 01</span>
-              <h3 class="benefit-card__title">전 제품 상시 25% 추가 할인</h3>
-              <p class="benefit-card__desc">일반 할인가에서 RE:BITE 멤버십 25% 추가 할인이 자동 적용됩니다.</p>
-            </div>
-            <div class="benefit-card benefit-card--blue">
-              <span class="pill benefit-card__pill">BENEFIT 02</span>
-              <h3 class="benefit-card__title">매월 20g 샘플러 1종 무료</h3>
-              <p class="benefit-card__desc">아직 먹어보지 않은 새로운 원료 샘플러를 매달 무료로 증정해요.</p>
-            </div>
-            <div class="benefit-card benefit-card--white">
-              <span class="pill benefit-card__pill">BENEFIT 03</span>
-              <h3 class="benefit-card__title">구매 적립금 5% &amp; 무료배송</h3>
-              <p class="benefit-card__desc">정기구독 회차와 무관하게 전 주문 무료배송과 5% 적립을 드려요.</p>
-            </div>
-            <div class="benefit-card benefit-card--white">
-              <span class="pill benefit-card__pill">BENEFIT 04</span>
-              <h3 class="benefit-card__title">언제든 맛 변경 · 건너뛰기</h3>
-              <p class="benefit-card__desc">아이의 입맛 변화에 따라 다음 회차 간식을 클릭 한 번으로 바꿔요.</p>
-            </div>
-          </div>
-
-          <button type="button" class="pill pill--yellow rebite-cta" data-modal="rebite">
-            RE:BITE 정기구독 센터 바로가기 &nbsp;→
-          </button>
         </div>
       </section>
 
@@ -461,16 +416,6 @@
                   <div class="pdp-price-nums">
                     <span class="pdp-price-pct">${product.saleRate}%</span>
                     <span class="pdp-price-val">${won(product.salePrice)}원</span>
-                  </div>
-                </div>
-                <div class="pdp-price-line pdp-price-line--member">
-                  <div class="pdp-price-member-left">
-                    <span class="pdp-price-name">회원혜택가</span>
-                    <span class="pdp-price-tag">추가 25% 할인가</span>
-                  </div>
-                  <div class="pdp-price-nums pdp-price-nums--member">
-                    <span class="pdp-price-pct">${product.vipRate}%</span>
-                    <span class="pdp-price-val">${won(product.vipPrice)}원</span>
                   </div>
                 </div>
               </div>
@@ -1733,11 +1678,6 @@
               <span class="price-val">${won(p.salePrice)}원</span>
               <span class="price-rate">${p.saleRate}%</span>
               <span class="price-label">일반할인가</span>
-            </div>
-            <div class="price-row price-row--vip">
-              <span class="price-val">${won(p.vipPrice)}원</span>
-              <span class="price-rate">${p.vipRate}%</span>
-              <span class="price-vip-pill">RE:BITE 25% 추가할인가</span>
             </div>
           </div>
         </div>
