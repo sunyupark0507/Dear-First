@@ -641,9 +641,9 @@ window.DEAR_FIRST_DATA = {
       saleRate: 20,
       vipPrice: 14900,
       vipRate: 40,
-      image: 'assets/product-discovery-box.jpg',
+      image: 'assets/product-discovery-box.jpg?v=2',
       gallery: [
-        { src: 'assets/product-discovery-box.jpg', alt: 'Discovery Box 테마별 체험용 소분 간식' },
+        { src: 'assets/product-discovery-box.jpg?v=2', alt: 'Discovery Box 테마별 체험용 소분 간식' },
         { src: 'assets/snacks/snack-beef-cube.jpg', alt: '소고기 우둔살 육포(저키)' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
         { src: 'assets/snacks/snack-pollack-stick.jpg', alt: '황태채 / 황태 스틱' },
