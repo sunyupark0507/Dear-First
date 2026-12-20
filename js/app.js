@@ -1092,7 +1092,7 @@
                     <span class="ab-pr-card__tag">03 · CONNECTED ARCHIVE</span>
                     <h3 class="ab-pr-card__title">구매에서 끝나지 않는 기록의 순환</h3>
                     <p class="ab-pr-card__kr">패키지 QR과 BITE ARCHIVE 앱을 연결해 캘린더·왈이 도감·취향 리포트로 다음 선택까지 돕습니다.</p>
-                    <p class="ab-pr-card__en">CONNECTING PACKAGE QR WITH CALENDAR, WALI DEX, AND TASTE REPORTS.</p>
+                    <p class="ab-pr-card__en">CONNECTING PACKAGE QR WITH CALENDAR, WARI DEX, AND TASTE REPORTS.</p>
                   </div>
                 </div>
               </article>
@@ -1133,7 +1133,7 @@
                   <h3>보호자와 반려견이 함께 크는 일상</h3>
                   <p>변신하는 왈이 도감과 함께 매번 새로운 취향을 발견하는 즐거운 루틴을 만들어갑니다.</p>
                 </div>
-                <p class="ab-closing__en">BUILDING A JOYFUL ROUTINE OF DISCOVERING TOGETHER WITH THE TRANSFORMING<br />WALI DEX.</p>
+                <p class="ab-closing__en">BUILDING A JOYFUL ROUTINE OF DISCOVERING TOGETHER WITH THE TRANSFORMING<br />WARI DEX.</p>
               </div>
             </div>
           </div>
@@ -1191,7 +1191,7 @@
     {
       id: 'dex',
       tabLabel: '왈이 도감',
-      step: '05 / 08 · WALI CHARACTER DEX',
+      step: '05 / 08 · WARI CHARACTER DEX',
       title: '변신하는 왈이 도감',
       desc: '새로운 원료를 경험할 때마다 구마왈이·꼬꼬왈이·연어왈이 캐릭터 카드가 해금돼요.',
       img: 'assets/app-screens/app-05-dex.png',
@@ -1379,7 +1379,7 @@
             </article>
             <article class="ba-pillar-card ba-pillar-card--blue">
               <span class="ba-pillar-card__num">03</span>
-              <span class="ba-pillar-card__en">WALI CHARACTER DEX</span>
+              <span class="ba-pillar-card__en">WARI CHARACTER DEX</span>
               <h3 class="ba-pillar-card__title">변신하는 왈이 도감</h3>
               <p class="ba-pillar-card__desc">새로운 원료를 경험할 때마다 구마왈이·꼬꼬왈이·연어왈이 캐릭터가 해금되어 기록이 즐거워져요.</p>
             </article>
@@ -2285,7 +2285,7 @@
       statusTag: 'BEST',
       badge: 'LIVING · 7종 옵션',
       featured: false,
-      sub: 'WALI HAND TOWEL · 205×205mm',
+      sub: 'WARI HAND TOWEL · 205×205mm',
       reviews: '리뷰 3 / 평점 4.9',
       name: '왈이 핸드타올',
       desc: '흡수력이 뛰어난 초극세사 원단에 기본·변신 왈이 7종 패턴을 담은 데일리 핸드타올 (205×205mm)',
@@ -2304,7 +2304,7 @@
       statusTag: 'NEW',
       badge: 'STATIONERY · 판 스티커',
       featured: false,
-      sub: 'WALI SHEET STICKER · 80×145mm',
+      sub: 'WARI SHEET STICKER · 80×145mm',
       reviews: '리뷰 3 / 평점 5.0',
       name: '왈이 도감 판 스티커',
       desc: '기본 왈이와 변신 왈이 6종으로 구성된 판 스티커. 다이어리·폰케이스·간식통 어디든 귀엽게 붙여보세요.',
@@ -2371,8 +2371,8 @@
   function renderScarfMockup(sizeClass = 'scarf-mockup--card') {
     return `
       <div class="scarf-mockup ${sizeClass}" aria-label="왈이 반려동물 스카프 디자인">
-        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=4" alt="왈이 반려동물 스카프 (WALI)" loading="lazy" decoding="async" />
-        <span class="scarf-mockup__wali-text" aria-hidden="true">WALI</span>
+        <img class="scarf-mockup__img" src="assets/goods-scarf-mockup.jpg?v=4" alt="왈이 반려동물 스카프 (WARI)" loading="lazy" decoding="async" />
+        <span class="scarf-mockup__wali-text" aria-hidden="true">WARI</span>
       </div>
     `;
   }
@@ -2415,7 +2415,7 @@
           <div class="container goods-hero__inner">
             <div class="goods-hero__copy">
               <span class="goods-hero__eyebrow">DEAR FIRST · OFFICIAL GOODS STORE</span>
-              <h1 class="goods-hero__title">DA<span class="kern-il">I</span><span class="kern-ly">L</span>Y WITH <span class="kern-wa">W</span>ALI</h1>
+              <h1 class="goods-hero__title">DA<span class="kern-il">I</span><span class="kern-ly">L</span>Y WITH <span class="kern-wa">W</span>ARI</h1>
               <p class="goods-hero__desc">
                 새로운 한 입을 만날 때마다 색다르게 변신하는 첫 한 입 탐험가, 왈이.<br />
                 간식 시간의 설레는 발견을 넘어 산책길과 집 안 곳곳까지, 오늘도 길쭉한 코를 킁킁대며 곁을 지키는<br />
