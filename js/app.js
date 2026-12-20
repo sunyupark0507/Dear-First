@@ -247,8 +247,8 @@
           <div class="story-grid">
             ${DATA.stories
               .map(
-                (s) => `
-              <article class="story-card">
+                (s, idx) => `
+              <article class="story-card is-review-clickable" data-review-open="story:${idx}" role="button" tabindex="0" aria-label="${s.author} 후기 크게 보기">
                 <img src="${s.img}" alt="${s.author}" class="story-card__img" loading="lazy" />
                 <p class="story-card__quote">${s.quote}</p>
                 <p class="story-card__author">${s.author}</p>
@@ -883,8 +883,8 @@
             <div class="pdp-review-list">
               ${DATA.stories
                 .map(
-                  (s) => `
-                <article class="pdp-review-item">
+                  (s, idx) => `
+                <article class="pdp-review-item is-review-clickable" data-review-open="pdp:${product.id}:${idx}" role="button" tabindex="0" aria-label="${s.author} 후기 크게 보기">
                   <img src="${s.img}" alt="${s.author}" class="pdp-review-thumb" loading="lazy" decoding="async" />
                   <div class="pdp-review-content">
                     <div class="pdp-review-meta">
@@ -1850,17 +1850,122 @@
   /* ------------------------------------------------------------------------
      Modals (Search, FAQ, Partnership, RE:BITE, Member, Quick Product Preview)
      ------------------------------------------------------------------------ */
-  function openModal(html) {
+  let activeReviewModal = null;
+
+  function openModal(html, extraClass) {
     closeCartDrawer();
+    $modal.classList.remove('is-review-modal');
+    if (extraClass) $modal.classList.add(extraClass);
     $modal.innerHTML = html;
     $backdrop.classList.add('is-open');
     $modal.classList.add('is-open');
   }
 
   function closeModal() {
-    $modal.classList.remove('is-open');
+    $modal.classList.remove('is-open', 'is-review-modal');
+    activeReviewModal = null;
     if (!$cartDrawer.classList.contains('is-open')) {
       $backdrop.classList.remove('is-open');
+    }
+  }
+
+  function openReviewModal(list, index) {
+    if (!list || !list.length) return;
+    const safeIdx = ((index % list.length) + list.length) % list.length;
+    activeReviewModal = { list, index: safeIdx };
+    const rv = list[safeIdx];
+    const counter = list.length > 1 ? `<span class="review-modal__counter">${safeIdx + 1} / ${list.length}</span>` : '';
+    const photoHtml = rv.photo
+      ? `<div class="review-modal__media">
+          <img src="${rv.photo}" alt="${rv.photoAlt || rv.author || '리뷰 이미지'}" />
+        </div>`
+      : '';
+    const navHtml =
+      list.length > 1
+        ? `<div class="review-modal__nav">
+            <button type="button" class="review-modal__nav-btn" data-review-nav="-1">← 이전 후기</button>
+            <button type="button" class="review-modal__nav-btn" data-review-nav="1">다음 후기 →</button>
+          </div>`
+        : '';
+
+    openModal(
+      `
+      <div class="review-modal">
+        <div class="review-modal__head">
+          <div class="review-modal__head-left">
+            ${rv.badge ? `<span class="review-modal__badge">${rv.badge}</span>` : ''}
+            ${counter}
+          </div>
+          <button type="button" class="icon-btn review-modal__close" data-close-modal aria-label="닫기">✕</button>
+        </div>
+        <div class="review-modal__scroll">
+          ${photoHtml}
+          <div class="review-modal__body">
+            <div class="review-modal__meta">
+              <span class="review-modal__stars">${rv.stars || '★★★★★'}</span>
+              <span class="review-modal__author">${rv.author || ''}</span>
+              ${rv.date ? `<span class="review-modal__date">${rv.date}</span>` : ''}
+            </div>
+            ${rv.title ? `<h3 class="review-modal__title">${rv.title}</h3>` : ''}
+            <p class="review-modal__text">${rv.body || ''}</p>
+          </div>
+        </div>
+        ${navHtml}
+      </div>
+      `,
+      'is-review-modal'
+    );
+  }
+
+  function openReviewFromKey(key) {
+    if (!key) return;
+    const parts = key.split(':');
+    const type = parts[0];
+    if (type === 'story') {
+      const idx = Number(parts[1] || 0);
+      const list = DATA.stories.map((s) => ({
+        photo: s.img,
+        photoAlt: s.author,
+        badge: '실구매 포토 후기',
+        stars: '★★★★★',
+        author: s.author,
+        body: s.quote,
+      }));
+      openReviewModal(list, idx);
+      return;
+    }
+    if (type === 'pdp') {
+      const prodId = parts[1];
+      const idx = Number(parts[2] || 0);
+      const prod = DATA.products.find((p) => p.id === prodId);
+      const badge = prod ? prod.name : '실구매 포토 후기';
+      const list = DATA.stories.map((s) => ({
+        photo: s.img,
+        photoAlt: s.author,
+        badge,
+        stars: '★★★★★',
+        author: s.author,
+        body: s.quote,
+      }));
+      openReviewModal(list, idx);
+      return;
+    }
+    if (type === 'goods') {
+      const itemId = parts[1];
+      const idx = Number(parts[2] || 0);
+      const item = GOODS_ITEMS.find((g) => g.id === itemId);
+      const rawList = GOODS_REVIEWS[itemId] || GOODS_REVIEWS['goods-keyring'];
+      const list = rawList.map((rv) => ({
+        photo: rv.photo || '',
+        photoAlt: rv.photoAlt || (item ? item.name : '굿즈 후기'),
+        badge: rv.option || (item ? item.name : '공식 굿즈 후기'),
+        stars: rv.stars || '★★★★★',
+        author: rv.author,
+        date: rv.date,
+        title: rv.title,
+        body: rv.body,
+      }));
+      openReviewModal(list, idx);
     }
   }
 
@@ -3160,8 +3265,8 @@
                 <div class="gpdp-board-list">
                   ${itemReviews
                     .map(
-                      (rv) => `
-                    <article class="gpdp-review-card ${rv.photo ? 'has-photo' : ''}">
+                      (rv, idx) => `
+                    <article class="gpdp-review-card is-review-clickable ${rv.photo ? 'has-photo' : ''}" data-review-open="goods:${item.id}:${idx}" role="button" tabindex="0" aria-label="${rv.title || rv.author} 후기 크게 보기">
                       ${
                         rv.photo
                           ? `<div class="gpdp-review-photo">
@@ -3892,6 +3997,19 @@
       return;
     }
 
+    // Review detail lightbox open & navigation
+    const reviewNavBtn = t.closest('[data-review-nav]');
+    if (reviewNavBtn && activeReviewModal) {
+      const delta = Number(reviewNavBtn.dataset.reviewNav || 0);
+      openReviewModal(activeReviewModal.list, activeReviewModal.index + delta);
+      return;
+    }
+    const reviewCard = t.closest('[data-review-open]');
+    if (reviewCard) {
+      openReviewFromKey(reviewCard.dataset.reviewOpen);
+      return;
+    }
+
     // PDP full-width sticky underline tab scroll (auto-expand detail if jumping to BITE ARCHIVE)
     const pdpScrollBtn = t.closest('[data-pdp-scroll]');
     if (pdpScrollBtn) {
@@ -3996,6 +4114,21 @@
     if (e.key === 'Escape') {
       closeCartDrawer();
       closeModal();
+      return;
+    }
+    if (activeReviewModal && activeReviewModal.list.length > 1) {
+      if (e.key === 'ArrowLeft') {
+        openReviewModal(activeReviewModal.list, activeReviewModal.index - 1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        openReviewModal(activeReviewModal.list, activeReviewModal.index + 1);
+        return;
+      }
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches('[data-review-open]')) {
+      e.preventDefault();
+      openReviewFromKey(document.activeElement.dataset.reviewOpen);
     }
   });
 
