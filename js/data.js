@@ -595,9 +595,9 @@ window.DEAR_FIRST_DATA = {
       saleRate: 15,
       vipPrice: 20900,
       vipRate: 36,
-      image: 'assets/product-welcome-kit.jpg?v=3',
+      image: 'assets/product-welcome-kit.jpg?v=4',
       gallery: [
-        { src: 'assets/product-welcome-kit.jpg?v=3', alt: 'Welcome kit 퍼스트 바이트 + 가이드북' },
+        { src: 'assets/product-welcome-kit.jpg?v=4', alt: 'Welcome kit 퍼스트 바이트 + 가이드북' },
         { src: 'assets/product-first-bite-sq.jpg?v=2', alt: '퍼스트 바이트 6종 파우치 구성' },
         { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
