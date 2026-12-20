@@ -565,19 +565,161 @@ window.DEAR_FIRST_DATA = {
 
   categories: [
     { id: 'all', label: 'ALL 전체상품' },
-    { id: 'first-bite-set', label: 'FIRST BITE 세트' },
+    { id: 'first-bite-set', label: 'FIRST BITE · 키트' },
     { id: 'first-bite-20g', label: 'FIRST BITE 20g' },
     { id: 'daily-bite-80g', label: 'DAILY BITE 80g' },
   ],
 };
 
-/* Expand the 12 single-ingredient snacks into distinct FIRST BITE 20g & DAILY BITE 80g SKUs */
+/* Expand the 12 single-ingredient snacks into distinct FIRST BITE 20g & DAILY BITE 80g SKUs
+   and include Welcome kit, Discovery Box, and Good job kit */
 (function () {
   const data = window.DEAR_FIRST_DATA;
   if (!data || !Array.isArray(data.products)) return;
 
   const firstBiteSet = data.products.find((p) => p.id === 'first-bite');
   const singleSnacks = data.products.filter((p) => p.id !== 'first-bite');
+
+  const kitProducts = [
+    {
+      id: 'welcome-kit',
+      badge: 'WELCOME KIT · 120g',
+      featured: true,
+      name: 'Welcome kit (퍼스트 바이트 + 가이드북)',
+      desc: 'FIRST BITE 6종 소분 샘플러(20g×6팩)에 24p 첫 취향 가이드북을 함께 담은 입양·첫 시식 올인원 웰컴 키트',
+      shortDesc: '20g×6팩 + 24p 첫 취향 가이드북 · 입양·첫 시식 웰컴 키트',
+      reviews: '4',
+      rating: '4.9',
+      originPrice: 32900,
+      salePrice: 27900,
+      saleRate: 15,
+      vipPrice: 20900,
+      vipRate: 36,
+      image: 'assets/product-welcome-kit.jpg',
+      gallery: [
+        { src: 'assets/product-welcome-kit.jpg', alt: 'Welcome kit 퍼스트 바이트 + 가이드북' },
+        { src: 'assets/product-first-bite-sq.jpg?v=2', alt: '퍼스트 바이트 6종 파우치 구성' },
+        { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
+        { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
+      ],
+      categories: ['all', 'first-bite-set'],
+      sections: ['best', 'shop'],
+      hasDetailPage: true,
+      code: 'DF-WK001',
+      weight: '20g × 6팩 (총 120g) + 24p 첫 취향 가이드북',
+      texture: '동결건조 · 바삭 · 말랑 혼합',
+      ingredients: '닭가슴살, 오리안심, 소고기, 연어, 황태, 고구마 (각 100% 단일 원료)',
+      origin: '국내산 · 노르웨이산 (원물별 표기)',
+      method: '동결건조 · 저온 열풍 · 스팀 반건조',
+      recommend: '처음 입양한 보호자 · 선물용 첫 간식 키트',
+      optionLabel: '웰컴 키트 구성 선택',
+      options: [
+        '6종 올인원 기본 구성 + 24p 첫 취향 가이드북',
+        '육류 선호 6팩 (닭·오리·소고기 각×2) + 24p 가이드북',
+        '저알러지 6팩 (황태·연어·고구마 각×2) + 24p 가이드북',
+      ],
+      storyTitle: '처음 만나는 한 입에 첫 취향 가이드북을 더했습니다.',
+      storyBody:
+        'FIRST BITE 6종 소분 샘플러(20g×6팩)에 초보 보호자를 위한 24p 첫 취향 가이드북을 함께 담은 디어퍼스트 웰컴 키트입니다. 원료별 급여 팁과 알러지 체크리스트, BITE ARCHIVE QR 기록 가이드까지 한 번에 만나보세요.',
+      highlights: [
+        { tag: 'POINT 01 · FIRST BITE 6종', title: '6가지 단일 원료 20g × 6팩', desc: '황태·오리·닭·연어·소고기·고구마 6가지 원료와 다양한 식감을 부담 없이 테스트할 수 있습니다.' },
+        { tag: 'POINT 02 · 첫 취향 가이드북', title: '24p 첫 취향 가이드북 기본 포함', desc: '초보 보호자를 위한 알러지 체크리스트, 식감별 급여 팁, 왈이 도감 활용 가이드를 담았습니다.' },
+        { tag: 'POINT 03 · 웰컴 기프트 박스', title: '입양 축하 선물로도 완벽한 구성', desc: '단정한 크라프트 웰컴 박스에 정성스럽게 담아 선물하기에도 좋습니다.' },
+      ],
+    },
+    {
+      id: 'discovery-box',
+      badge: 'THEME KIT · 4종',
+      featured: true,
+      name: 'Discovery Box (테마별 체험용 소분 간식)',
+      desc: '특별한 날 강아지와 특별한 경험과 추억을 만들 수 있는 테마별 체험용 소분 간식 박스 (4가지 테마 선택)',
+      shortDesc: '테마별 3종 소분 구성 · 크리스마스·생일·해피뉴이어·한가위 팩',
+      reviews: '4',
+      rating: '4.9',
+      originPrice: 24900,
+      salePrice: 19900,
+      saleRate: 20,
+      vipPrice: 14900,
+      vipRate: 40,
+      image: 'assets/product-discovery-box.jpg',
+      gallery: [
+        { src: 'assets/product-discovery-box.jpg', alt: 'Discovery Box 테마별 체험용 소분 간식' },
+        { src: 'assets/snacks/snack-beef-cube.jpg', alt: '소고기 우둔살 육포(저키)' },
+        { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
+        { src: 'assets/snacks/snack-pollack-stick.jpg', alt: '황태채 / 황태 스틱' },
+      ],
+      categories: ['all', 'first-bite-set'],
+      sections: ['new', 'shop'],
+      hasDetailPage: true,
+      code: 'DF-DB001',
+      weight: '테마별 3종 소분 구성 (간식 20g + 시즌 스페셜 키트)',
+      texture: '테마별 육포 · 츄 · 스틱 · 케이크/국/송편 키트',
+      ingredients: '100% 휴먼그레이드 단일 원료 간식 + 무첨가 시즌 DIY 키트',
+      origin: '국내산 (HACCP 인증 시설)',
+      method: '저온 열풍 건조 · 동결건조',
+      recommend: '크리스마스·생일·설날·추석 등 특별한 기념일을 함께 보내고 싶은 보호자',
+      optionLabel: '테마 팩 선택',
+      options: [
+        '크리스마스 팩 (소고기 우둔살 육포 · 소고기 힘줄 츄 · 강아지용 단호박 케이크 키트)',
+        '생일축하해 팩 (닭고기 미역국 키트 · 강아지용 단호박 케이크 키트 · 고구마 건조 칩)',
+        '해피뉴이어 팩 (소고기 떡국 키트 · 고구마 말랭이 스틱 · 소고기 우둔살 육포)',
+        '즐거운 한가위 팩 (고구마 송편 키트 · 전모양 쿠키 · 황태채 / 황태 스틱)',
+      ],
+      storyTitle: '특별한 날 강아지와 특별한 경험과 추억을 만드는 소분 간식.',
+      storyBody:
+        '크리스마스, 생일, 새해, 한가위까지—우리 아이와 함께하는 소중한 기념일을 위해 기획한 테마별 체험용 소분 간식 박스입니다. 시즌별 특별 키트와 단일 원료 소분 간식을 한 박스에 담아 부담 없이 즐거운 추억을 선물해 보세요.',
+      highlights: [
+        { tag: 'THEME 01 · 크리스마스 팩', title: '소고기 우둔살 육포 · 소고기 힘줄 츄 · 단호박 케이크 키트', desc: '연말 홈파티 분위기를 함께 즐길 수 있는 든든한 소고기 & 단호박 케이크 구성입니다.' },
+        { tag: 'THEME 02 · 생일축하해 팩', title: '닭고기 미역국 키트 · 단호박 케이크 키트 · 고구마 건조 칩', desc: '반려견의 생일상을 간편하고 건강하게 차려줄 수 있는 시그니처 생일 팩입니다.' },
+        { tag: 'THEME 03 · 해피뉴이어 & 한가위 팩', title: '소고기 떡국 · 고구마 송편 · 전모양 쿠키 구성', desc: '명절마다 함께 나눠 먹을 수 있는 해피뉴이어 팩과 즐거운 한가위 팩을 선택할 수 있습니다.' },
+      ],
+    },
+    {
+      id: 'good-job-kit',
+      badge: 'TRAINING KIT · 틴케이스',
+      featured: true,
+      name: 'Good job kit (칭찬 및 훈련용 간식 세트)',
+      desc: '일상적인 칭찬과 훈련에서 사용할 수 있도록 휴대가 간편한 간식 세트 · 휴대용 틴케이스 함께 제공',
+      shortDesc: '큐브형 4종 / 스틱형 3종 선택 · 휴대용 틴케이스 기본 증정',
+      reviews: '4',
+      rating: '4.9',
+      originPrice: 22900,
+      salePrice: 18900,
+      saleRate: 17,
+      vipPrice: 14200,
+      vipRate: 38,
+      image: 'assets/product-good-job-kit.jpg',
+      gallery: [
+        { src: 'assets/product-good-job-kit.jpg', alt: 'Good job kit 큐브형 4종 구성' },
+        { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
+        { src: 'assets/snacks/snack-salmon-stick.jpg', alt: '연어껍질 츄(스틱)' },
+        { src: 'assets/snacks/snack-sweetpotato-stick.jpg', alt: '고구마 말랭이 스틱' },
+      ],
+      categories: ['all', 'first-bite-set'],
+      sections: ['new', 'shop'],
+      hasDetailPage: true,
+      code: 'DF-GJ001',
+      weight: '큐브형 20g×4팩 / 스틱형 20g×3팩 + 휴대용 틴케이스',
+      texture: '한 입 큐브형(바삭) / 스틱형(오독·쫄깃)',
+      ingredients: '100% 단일 원료 (큐브형: 닭·오리·황태·연어 / 스틱형: 연어·황태·고구마)',
+      origin: '국내산 · 노르웨이산 (원물별 표기)',
+      method: '영하 40℃ 동결건조 · 저온 열풍 건조',
+      recommend: '산책·노즈워크·기본 예절 훈련 시 휴대가 간편한 보상 간식을 찾는 보호자',
+      optionLabel: '훈련용 팩 선택',
+      options: [
+        '큐브형 팩 (닭가슴살·오리안심·황태·연어 동결건조 큐브 + 휴대용 틴케이스)',
+        '스틱형 팩 (연어껍질 츄 · 황태채/황태 스틱 · 고구마 말랭이 스틱 + 휴대용 틴케이스)',
+      ],
+      storyTitle: '일상적인 칭찬과 훈련을 위한 간편 휴대 간식 세트.',
+      storyBody:
+        '산책길이나 실내 훈련 중 손에 묻지 않고 빠르게 꺼내 줄 수 있도록 구성한 칭찬·훈련 전용 세트입니다. 한 입에 쏙 들어가는 동결건조 큐브형 팩과 길게 쪼개 주기 좋은 스틱형 팩 중 선택할 수 있으며, 휴대용 틴케이스가 함께 제공됩니다.',
+      highlights: [
+        { tag: 'TYPE 01 · 큐브형 팩', title: '동결건조 큐브 4종 (닭가슴살·오리안심·황태·연어)', desc: '손에 묻지 않는 바삭한 한 입 큐브로 즉각적인 칭찬 보상에 최적화되어 있습니다.' },
+        { tag: 'TYPE 02 · 스틱형 팩', title: '스틱 3종 (연어껍질 츄·황태채/스틱·고구마 말랭이 스틱)', desc: '원하는 크기로 손쉽게 잘라 급여하거나 집중 훈련 보상으로 활용하기 좋습니다.' },
+        { tag: 'BONUS · 휴대용 틴케이스', title: '전용 휴대용 틴케이스 기본 제공', desc: '주머니나 산책 가방에 쏙 들어가는 틴케이스에 소분해 신선하게 휴대하세요.' },
+      ],
+    },
+  ];
 
   const get20gPricing = (code) => {
     if (String(code || '').startsWith('DF-BF')) {
@@ -628,6 +770,7 @@ window.DEAR_FIRST_DATA = {
 
   data.products = [
     ...(firstBiteSet ? [firstBiteSet] : []),
+    ...kitProducts,
     ...firstBite20gItems,
     ...dailyBite80gItems,
   ];

@@ -421,7 +421,16 @@
               </div>
 
               ${
-                isFirstBite
+                product.options && product.options.length
+                  ? `
+              <!-- Kit / Theme Composition Option Selector -->
+              <div class="pdp-option-box">
+                <label class="pdp-option-label" for="pdpSamplerOptionSelect">${product.optionLabel || '구성 선택'}</label>
+                <select class="pdp-option-select" id="pdpSamplerOptionSelect">
+                  ${product.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+                </select>
+              </div>`
+                  : isFirstBite
                   ? `
               <!-- 6-Pack Sampler Composition Option Selector -->
               <div class="pdp-option-box">
@@ -438,7 +447,13 @@
 
               <!-- Quantity Box -->
               <div class="pdp-qty-box">
-                <div class="pdp-qty-name" id="pdpQtyOptionName">${isFirstBite ? '6종 올인원 기본 구성 (황태·오리·닭·연어·소고기·고구마)' : product.name}</div>
+                <div class="pdp-qty-name" id="pdpQtyOptionName">${
+                  product.options && product.options.length
+                    ? product.options[0]
+                    : isFirstBite
+                    ? '6종 올인원 기본 구성 (황태·오리·닭·연어·소고기·고구마)'
+                    : product.name
+                }</div>
                 <div class="pdp-qty-bottom">
                   <div class="pdp-stepper">
                     <button type="button" class="pdp-step-btn" data-pdp-qty="-1" aria-label="수량 감소">−</button>
