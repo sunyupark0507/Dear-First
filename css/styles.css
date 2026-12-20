@@ -538,7 +538,7 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  max-width: min(520px, 46vw);
+  max-width: none;
 }
 
 .hero-main__title {
@@ -557,20 +557,22 @@ img {
 }
 
 .hero-main__sub {
-  font-size: 17px;
+  font-size: clamp(15px, 1.25vw, 17.5px);
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink-navy);
   margin: 0;
+  white-space: nowrap;
 }
 
 .hero-main__desc {
-  font-size: 14.5px;
+  font-size: clamp(12.5px, 1.05vw, 15px);
   line-height: 1.72;
   color: var(--ink-72);
   font-weight: 500;
-  max-width: 480px;
+  max-width: none;
   margin: 0;
+  white-space: nowrap;
 }
 
 .hero-main__cta {
@@ -608,6 +610,10 @@ img {
     order: 1;
     max-width: 100%;
     padding-block: 44px 28px;
+  }
+  .hero-main__sub,
+  .hero-main__desc {
+    white-space: normal;
   }
 }
 
