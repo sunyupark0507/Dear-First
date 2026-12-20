@@ -1960,8 +1960,8 @@
         </p>
         <div style="background:var(--bg-cream);padding:16px;border-radius:16px;font-size:13px;line-height:1.8;">
           <p><strong>이메일:</strong> contact@dearfirst.kr</p>
-          <p><strong>대표전화:</strong> 1644-0486 (평일 10:00 – 17:00)</p>
-          <p><strong>주소:</strong> 서울특별시 성동구 연무장길 45</p>
+          <p><strong>대표전화:</strong> 070-0000-0101 (평일 10:00 – 17:00)</p>
+          <p><strong>주소:</strong> 서울특별시 왈이구 첫한입로 1길 1, 디어퍼스트 하우스</p>
         </div>
       `);
     } else if (type === 'rebite') {
@@ -2077,7 +2077,7 @@
           <div class="container cs-channels__grid">
             <div class="cs-channel-card">
               <span class="cs-channel-label">CS CENTER</span>
-              <strong class="cs-channel-main">1644-0486</strong>
+              <strong class="cs-channel-main">070-0000-0101</strong>
               <p class="cs-channel-meta">평일 10:00 – 17:00 (점심 12:30 – 13:30)<br />주말 및 공휴일 휴무</p>
             </div>
             <div class="cs-channel-card">
@@ -3210,7 +3210,7 @@
                 </div>
                 <div class="gpdp-policy-box">
                   <h4>SERVICE INFO</h4>
-                  <p><strong>고객센터</strong> : 1644-0486 (평일 10:00 – 17:00 / 점심 12:30 – 13:30 / 주말·공휴일 휴무)</p>
+                  <p><strong>고객센터</strong> : 070-0000-0101 (평일 10:00 – 17:00 / 점심 12:30 – 13:30 / 주말·공휴일 휴무)</p>
                   <p><strong>카카오톡 채널</strong> : @디어퍼스트 · <strong>이메일</strong> : contact@dearfirst.kr</p>
                 </div>
               </div>
