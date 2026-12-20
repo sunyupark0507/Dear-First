@@ -1955,7 +1955,7 @@
     if (type === 'goods') {
       const itemId = parts[1];
       const idx = Number(parts[2] || 0);
-      const item = GOODS_ITEMS.find((g) => g.id === itemId);
+      const item = OFFICIAL_GOODS_ITEMS.find((g) => g.id === itemId);
       const rawList = GOODS_REVIEWS[itemId] || GOODS_REVIEWS['goods-keyring'];
       const list = rawList.map((rv) => ({
         photo: rv.photo || '',
