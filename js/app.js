@@ -164,33 +164,33 @@
 
           <div class="curation-stack">
             <div class="quick-buy-row">
-              <img src="assets/product-chicken-20g.png?v=hd" alt="닭가슴살 동결건조 큐브 20g 샘플러" class="quick-buy-row__img" data-product-click="chicken-20g-sampler" loading="lazy" decoding="async" />
-              <div class="quick-buy-row__info" data-product-click="chicken-20g-sampler">
+              <img src="assets/snacks/snack-chicken-cube.jpg" alt="닭가슴살 동결건조 큐브 20g" class="quick-buy-row__img" data-product-click="chicken-cube" loading="lazy" decoding="async" />
+              <div class="quick-buy-row__info" data-product-click="chicken-cube">
                 <span class="pill pill--white quick-buy-row__step">STEP 01 · FIRST BITE 20g</span>
-                <h3 class="quick-buy-row__title">닭가슴살 동결건조 큐브 20g 샘플러</h3>
+                <h3 class="quick-buy-row__title">닭가슴살 동결건조 큐브 20g</h3>
                 <p class="quick-buy-row__desc">첫 시식용 소분 팩으로 알러지·기호도를 먼저 확인해요.</p>
               </div>
               <div class="quick-buy-row__cta">
-                <span class="quick-buy-row__price">5,500원</span>
+                <span class="quick-buy-row__price">4,900원</span>
                 <div class="quick-buy-row__btns">
-                  <button type="button" class="pill pill--white quick-buy-row__btn" data-add-cart="chicken-20g-sampler">장바구니</button>
-                  <button type="button" class="pill pill--yellow quick-buy-row__btn" data-buy-now="chicken-20g-sampler">구매하기</button>
+                  <button type="button" class="pill pill--white quick-buy-row__btn" data-add-cart="chicken-cube">장바구니</button>
+                  <button type="button" class="pill pill--yellow quick-buy-row__btn" data-buy-now="chicken-cube">구매하기</button>
                 </div>
               </div>
             </div>
 
             <div class="quick-buy-row">
-              <img src="assets/product-pollack-treat.png?v=hd" alt="오리안심 소프트 저키 80g 본품 팩" class="quick-buy-row__img" data-product-click="duck-daily-80g" loading="lazy" decoding="async" />
-              <div class="quick-buy-row__info" data-product-click="duck-daily-80g">
+              <img src="assets/snacks/snack-duck-jerky.jpg" alt="오리안심 소프트 저키 80g" class="quick-buy-row__img" data-product-click="duck-jerky-80g" loading="lazy" decoding="async" />
+              <div class="quick-buy-row__info" data-product-click="duck-jerky-80g">
                 <span class="pill pill--white quick-buy-row__step">STEP 02 · DAILY BITE 80g</span>
-                <h3 class="quick-buy-row__title">오리안심 소프트 저키 80g 본품 팩</h3>
+                <h3 class="quick-buy-row__title">오리안심 소프트 저키 80g</h3>
                 <p class="quick-buy-row__desc">검증된 최애 간식은 넉넉한 데일리 리필로 준비해요.</p>
               </div>
               <div class="quick-buy-row__cta">
-                <span class="quick-buy-row__price">12,900원</span>
+                <span class="quick-buy-row__price">10,900원</span>
                 <div class="quick-buy-row__btns">
-                  <button type="button" class="pill pill--white quick-buy-row__btn" data-add-cart="duck-daily-80g">장바구니</button>
-                  <button type="button" class="pill pill--yellow quick-buy-row__btn" data-buy-now="duck-daily-80g">구매하기</button>
+                  <button type="button" class="pill pill--white quick-buy-row__btn" data-add-cart="duck-jerky-80g">장바구니</button>
+                  <button type="button" class="pill pill--yellow quick-buy-row__btn" data-buy-now="duck-jerky-80g">구매하기</button>
                 </div>
               </div>
             </div>
@@ -972,7 +972,7 @@
       step: '07 / 08 · SINGLE INGREDIENT SHOP',
       title: '단일 원료 간식 큐레이션',
       desc: '원료 필터로 20g 소분 샘플러부터 80g 데일리 본품까지 우리 아이에게 꼭 맞는 간식을 골라요.',
-      img: 'assets/app-screens/app-07-snacks.png',
+      img: 'assets/app-screens/app-07-snacks.png?v=66',
     },
     {
       id: 'snack-detail',
@@ -980,7 +980,7 @@
       step: '08 / 08 · SNACK DETAIL & GUIDE',
       title: '간식 상세 & 연결된 왈이 도감',
       desc: '간식별 선호도 점수, 연결된 왈이 캐릭터, 이전 반응 기록을 보고 바로 재구매할 수 있어요.',
-      img: 'assets/app-screens/app-08-snack-detail.png',
+      img: 'assets/app-screens/app-08-snack-detail.png?v=66',
     },
   ];
 
@@ -1164,7 +1164,7 @@
                 badge: 'STEP 01 · BITE',
                 title: '부담 없는 단일 원료 첫 시식',
                 desc: '육류·어류·채소 원료와 바삭·말랑·쫄깃 식감을 20g 소분 파우치로 하나씩 경험하고, 앱에서 간식별 상세 원재료와 식감 정보를 바로 확인해요.',
-                img: 'assets/app-screens/app-07-snacks.png',
+                img: 'assets/app-screens/app-07-snacks.png?v=66',
                 alt: 'BITE ARCHIVE 간식 목록 화면',
                 reverse: false,
               },

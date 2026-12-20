@@ -605,6 +605,15 @@ window.DEAR_FIRST_DATA = {
     };
   });
 
+  const NEW_ARRIVAL_IDS = new Set([
+    'chicken-jerky',
+    'duck-cube',
+    'beef-chew',
+    'salmon-stick',
+    'pollack-stick',
+    'sweetpotato-chew',
+  ]);
+
   const dailyBite80gItems = singleSnacks.map((base) => ({
     ...base,
     id: `${base.id}-80g`,
@@ -614,7 +623,7 @@ window.DEAR_FIRST_DATA = {
     desc: `[DAILY BITE 80g] ${base.desc}`,
     shortDesc: `80g 데일리 본품 · ${base.shortDesc}`,
     categories: ['all', 'daily-bite-80g'],
-    sections: base.sections.includes('new') ? ['new', 'shop'] : ['shop'],
+    sections: NEW_ARRIVAL_IDS.has(base.id) ? ['new', 'shop'] : ['shop'],
   }));
 
   data.products = [
