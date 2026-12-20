@@ -691,6 +691,7 @@ window.DEAR_FIRST_DATA = {
       image: 'assets/product-good-job-kit.jpg',
       gallery: [
         { src: 'assets/product-good-job-kit.jpg', alt: 'Good job kit 큐브형 4종 구성' },
+        { src: 'assets/product-tin-case.jpg', alt: 'DEAR FIRST 전용 휴대용 틴케이스' },
         { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
         { src: 'assets/snacks/snack-salmon-stick.jpg', alt: '연어껍질 츄(스틱)' },
         { src: 'assets/snacks/snack-sweetpotato-stick.jpg', alt: '고구마 말랭이 스틱' },

@@ -530,10 +530,13 @@
                   <span class="pdp-kit-pill pdp-kit-pill--yellow">BONUS INCLUDED · 기본 증정</span>
                   <h3 class="pdp-kit-h3 is-white">전용 휴대용 틴케이스가 함께 제공됩니다</h3>
                   <p class="pdp-kit-sub is-light">파우치를 통째로 들고 다닐 필요 없이 오늘 산책할 만큼만 소분해 가볍게 챙기세요.</p>
+                  <div class="pdp-kit-tin-photo">
+                    <img src="assets/product-tin-case.jpg" alt="DEAR FIRST 엠보싱 일체형 힌지 틴케이스" loading="lazy" decoding="async" />
+                  </div>
                   <div class="pdp-kit-tin-grid">
                     <div class="pdp-kit-tin-card">
-                      <h4>한 손 슬라이드 오픈</h4>
-                      <p>산책 줄을 잡은 채 간편 급여</p>
+                      <h4>일체형 힌지 여닫이</h4>
+                      <p>뚜껑 분실 걱정 없이 간편하게 오픈</p>
                     </div>
                     <div class="pdp-kit-tin-card">
                       <h4>기름기 · 부스러기 차단</h4>

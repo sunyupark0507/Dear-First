@@ -2100,6 +2100,19 @@ img {
   margin-top: auto;
 }
 
+.pdp-kit-tin-photo {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.pdp-kit-tin-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .pdp-kit-tin-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
