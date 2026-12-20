@@ -415,7 +415,7 @@
                   <p class="pdp-kit-sub">특별한 날 강아지와 특별한 경험과 추억을 만들 수 있는 테마별 체험용 소분 간식입니다.</p>
                   <div class="pdp-kit-theme-grid">
                     <div class="pdp-kit-theme-card is-cream">
-                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-christmas.png" alt="" loading="lazy" decoding="async" />
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-christmas.png?v=2" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy">WINTER EDITION</span>
                       <h4>크리스마스 팩</h4>
                       <ul>
@@ -425,7 +425,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-yellow">
-                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-birthday.png" alt="" loading="lazy" decoding="async" />
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-birthday.png?v=2" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">BIRTHDAY EDITION</span>
                       <h4>생일축하해 팩</h4>
                       <ul>
@@ -435,7 +435,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-blue">
-                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-newyear.png" alt="" loading="lazy" decoding="async" />
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-newyear.png?v=2" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy">NEW YEAR EDITION</span>
                       <h4>해피뉴이어 팩</h4>
                       <ul>
@@ -445,7 +445,7 @@
                       </ul>
                     </div>
                     <div class="pdp-kit-theme-card is-oat">
-                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-chuseok.png" alt="" loading="lazy" decoding="async" />
+                      <img class="pdp-kit-theme-icon" src="assets/icons/theme-chuseok.png?v=2" alt="" loading="lazy" decoding="async" />
                       <span class="pdp-kit-pill pdp-kit-pill--navy-yellow">CHUSEOK EDITION</span>
                       <h4>즐거운 한가위 팩</h4>
                       <ul>

@@ -2015,10 +2015,10 @@ img {
 }
 .pdp-kit-theme-icon {
   position: absolute;
-  top: 20px;
-  right: 22px;
-  width: 68px;
-  height: 68px;
+  top: 26px;
+  right: 24px;
+  height: 60px;
+  width: auto;
   object-fit: contain;
   pointer-events: none;
 }
