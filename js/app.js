@@ -833,7 +833,7 @@
 
               <article class="ab-pr-card ab-pr-card--2">
                 <div class="ab-pr-card__media">
-                  <img src="assets/product-chicken-20g.png?v=hd" alt="단일 원료 간식" loading="lazy" decoding="async" />
+                  <img src="assets/snacks/snack-chicken-cube.jpg" alt="단일 원료 간식" loading="lazy" decoding="async" />
                 </div>
                 <div class="ab-pr-card__body">
                   <div class="ab-pr-card__body-inner">
