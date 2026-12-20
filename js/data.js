@@ -595,9 +595,9 @@ window.DEAR_FIRST_DATA = {
       saleRate: 15,
       vipPrice: 20900,
       vipRate: 36,
-      image: 'assets/product-welcome-kit.jpg?v=4',
+      image: 'assets/product-welcome-kit.jpg?v=5',
       gallery: [
-        { src: 'assets/product-welcome-kit.jpg?v=4', alt: 'Welcome kit 퍼스트 바이트 + 가이드북' },
+        { src: 'assets/product-welcome-kit.jpg?v=5', alt: 'Welcome kit 퍼스트 바이트 + 가이드북' },
         { src: 'assets/product-first-bite-sq.jpg?v=2', alt: '퍼스트 바이트 6종 파우치 구성' },
         { src: 'assets/snacks/snack-chicken-cube.jpg', alt: '닭가슴살 동결건조 큐브' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
@@ -641,9 +641,9 @@ window.DEAR_FIRST_DATA = {
       saleRate: 20,
       vipPrice: 14900,
       vipRate: 40,
-      image: 'assets/product-discovery-box.jpg?v=2',
+      image: 'assets/product-discovery-box.jpg?v=3',
       gallery: [
-        { src: 'assets/product-discovery-box.jpg?v=2', alt: 'Discovery Box 테마별 체험용 소분 간식' },
+        { src: 'assets/product-discovery-box.jpg?v=3', alt: 'Discovery Box 테마별 체험용 소분 간식' },
         { src: 'assets/snacks/snack-beef-cube.jpg', alt: '소고기 우둔살 육포(저키)' },
         { src: 'assets/snacks/snack-sweetpotato-chip.jpg', alt: '고구마 건조 칩' },
         { src: 'assets/snacks/snack-pollack-stick.jpg', alt: '황태채 / 황태 스틱' },
